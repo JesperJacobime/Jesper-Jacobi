@@ -27,6 +27,13 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
+  --color-night: var(--night);
+  --color-night-foreground: var(--night-foreground);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-pink: var(--neon-pink);
+  --color-neon-amber: var(--neon-amber);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -62,9 +69,16 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  --font-display: "Montserrat", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --night: oklch(0.2 0.025 245);
+  --night-foreground: oklch(0.93 0.01 240);
+  --neon-cyan: oklch(0.78 0.14 210);
+  --neon-pink: oklch(0.68 0.27 340);
+  --neon-amber: oklch(0.8 0.13 80);
+  --radius: 0.75rem;
+  --background: oklch(0.97 0.012 230);
+  --foreground: oklch(0.27 0.05 245);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
   --popover: oklch(1 0 0);
@@ -140,5 +154,10 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-body);
   }
+  h1, h2, h3 { font-family: var(--font-display); }
+}
+@keyframes ping-ring { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(1.6); opacity: 0 } }
+@utility animate-ring { animation: ping-ring 2.4s ease-out infinite;
 }
