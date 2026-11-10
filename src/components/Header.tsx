@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { User } from "lucide-react";
+import { Menu, User, X } from "lucide-react";
+import { useState } from "react";
 
-const NAV = [
+export const NAV = [
   { label: "Home", to: "/" },
   { label: "Music", to: "/music" },
   { label: "Hack", to: "/hack" },
@@ -10,10 +11,11 @@ const NAV = [
 ] as const;
 
 export function Header() {
+  const [open, setOpen] = useState(false);
   return (
     <header className="sticky top-0 z-30 border-b border-night-foreground/10 bg-night text-night-foreground">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <Link to="/" className="flex items-center gap-3">
+        <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <div className="grid h-8 w-8 place-items-center rounded bg-night-foreground/10 font-display font-black text-neon-cyan">J</div>
           <div>
             <div className="font-display text-sm font-extrabold tracking-[0.2em]">JESPER JACOBI</div>
@@ -34,7 +36,34 @@ export function Header() {
             <User className="h-3.5 w-3.5" /> LOGIN
           </button>
         </nav>
+        <button
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          className="grid h-10 w-10 place-items-center rounded border border-night-foreground/20 hover:border-neon-cyan lg:hidden"
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
+      {open && (
+        <nav className="border-t border-night-foreground/10 lg:hidden">
+          <div className="mx-auto flex max-w-6xl flex-col px-6 py-4 text-sm font-medium tracking-[0.15em]">
+            {NAV.map((n) => (
+              <Link
+                key={n.to}
+                to={n.to}
+                onClick={() => setOpen(false)}
+                className="border-b border-night-foreground/5 py-3 opacity-70 hover:opacity-100 [&.active]:text-neon-cyan [&.active]:opacity-100"
+              >
+                {n.label.toUpperCase()}
+              </Link>
+            ))}
+            <button className="mt-4 flex w-fit items-center gap-2 rounded-full border border-night-foreground/30 px-4 py-2 hover:border-neon-cyan">
+              <User className="h-3.5 w-3.5" /> LOGIN
+            </button>
+          </div>
+        </nav>
+      )}
     </header>
   );
 }
