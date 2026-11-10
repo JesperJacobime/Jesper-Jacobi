@@ -48,9 +48,6 @@ function About() {
           ))}
         </div>
       </section>
-      <footer className="bg-night py-10 text-center text-xs tracking-widest text-night-foreground/60">
-        © 2026 JESPER JACOBI · MUSIC · MEDIA · TECH
-      </footer>
     </div>
   );
 }
