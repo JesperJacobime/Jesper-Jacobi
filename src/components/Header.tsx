@@ -1,0 +1,40 @@
+import { Link } from "@tanstack/react-router";
+import { User } from "lucide-react";
+
+const NAV = [
+  { label: "Home", to: "/" },
+  { label: "Music", to: "/music" },
+  { label: "Hack", to: "/hack" },
+  { label: "Travel", to: "/travel" },
+  { label: "Jesper Jacobi", to: "/jesper-jacobi" },
+] as const;
+
+export function Header() {
+  return (
+    <header className="sticky top-0 z-30 border-b border-night-foreground/10 bg-night text-night-foreground">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <Link to="/" className="flex items-center gap-3">
+          <div className="grid h-8 w-8 place-items-center rounded bg-night-foreground/10 font-display font-black text-neon-cyan">J</div>
+          <div>
+            <div className="font-display text-sm font-extrabold tracking-[0.2em]">JESPER JACOBI</div>
+            <div className="text-[10px] tracking-[0.3em] text-neon-amber">MUSIC · MEDIA · TECH</div>
+          </div>
+        </Link>
+        <nav className="hidden items-center gap-7 text-xs font-medium tracking-[0.15em] lg:flex">
+          {NAV.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              className="opacity-60 hover:opacity-100 [&.active]:border-b-2 [&.active]:border-neon-cyan [&.active]:pb-1 [&.active]:opacity-100"
+            >
+              {n.label.toUpperCase()}
+            </Link>
+          ))}
+          <button className="ml-2 flex items-center gap-2 rounded-full border border-night-foreground/30 px-4 py-2 hover:border-neon-cyan">
+            <User className="h-3.5 w-3.5" /> LOGIN
+          </button>
+        </nav>
+      </div>
+    </header>
+  );
+}
