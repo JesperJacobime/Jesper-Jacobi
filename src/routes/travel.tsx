@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CategoryPage } from "@/components/CategoryPage";
+import { HotelSearch } from "@/components/HotelSearch";
 
 export const Route = createFileRoute("/travel")({
   head: () => ({
@@ -13,11 +14,14 @@ export const Route = createFileRoute("/travel")({
     ],
   }),
   component: () => (
-    <CategoryPage
-      kicker="TRAVEL"
-      title="On The Road"
-      text="Festivals, nomad studios and the cities that shape the sound."
-      cats={["Travel"]}
-    />
+    <>
+      <CategoryPage
+        kicker="TRAVEL"
+        title="On The Road"
+        text="Festivals, nomad studios and the cities that shape the sound."
+        cats={["Travel"]}
+      />
+      <HotelSearch />
+    </>
   ),
 });
