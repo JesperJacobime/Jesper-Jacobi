@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CategoryPage } from "@/components/CategoryPage";
+import { HotelSearch } from "@/components/HotelSearch";
 
 export const Route = createFileRoute("/travel")({
   head: () => ({
