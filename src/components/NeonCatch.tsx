@@ -30,7 +30,7 @@ export function NeonCatch() {
     window.addEventListener("keydown", kd); window.addEventListener("keyup", ku); c.addEventListener("pointermove", mv);
     const loop = () => {
       t++;
-      if (keys.ArrowLeft) px -= 7; if (keys.ArrowRight) px += 7;
+      if (keys["ArrowLeft"]) px -= 7; if (keys["ArrowRight"]) px += 7;
       px = Math.max(PW / 2, Math.min(W - PW / 2, px));
       if (t % Math.max(14, 40 - Math.floor(s / 5)) === 0)
         drops.push({ x: 20 + Math.random() * (W - 40), y: -10, v: 2 + Math.random() * 2 + s / 40, bad: Math.random() < 0.25 });
