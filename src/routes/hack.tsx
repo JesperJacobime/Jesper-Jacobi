@@ -15,13 +15,13 @@ export const Route = createFileRoute("/hack")({
   }),
   component: () => (
     <>
-      <HackConsole />
       <CategoryPage
         kicker="HACK"
         title="Code & Studio Hacks"
         text="Shortcuts, scripts and tricks that make production and coding faster."
         cats={["Code", "Guide"]}
       />
+      <HackConsole />
     </>
   ),
 });
