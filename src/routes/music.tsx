@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Spotify } from "lucide-react";
 import { Header } from "@/components/Header";
 import { FeedCard } from "@/components/FeedCard";
 import { FEED } from "@/lib/feed";
@@ -6,8 +7,11 @@ import studio from "@/assets/studio-hero.jpg";
 import dj from "@/assets/music-dj.jpg";
 import vinyl from "@/assets/music-vinyl.jpg";
 
+const SPOTIFY_ARTIST = "https://open.spotify.com/artist/7zQzfxzeQHOZiKVk7Bzo33";
+const SPOTIFY_EMBED = "https://open.spotify.com/embed/artist/7zQzfxzeQHOZiKVk7Bzo33?utm_source=generator&theme=0";
+
 const STREAMS = [
-  { name: "Spotify", href: "https://open.spotify.com" },
+  { name: "Spotify", href: SPOTIFY_ARTIST },
   { name: "Apple Music", href: "https://music.apple.com" },
   { name: "SoundCloud", href: "https://soundcloud.com" },
   { name: "YouTube", href: "https://youtube.com" },
@@ -60,6 +64,26 @@ function MusicPage() {
                 {i === 0 ? "▶ Listen on " : ""}{s.name}
               </a>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 py-16">
+        <div className="grid gap-8 lg:grid-cols-[1fr_1.5fr] lg:items-center">
+          <div>
+            <p className="font-display text-xs font-extrabold tracking-[0.3em] text-neon-cyan">NOW PLAYING</p>
+            <h2 className="mt-3 font-display text-3xl font-black md:text-4xl">Press play — straight from Spotify</h2>
+            <p className="mt-3 max-w-sm text-sm opacity-70">Listen to the latest tracks right here, then save them to your library. Every stream counts.</p>
+            <a href={SPOTIFY_ARTIST} target="_blank" rel="noreferrer"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-neon-pink px-5 py-2.5 text-sm font-bold text-night-foreground transition hover:bg-neon-cyan hover:text-night">
+              <Spotify className="h-4 w-4" /> Open my artist page
+            </a>
+          </div>
+          <div className="overflow-hidden rounded-2xl border border-neon-cyan/30 bg-night-foreground/5 p-2">
+            <iframe title="Jesper Jacobi on Spotify" src={SPOTIFY_EMBED} width="100%" height="352"
+              style={{ border: 0 }} loading="lazy"
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              className="block rounded-xl" />
           </div>
         </div>
       </section>
