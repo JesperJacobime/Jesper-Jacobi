@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Spotify } from "lucide-react";
+import { Play } from "lucide-react";
 import { Header } from "@/components/Header";
 import { FeedCard } from "@/components/FeedCard";
 import { FEED } from "@/lib/feed";
@@ -76,7 +76,7 @@ function MusicPage() {
             <p className="mt-3 max-w-sm text-sm opacity-70">Listen to the latest tracks right here, then save them to your library. Every stream counts.</p>
             <a href={SPOTIFY_ARTIST} target="_blank" rel="noreferrer"
               className="mt-6 inline-flex items-center gap-2 rounded-full bg-neon-pink px-5 py-2.5 text-sm font-bold text-night-foreground transition hover:bg-neon-cyan hover:text-night">
-              <Spotify className="h-4 w-4" /> Open my artist page
+              <Play className="h-4 w-4" /> Open my artist page
             </a>
           </div>
           <div className="overflow-hidden rounded-2xl border border-neon-cyan/30 bg-night-foreground/5 p-2">
