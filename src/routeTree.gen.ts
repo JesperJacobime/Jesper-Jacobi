@@ -14,6 +14,7 @@ import { Route as GameRouteImport } from './routes/game'
 import { Route as HackRouteImport } from './routes/hack'
 import { Route as JesperJacobiRouteImport } from './routes/jesper-jacobi'
 import { Route as MusicRouteImport } from './routes/music'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TravelRouteImport } from './routes/travel'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const MusicRoute = MusicRouteImport.update({
   path: '/music',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TravelRoute = TravelRouteImport.update({
   id: '/travel',
   path: '/travel',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/hack': typeof HackRoute
   '/jesper-jacobi': typeof JesperJacobiRoute
   '/music': typeof MusicRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/travel': typeof TravelRoute
 }
 export interface FileRoutesByTo {
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/hack': typeof HackRoute
   '/jesper-jacobi': typeof JesperJacobiRoute
   '/music': typeof MusicRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/travel': typeof TravelRoute
 }
 export interface FileRoutesById {
@@ -70,13 +78,28 @@ export interface FileRoutesById {
   '/hack': typeof HackRoute
   '/jesper-jacobi': typeof JesperJacobiRoute
   '/music': typeof MusicRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/travel': typeof TravelRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/game' | '/hack' | '/jesper-jacobi' | '/music' | '/travel'
+  fullPaths:
+    | '/'
+    | '/game'
+    | '/hack'
+    | '/jesper-jacobi'
+    | '/music'
+    | '/sitemap.xml'
+    | '/travel'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/game' | '/hack' | '/jesper-jacobi' | '/music' | '/travel'
+  to:
+    | '/'
+    | '/game'
+    | '/hack'
+    | '/jesper-jacobi'
+    | '/music'
+    | '/sitemap.xml'
+    | '/travel'
   id:
     | '__root__'
     | '/'
@@ -84,6 +107,7 @@ export interface FileRouteTypes {
     | '/hack'
     | '/jesper-jacobi'
     | '/music'
+    | '/sitemap.xml'
     | '/travel'
   fileRoutesById: FileRoutesById
 }
@@ -93,6 +117,7 @@ export interface RootRouteChildren {
   HackRoute: typeof HackRoute
   JesperJacobiRoute: typeof JesperJacobiRoute
   MusicRoute: typeof MusicRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TravelRoute: typeof TravelRoute
 }
 
@@ -133,6 +158,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MusicRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/travel': {
       id: '/travel'
       path: '/travel'
@@ -149,6 +181,7 @@ const rootRouteChildren: RootRouteChildren = {
   HackRoute: HackRoute,
   JesperJacobiRoute: JesperJacobiRoute,
   MusicRoute: MusicRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   TravelRoute: TravelRoute,
 }
 export const routeTree = rootRouteImport

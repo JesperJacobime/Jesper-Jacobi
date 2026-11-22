@@ -3,15 +3,18 @@ import { Header } from "@/components/Header";
 import { Music, Code2, Plane } from "lucide-react";
 
 export const Route = createFileRoute("/jesper-jacobi")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "About — Jesper Jacobi" },
       { name: "description", content: "Who is Jesper Jacobi? Producer, coder and traveler." },
       { property: "og:title", content: "About — Jesper Jacobi" },
       { property: "og:description", content: "Who is Jesper Jacobi? Producer, coder and traveler." },
+      { property: "og:url", content: "https://jesperjacobi.com/jesper-jacobi" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://jesperjacobi.com/jesper-jacobi" }],
   }),
   component: About,
 });

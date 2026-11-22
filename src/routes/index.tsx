@@ -6,15 +6,20 @@ import { FeedCard } from "@/components/FeedCard";
 import { FEED, type Cat } from "@/lib/feed";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Jesper Jacobi — Music · Media · Tech" },
-      { name: "description", content: "Music, stories, code, guides, travel and deals from Jesper Jacobi." },
-      { property: "og:title", content: "Jesper Jacobi — Music · Media · Tech" },
-      { property: "og:description", content: "Music, stories, code, guides, travel and deals from Jesper Jacobi." },
+      { title: "Jesper Jacobi — Electronic & Cyberpunk Music" },
+      { name: "description", content: "Explore music by Jesper Jacobi, from electronic sounds to cyberpunk music, plus studio hacks, travel stories and arcade games." },
+      { property: "og:title", content: "Jesper Jacobi — Electronic & Cyberpunk Music" },
+      { property: "og:description", content: "Explore music by Jesper Jacobi, from electronic sounds to cyberpunk music, plus studio hacks, travel stories and arcade games." },
+      { property: "og:url", content: "https://jesperjacobi.com/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&h=630&q=80" },
+      { name: "twitter:image", content: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&h=630&q=80" },
     ],
+    links: [{ rel: "canonical", href: "https://jesperjacobi.com/" }],
   }),
   component: Index,
 });
@@ -31,7 +36,7 @@ const U = (id: string, w = 1920) => `https://images.unsplash.com/photo-${id}?aut
 
 type To = "/music" | "/travel" | "/hack" | "/game" | "/jesper-jacobi";
 const SLIDES: { img: string; kicker: string; title: string; text: string; cta: string; to: To }[] = [
-  { img: U("1511671782779-c97d3d27a1d4"), kicker: "NEW MUSIC", title: "Neon Cathedral EP", text: "Four tracks of progressive house, out this summer.", cta: "Listen now", to: "/music" },
+  { img: U("1511671782779-c97d3d27a1d4"), kicker: "NEW MUSIC", title: "Jesper Jacobi", text: "Electronic sounds, cyberpunk music and stories from the studio. Listen on Spotify.", cta: "Listen now", to: "/music" },
   { img: U("1511497584788-876760111969"), kicker: "TRAVEL", title: "Tomorrowland 2026", text: "A producer's field guide to the festival.", cta: "Read the guide", to: "/travel" },
   { img: U("1618402802758-41b86a26a962"), kicker: "HACK", title: "Studio Hacks", text: "Shortcuts and tricks that cut session time in half.", cta: "Open the terminal", to: "/hack" },
   { img: U("1550745165-9bc0b252726f"), kicker: "ARCADE", title: "Beat Catcher", text: "Catch the beats, dodge the glitches, beat your high score.", cta: "Play now", to: "/game" },
@@ -68,7 +73,7 @@ function HeroSlider() {
           <div className="absolute inset-0 flex items-end">
             <div className="mx-auto w-full max-w-6xl px-6 pb-20">
               <p className="font-display text-xs font-extrabold tracking-[0.3em] text-neon-cyan">{s.kicker}</p>
-              <h1 className="mt-3 max-w-2xl font-display text-4xl font-black md:text-6xl">{s.title}</h1>
+              {n === 0 ? <h1 className="mt-3 max-w-2xl font-display text-4xl font-black md:text-6xl">{s.title}</h1> : <h2 className="mt-3 max-w-2xl font-display text-4xl font-black md:text-6xl">{s.title}</h2>}
               <p className="mt-4 max-w-lg text-sm opacity-80 md:text-base">{s.text}</p>
               <Link to={s.to} tabIndex={n === i ? 0 : -1}
                 className="mt-6 inline-flex items-center gap-2 rounded-full bg-neon-cyan px-5 py-2.5 text-sm font-bold text-night transition hover:bg-neon-pink hover:text-night-foreground">
@@ -123,8 +128,8 @@ function Index() {
         <div className="flex flex-col items-start gap-4 rounded-2xl bg-night p-6 text-night-foreground md:flex-row md:items-center md:justify-between">
           <div>
             <p className="text-xs font-semibold tracking-[0.25em] text-neon-amber">NOW PLAYING</p>
-            <p className="mt-1 font-display text-2xl font-black">Neon Cathedral EP</p>
-            <p className="text-sm opacity-70">Progressive house · 4 tracks</p>
+            <p className="mt-1 font-display text-2xl font-black">Jesper Jacobi on Spotify</p>
+            <p className="text-sm opacity-70">Electronic music · Top tracks</p>
           </div>
           <Link to="/music" className="inline-flex items-center gap-2 rounded-full bg-neon-pink px-5 py-2.5 text-sm font-bold text-night-foreground transition hover:bg-neon-cyan hover:text-night">
             <Music className="h-4 w-4" /> Listen on the Music page

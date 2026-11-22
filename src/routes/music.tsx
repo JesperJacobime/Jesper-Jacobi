@@ -18,15 +18,23 @@ const STREAMS = [
 ];
 
 export const Route = createFileRoute("/music")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Music — Jesper Jacobi" },
-      { name: "description", content: "Stream new tracks, studio sessions and live sets from Jesper Jacobi." },
-      { property: "og:title", content: "Music — Jesper Jacobi" },
-      { property: "og:description", content: "Stream new tracks, studio sessions and live sets from Jesper Jacobi." },
+      { title: "Jesper Jacobi Music — Electronic & Cyberpunk Sounds" },
+      { name: "description", content: "Listen to Jesper Jacobi on Spotify and explore electronic and cyberpunk music, studio sessions and live sets." },
+      { property: "og:title", content: "Jesper Jacobi Music — Electronic & Cyberpunk Sounds" },
+      { property: "og:description", content: "Listen to Jesper Jacobi on Spotify and explore electronic and cyberpunk music, studio sessions and live sets." },
+      { property: "og:url", content: "https://jesperjacobi.com/music" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://jesperjacobi.com/music" }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify({
+      "@context": "https://schema.org", "@type": "MusicGroup",
+      "@id": "https://jesperjacobi.com/jesper-jacobi#artist", name: "Jesper Jacobi",
+      url: "https://jesperjacobi.com/music", sameAs: [SPOTIFY_ARTIST],
+    }) }],
   }),
   component: MusicPage,
 });
@@ -55,8 +63,8 @@ function MusicPage() {
         <div className="absolute inset-0 bg-gradient-to-t from-night via-night/50 to-transparent" />
         <div className="relative mx-auto w-full max-w-6xl px-6 pb-20">
           <p className="font-display text-xs font-extrabold tracking-[0.3em] text-neon-cyan">IN THE STUDIO</p>
-          <h1 className="mt-3 max-w-3xl font-display text-5xl font-black md:text-7xl">New sounds, straight from the studio</h1>
-          <p className="mt-4 max-w-lg text-sm opacity-80 md:text-base">Stream the latest tracks, follow the sessions and catch the next live set.</p>
+          <h1 className="mt-3 max-w-3xl font-display text-5xl font-black md:text-7xl">Jesper Jacobi Music</h1>
+          <p className="mt-4 max-w-lg text-sm opacity-80 md:text-base">Electronic sounds and cyberpunk music, straight from the studio. Listen to Jesper Jacobi on Spotify and follow the latest tracks.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             {STREAMS.map((s, i) => (
               <a key={s.name} href={s.href} target="_blank" rel="noreferrer"
@@ -91,7 +99,7 @@ function MusicPage() {
       <section className="mx-auto max-w-6xl px-6 py-20">
         <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr_1fr]">
           <SideBanner img={dj} kicker="LIVE" title="Upcoming DJ sets" cta="SEE DATES" href="https://instagram.com" accent="text-neon-pink" />
-          <div className="flex flex-col justify-center rounded-2xl border border-neon-cyan/30 bg-night-foreground/5 p-8 text-center">
+          <div className="flex min-w-0 flex-col justify-center rounded-2xl border border-neon-cyan/30 bg-night-foreground/5 p-8 text-center">
             <p className="font-display text-xs font-extrabold tracking-[0.3em] text-neon-amber">NEW RELEASE</p>
             <h2 className="mt-3 font-display text-3xl font-black md:text-4xl">Out now everywhere</h2>
             <p className="mx-auto mt-3 max-w-sm text-sm opacity-80">Press play, save it to your library and share it with a friend — every stream helps.</p>

@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Derive sitemap URLs from explicit route staticData.sitemap decisions; omit lastmod without authoritative page timestamps so discovery stays accurate as routes change.
+- Keep canonical and page-specific search/social metadata in leaf route heads to prevent duplicate or cross-page signals.

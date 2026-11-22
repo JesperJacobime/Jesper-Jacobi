@@ -2,15 +2,18 @@ import { createFileRoute } from "@tanstack/react-router";
 import { NeonCatch } from "@/components/NeonCatch";
 
 export const Route = createFileRoute("/game")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Game — Jesper Jacobi" },
       { name: "description", content: "Play Beat Catcher, a neon arcade mini-game by Jesper Jacobi." },
       { property: "og:title", content: "Game — Jesper Jacobi" },
       { property: "og:description", content: "Play Beat Catcher, a neon arcade mini-game by Jesper Jacobi." },
+      { property: "og:url", content: "https://jesperjacobi.com/game" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
+    links: [{ rel: "canonical", href: "https://jesperjacobi.com/game" }],
   }),
   component: GamePage,
 });
