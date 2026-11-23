@@ -8,3 +8,4 @@
 - [x] Music page: studio hero, 2 side banners + 1 middle banner, streaming links
 
 - [x] SEO: router-derived sitemap, canonical URLs and search-focused music metadata; verified public XML, all six page heads and music navigation.
+- [x] Brand logo (gold JJ on dark) in header, footer and browser tab icon; both header and footer logo click through to the homepage.
