@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, User, X } from "lucide-react";
 import { useState } from "react";
+import logo from "@/assets/jesper-jacobi-logo.png.asset.json";
 
 export const NAV = [
   { label: "Home", to: "/" },
@@ -17,7 +18,7 @@ export function Header() {
     <header className="sticky top-0 z-30 border-b border-night-foreground/10 bg-night text-night-foreground">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <div className="grid h-8 w-8 place-items-center rounded bg-night-foreground/10 font-display font-black text-neon-cyan">J</div>
+          <img src={logo.url} alt="Jesper Jacobi logo" className="h-9 w-9 rounded" />
           <div>
             <div className="font-display text-sm font-extrabold tracking-[0.2em]">JESPER JACOBI</div>
             <div className="text-[10px] tracking-[0.3em] text-neon-amber">MUSIC · MEDIA · TECH</div>
