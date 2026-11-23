@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Menu, User, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useState } from "react";
 import logo from "@/assets/jesper-jacobi-logo.png.asset.json";
 
@@ -34,9 +34,9 @@ export function Header() {
               {n.label.toUpperCase()}
             </Link>
           ))}
-          <button className="ml-2 flex items-center gap-2 rounded-full border border-night-foreground/30 px-4 py-2 hover:border-neon-cyan">
-            <User className="h-3.5 w-3.5" /> LOGIN
-          </button>
+          <Link to="/music" className="ml-2 flex items-center gap-2 rounded-full bg-neon-cyan px-4 py-2 font-bold text-night hover:bg-neon-pink hover:text-night-foreground">
+            <span className="h-2 w-2 animate-pulse rounded-full bg-night" /> LISTEN
+          </Link>
         </nav>
         <button
           aria-label={open ? "Close menu" : "Open menu"}
@@ -60,9 +60,9 @@ export function Header() {
                 {n.label.toUpperCase()}
               </Link>
             ))}
-            <button className="mt-4 flex w-fit items-center gap-2 rounded-full border border-night-foreground/30 px-4 py-2 hover:border-neon-cyan">
-              <User className="h-3.5 w-3.5" /> LOGIN
-            </button>
+            <Link to="/music" onClick={() => setOpen(false)} className="mt-4 flex w-fit items-center gap-2 rounded-full bg-neon-cyan px-4 py-2 font-bold text-night">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-night" /> LISTEN
+            </Link>
           </div>
         </nav>
       )}

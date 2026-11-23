@@ -125,9 +125,9 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pt-16">
-        <div className="flex flex-col items-start gap-4 rounded-2xl bg-night p-6 text-night-foreground md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col items-start gap-4 rounded-2xl border border-neon-cyan/30 bg-night p-6 text-night-foreground shadow-[0_0_40px_-15px_var(--neon-cyan)] md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-semibold tracking-[0.25em] text-neon-amber">NOW PLAYING</p>
+            <p className="flex items-center gap-2 text-xs font-semibold tracking-[0.25em] text-neon-cyan"><span aria-hidden className="flex h-4 items-end gap-0.5">{[0,0.2,0.4,0.1].map((d) => <span key={d} className="eq-bar h-4 w-1 rounded-sm bg-neon-cyan" style={{ animationDelay: `${d}s` }} />)}</span>NOW PLAYING</p>
             <p className="mt-1 font-display text-2xl font-black">Jesper Jacobi on Spotify</p>
             <p className="text-sm opacity-70">Electronic music · Top tracks</p>
           </div>

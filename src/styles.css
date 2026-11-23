@@ -71,31 +71,31 @@
 :root {
   --font-display: "Montserrat", sans-serif;
   --font-body: "Poppins", sans-serif;
-  --night: oklch(0.2 0.025 245);
-  --night-foreground: oklch(0.93 0.01 240);
-  --neon-cyan: oklch(0.78 0.14 210);
-  --neon-pink: oklch(0.68 0.27 340);
-  --neon-amber: oklch(0.8 0.13 80);
+  --night: oklch(0.16 0.008 80);
+  --night-foreground: oklch(0.94 0.015 85);
+  --neon-cyan: oklch(0.8 0.13 82);
+  --neon-pink: oklch(0.7 0.2 340);
+  --neon-amber: oklch(0.78 0.12 200);
   --radius: 0.75rem;
-  --background: oklch(0.97 0.012 230);
-  --foreground: oklch(0.27 0.05 245);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --background: oklch(0.13 0.006 80);
+  --foreground: oklch(0.93 0.015 85);
+  --card: oklch(0.19 0.008 80);
+  --card-foreground: oklch(0.93 0.015 85);
+  --popover: oklch(0.19 0.008 80);
+  --popover-foreground: oklch(0.93 0.015 85);
+  --primary: oklch(0.8 0.13 82);
+  --primary-foreground: oklch(0.15 0.01 80);
+  --secondary: oklch(0.24 0.01 80);
+  --secondary-foreground: oklch(0.93 0.015 85);
+  --muted: oklch(0.24 0.01 80);
+  --muted-foreground: oklch(0.68 0.02 85);
+  --accent: oklch(0.26 0.02 82);
+  --accent-foreground: oklch(0.93 0.015 85);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.3 0.02 82);
+  --input: oklch(0.3 0.02 82);
+  --ring: oklch(0.8 0.13 82);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -161,3 +161,6 @@
 @keyframes ping-ring { 0% { transform: scale(.6); opacity: .9 } 100% { transform: scale(1.6); opacity: 0 } }
 @utility animate-ring { animation: ping-ring 2.4s ease-out infinite;
 }
+
+@keyframes eq { 0%,100% { transform: scaleY(0.3) } 50% { transform: scaleY(1) } }
+@utility eq-bar { transform-origin: bottom; animation: eq 1s ease-in-out infinite; }
