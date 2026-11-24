@@ -3,8 +3,8 @@ import { getRouter } from "@/router";
 import { sitemapStaticPaths, sitemapXML } from "@/lib/sitemap";
 
 describe("Public page discovery", () => {
-  it("includes all six public pages and excludes the sitemap endpoint", () => {
-    expect(sitemapStaticPaths(getRouter())).toEqual(["/", "/game", "/hack", "/jesper-jacobi", "/music", "/travel"]);
+  it("includes all seven public pages and excludes the sitemap endpoint", () => {
+    expect(sitemapStaticPaths(getRouter())).toEqual(["/", "/blog", "/game", "/hack", "/jesper-jacobi", "/music", "/travel"]);
   });
 
   it("uses the public domain without invented modification dates", () => {

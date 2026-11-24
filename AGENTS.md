@@ -11,3 +11,5 @@
 
 - Derive sitemap URLs from explicit route staticData.sitemap decisions; omit lastmod without authoritative page timestamps so discovery stays accurate as routes change.
 - Keep canonical and page-specific search/social metadata in leaf route heads to prevent duplicate or cross-page signals.
+
+- Blog posts live in Supabase `posts`; admin is the `user_roles` admin row (first signup auto-granted via trigger) — RLS enforces writes, so admin UI uses the browser client.
