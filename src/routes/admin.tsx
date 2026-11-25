@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import logo from "@/assets/jesper-jacobi-logo.png.asset.json";
+import { AutoEngineAdmin } from "@/components/AutoEngineAdmin";
 import { POST_CATS, deletePost, formatDate, isAdmin, listAllPosts, savePost, slugify, type Post } from "@/lib/posts";
 
 export const Route = createFileRoute("/admin")({
@@ -130,6 +131,8 @@ function Dashboard({ user }: { user: User }) {
           </div>
         ))}
       </div>
+
+      <AutoEngineAdmin />
 
       {editing && <Editor post={editing === "new" ? null : editing} onDone={() => { setEditing(null); qc.invalidateQueries({ queryKey: ["admin-posts"] }); qc.invalidateQueries({ queryKey: ["posts"] }); }} />}
 

@@ -9,6 +9,7 @@ export const NAV = [
   { label: "Hack", to: "/hack" },
   { label: "Travel", to: "/travel" },
   { label: "Blog", to: "/blog" },
+  { label: "Live", to: "/live" },
   { label: "Game", to: "/game" },
   { label: "Jesper Jacobi", to: "/jesper-jacobi" },
 ] as const;

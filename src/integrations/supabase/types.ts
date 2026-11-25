@@ -14,6 +14,96 @@ export type Database = {
   }
   public: {
     Tables: {
+      auto_chat_rules: {
+        Row: {
+          id: string
+          keywords: string[]
+          reply_text: string
+        }
+        Insert: {
+          id?: string
+          keywords?: string[]
+          reply_text: string
+        }
+        Update: {
+          id?: string
+          keywords?: string[]
+          reply_text?: string
+        }
+        Relationships: []
+      }
+      auto_feed_templates: {
+        Row: {
+          content: string
+          id: string
+          last_used_at: string | null
+          times_used: number
+          title: string
+        }
+        Insert: {
+          content: string
+          id?: string
+          last_used_at?: string | null
+          times_used?: number
+          title: string
+        }
+        Update: {
+          content?: string
+          id?: string
+          last_used_at?: string | null
+          times_used?: number
+          title?: string
+        }
+        Relationships: []
+      }
+      chat_messages: {
+        Row: {
+          content: string
+          conversation_id: string
+          created_at: string
+          id: string
+          sender_role: string
+        }
+        Insert: {
+          content: string
+          conversation_id: string
+          created_at?: string
+          id?: string
+          sender_role: string
+        }
+        Update: {
+          content?: string
+          conversation_id?: string
+          created_at?: string
+          id?: string
+          sender_role?: string
+        }
+        Relationships: []
+      }
+      feed_posts: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          is_auto: boolean
+          title: string
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          is_auto?: boolean
+          title: string
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          is_auto?: boolean
+          title?: string
+        }
+        Relationships: []
+      }
       posts: {
         Row: {
           category: string
@@ -85,6 +175,26 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      publish_next_auto_post: {
+        Args: { force?: boolean }
+        Returns: {
+          content: string
+          created_at: string
+          id: string
+          is_auto: boolean
+          title: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "feed_posts"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      send_chat_message: {
+        Args: { _content: string; _conversation_id: string }
+        Returns: string
       }
     }
     Enums: {
