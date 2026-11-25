@@ -4,6 +4,7 @@ import { Music, Code2, BookOpen, Plane, Tag, ChevronLeft, ChevronRight, Gamepad2
 import { Header } from "@/components/Header";
 import { FeedCard } from "@/components/FeedCard";
 import { FEED, type Cat } from "@/lib/feed";
+import { LiveBox } from "@/components/LiveBox";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -136,6 +137,8 @@ function Index() {
           </Link>
         </div>
       </section>
+
+      <LiveBox />
 
       <section className="mx-auto max-w-6xl px-6 py-20">
         <p className="text-xs font-semibold tracking-[0.25em] text-neon-cyan">THE FEED</p>
