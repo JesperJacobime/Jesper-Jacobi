@@ -65,7 +65,8 @@ function LivePage() {
                   {new Date(p.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
                 </div>
                 <h2 className="mt-2 font-display text-xl font-black">{p.title}</h2>
-                <p className="mt-2 text-sm opacity-80">{p.content}</p>
+                <p className="mt-2 whitespace-pre-line text-sm opacity-80">{p.content}</p>
+                {p.source_url && <a href={p.source_url} target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs text-neon-cyan hover:underline">Source: {p.source_name ?? "read more"} ↗</a>}
               </article>
             ))}
           </main>

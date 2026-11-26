@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { publishNewsIfStale } from "@/lib/news-engine.functions";
 
 export const SIX_HOURS_MS = 6 * 60 * 60 * 1000;
 export const TYPING_MS = 2000;
@@ -18,6 +19,12 @@ export async function listFeedPosts() {
 /** Publishes the next template when stale (the database re-checks the 6h rule). */
 export async function autoPublishIfStale(latest: string | null | undefined) {
   if (!isFeedStale(latest)) return false;
+  try {
+    const news = await publishNewsIfStale();
+    if (news.posted) return true;
+  } catch (e) {
+    console.error("news engine failed, falling back to templates", e);
+  }
   const { data } = await supabase.rpc("publish_next_auto_post", { force: false });
   return !!(data && (data as { id?: string }).id);
 }

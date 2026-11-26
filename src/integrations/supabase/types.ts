@@ -82,24 +82,33 @@ export type Database = {
       }
       feed_posts: {
         Row: {
+          category: string | null
           content: string
           created_at: string
           id: string
           is_auto: boolean
+          source_name: string | null
+          source_url: string | null
           title: string
         }
         Insert: {
+          category?: string | null
           content: string
           created_at?: string
           id?: string
           is_auto?: boolean
+          source_name?: string | null
+          source_url?: string | null
           title: string
         }
         Update: {
+          category?: string | null
           content?: string
           created_at?: string
           id?: string
           is_auto?: boolean
+          source_name?: string | null
+          source_url?: string | null
           title?: string
         }
         Relationships: []
@@ -179,10 +188,13 @@ export type Database = {
       publish_next_auto_post: {
         Args: { force?: boolean }
         Returns: {
+          category: string | null
           content: string
           created_at: string
           id: string
           is_auto: boolean
+          source_name: string | null
+          source_url: string | null
           title: string
         }
         SetofOptions: {
