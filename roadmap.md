@@ -11,3 +11,4 @@
 - [x] Brand logo (gold JJ on dark) in header, footer and browser tab icon; both header and footer logo click through to the homepage.
 
 - [x] Blog + admin login (/admin, /blog) — first signup becomes admin
+- [ ] Schedule news posts every 6h (needs external scheduler set up by owner)
