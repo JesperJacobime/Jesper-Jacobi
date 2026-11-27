@@ -164,3 +164,13 @@
 
 @keyframes eq { 0%,100% { transform: scaleY(0.3) } 50% { transform: scaleY(1) } }
 @utility eq-bar { transform-origin: bottom; animation: eq 1s ease-in-out infinite; }
+
+@utility glass-panel {
+  background: linear-gradient(160deg, color-mix(in oklab, var(--foreground) 7%, transparent), color-mix(in oklab, var(--foreground) 2%, transparent));
+  border: 1px solid color-mix(in oklab, var(--foreground) 14%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px -20px oklch(0 0 0 / 0.7), inset 0 1px 0 color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+@utility gallery-room {
+  background: radial-gradient(ellipse 50% 60% at 50% 30%, color-mix(in oklab, var(--primary) 10%, transparent), transparent 70%), var(--background);
+}

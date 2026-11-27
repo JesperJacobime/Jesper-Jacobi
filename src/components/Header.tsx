@@ -17,13 +17,13 @@ export const NAV = [
 export function Header() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-30 border-b border-night-foreground/10 bg-night text-night-foreground">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+    <header className="sticky top-0 z-30 bg-background/80 px-4 pt-3 text-foreground backdrop-blur-md">
+      <div className="glass-panel mx-auto flex max-w-6xl items-center justify-between rounded-xl px-5 py-3">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
           <img src={logo.url} alt="Jesper Jacobi logo" className="h-9 w-9 rounded" />
           <div>
-            <div className="font-display text-sm font-extrabold tracking-[0.2em]">JESPER JACOBI</div>
-            <div className="text-[10px] tracking-[0.3em] text-neon-amber">MUSIC · MEDIA · TECH</div>
+            <div className="font-display text-base font-medium tracking-[0.12em]">JESPER JACOBI</div>
+            <div className="text-[10px] tracking-[0.3em] text-muted-foreground">MUSIC · MEDIA · TECH</div>
           </div>
         </Link>
         <nav className="hidden items-center gap-7 text-xs font-medium tracking-[0.15em] lg:flex">
@@ -31,7 +31,7 @@ export function Header() {
             <Link
               key={n.to}
               to={n.to}
-              className="opacity-60 hover:opacity-100 [&.active]:border-b-2 [&.active]:border-neon-cyan [&.active]:pb-1 [&.active]:opacity-100"
+              className="opacity-60 hover:opacity-100 [&.active]:text-primary [&.active]:opacity-100"
             >
               {n.label.toUpperCase()}
             </Link>
