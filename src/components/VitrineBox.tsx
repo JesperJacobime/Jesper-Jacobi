@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ImagePlus, ScanLine, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { buildDepthMapFromImage, createDefaultHumanPortrait } from "@/lib/vitrine-depth";
+import { getVitrineSettings } from "@/lib/vitrine";
 
 type View = "3d" | "depth" | "original";
 type Light = "white" | "champagne" | "noir";
@@ -17,11 +18,22 @@ export function VitrineBox() {
   const [life, setLife] = useState(75);
   const [progress, setProgress] = useState<number | null>(null);
   const [error, setError] = useState("");
+  const [stored, setStored] = useState<string | null>(null);
   const mount = useRef<HTMLDivElement>(null);
   const file = useRef<HTMLInputElement>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const settings = useRef({ view, light, depth, life });
   useEffect(() => { settings.current = { view, light, depth, life }; }, [view, light, depth, life]);
+
+  useEffect(() => {
+    let alive = true;
+    getVitrineSettings().then((s) => {
+      if (!alive || !s) return;
+      setLight(s.light); setDepth(s.depth); setLife(s.life);
+      if (s.portrait_url) setStored(s.portrait_url);
+    }).catch(() => {});
+    return () => { alive = false; };
+  }, []);
 
   useEffect(() => {
     if (progress === null) return;
@@ -44,8 +56,10 @@ export function VitrineBox() {
       const THREE = await import("three");
       if (disposed || !host) return;
       const img = new Image();
-      img.src = image ?? createDefaultHumanPortrait();
-      await img.decode();
+      const src = image ?? stored;
+      if (src?.startsWith("http")) img.crossOrigin = "anonymous";
+      img.src = src ?? createDefaultHumanPortrait();
+      try { await img.decode(); } catch { img.removeAttribute("crossorigin"); img.src = createDefaultHumanPortrait(); await img.decode(); }
       if (disposed) return;
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));

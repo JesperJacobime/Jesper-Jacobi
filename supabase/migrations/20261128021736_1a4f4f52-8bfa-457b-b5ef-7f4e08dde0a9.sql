@@ -1,0 +1,1 @@
+CREATE POLICY "Public reads vitrine files" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'vitrine');
