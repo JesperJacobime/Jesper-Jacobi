@@ -13,3 +13,4 @@
 - Keep canonical and page-specific search/social metadata in leaf route heads to prevent duplicate or cross-page signals.
 
 - Blog posts live in Supabase `posts`; admin is the `user_roles` admin row (first signup auto-granted via trigger) — RLS enforces writes, so admin UI uses the browser client.
+- Load the vitrine's Three.js renderer inside a browser effect and keep uploaded portrait/depth helpers separate; this avoids server-side WebGL execution and keeps photo changes local to the visitor.

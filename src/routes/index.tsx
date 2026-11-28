@@ -18,8 +18,6 @@ export const Route = createFileRoute("/")({
       { property: "og:url", content: "https://jesperjacobi.com/" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&h=630&q=80" },
-      { name: "twitter:image", content: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&h=630&q=80" },
     ],
     links: [{ rel: "canonical", href: "https://jesperjacobi.com/" }],
   }),

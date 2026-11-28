@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Play } from "lucide-react";
-import vitrine from "@/assets/showcase-vitrine.jpg";
+import { VitrineBox } from "@/components/VitrineBox";
 
 const SPOTIFY = "https://open.spotify.com/artist/7zQzfxzeQHOZiKVk7Bzo33";
 const TRACKS = ["Fabiana", "American Girl", "Life in an Aquarium"];
@@ -40,13 +40,7 @@ export function GalleryShowcase() {
         </div>
 
         <div className="order-1 relative mx-auto w-full max-w-sm lg:order-2">
-          <span className="glass-panel absolute right-2 top-6 z-10 rounded-full px-3 py-1 text-[10px] tracking-[0.2em]">GALLERY WHITE</span>
-          <img src={vitrine} alt="Jesper Jacobi in a spotlit glass gallery case" width={832} height={1152}
-            fetchPriority="high" className="h-auto w-full [mask-image:radial-gradient(ellipse_70%_75%_at_50%_45%,black_60%,transparent_100%)]" />
-          <div className="absolute bottom-[9%] left-1/2 -translate-x-1/2 text-center">
-            <p className="font-display text-sm font-semibold tracking-[0.2em] text-foreground/90">JESPER JACOBI</p>
-            <p className="text-[9px] tracking-[0.25em] text-muted-foreground">EDITION 01</p>
-          </div>
+          <VitrineBox />
         </div>
 
         <div className="order-3 flex flex-col gap-4">
