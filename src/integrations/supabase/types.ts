@@ -173,6 +173,33 @@ export type Database = {
         }
         Relationships: []
       }
+      vitrine_settings: {
+        Row: {
+          depth: number
+          id: number
+          life: number
+          light: string
+          portrait_url: string | null
+          updated_at: string
+        }
+        Insert: {
+          depth?: number
+          id?: number
+          life?: number
+          light?: string
+          portrait_url?: string | null
+          updated_at?: string
+        }
+        Update: {
+          depth?: number
+          id?: number
+          life?: number
+          light?: string
+          portrait_url?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
