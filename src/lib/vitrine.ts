@@ -1,4 +1,5 @@
 import { supabase } from "@/integrations/supabase/client";
+import { getVitrinePortraitUrl } from "./vitrine.functions";
 
 export type VitrineLight = "white" | "champagne" | "noir";
 export type VitrineSettings = { portrait_path: string | null; portrait_url: string | null; light: VitrineLight; depth: number; life: number };
@@ -10,11 +11,7 @@ export async function getVitrineSettings(): Promise<VitrineSettings | null> {
   const { data, error } = await db.from("vitrine_settings").select("portrait_url, light, depth, life").eq("id", 1).maybeSingle();
   if (error || !data) return null;
   const path: string | null = data.portrait_url;
-  let url: string | null = null;
-  if (path) {
-    const signed = await supabase.storage.from(BUCKET).createSignedUrl(path, 60 * 60 * 24);
-    url = signed.data?.signedUrl ?? null;
-  }
+  const url = path ? (await getVitrinePortraitUrl()).url : null;
   return { portrait_path: path, portrait_url: url, light: data.light, depth: data.depth, life: data.life };
 }
 
