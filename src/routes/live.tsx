@@ -20,6 +20,15 @@ export const Route = createFileRoute("/live")({
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://jesperjacobi.com/live" }],
+    scripts: [{
+      type: "application/ld+json",
+      children: JSON.stringify({
+        "@context": "https://schema.org", "@type": "Blog", "@id": "https://jesperjacobi.com/live#feed",
+        name: "Jesper Jacobi Live Feed", url: "https://jesperjacobi.com/live",
+        description: "Jesper Jacobi's live analyses of music, tech and travel news.",
+        author: { "@type": "Person", "@id": "https://jesperjacobi.com/jesper-jacobi#artist", name: "Jesper Jacobi", url: "https://jesperjacobi.com/jesper-jacobi" },
+      }),
+    }],
   }),
   component: LivePage,
 });
@@ -59,13 +68,14 @@ function LivePage() {
             {q.error && <p className="text-neon-pink">Couldn't load the feed.</p>}
             {q.data?.length === 0 && <p className="opacity-60">First post is on its way…</p>}
             {q.data?.map((p) => (
-              <article key={p.id} className="rounded-xl border border-neon-cyan/20 bg-card p-5 text-card-foreground">
+              <article key={p.id} itemScope itemType="https://schema.org/BlogPosting" className="rounded-xl border border-neon-cyan/20 bg-card p-5 text-card-foreground">
                 <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
                   {p.is_auto && <span className="rounded-full bg-neon-pink px-2 py-0.5 font-semibold tracking-widest text-night-foreground">AUTO</span>}
-                  {new Date(p.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}
+                  <time itemProp="datePublished" dateTime={p.created_at}>{new Date(p.created_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" })}</time>
+                  <span>· by <span itemProp="author" itemScope itemType="https://schema.org/Person"><span itemProp="name" className="font-semibold text-neon-amber">Jesper Jacobi</span></span></span>
                 </div>
-                <h2 className="mt-2 font-display text-xl font-black">{p.title}</h2>
-                <p className="mt-2 whitespace-pre-line text-sm opacity-80">{p.content}</p>
+                <h2 itemProp="headline" className="mt-2 font-display text-xl font-black">{p.title}</h2>
+                <p itemProp="articleBody" className="mt-2 whitespace-pre-line text-sm opacity-80">{p.content}</p>
                 {p.source_url && <a href={p.source_url} target="_blank" rel="noreferrer" className="mt-3 inline-block text-xs text-neon-cyan hover:underline">Source: {p.source_name ?? "read more"} ↗</a>}
               </article>
             ))}

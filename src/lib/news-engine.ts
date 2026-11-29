@@ -43,6 +43,6 @@ export function parseRss(xml: string, max = 3): NewsItem[] {
 const pick = <T,>(a: T[]) => a[Math.floor(Math.random() * a.length)] as T;
 export function buildPost(item: NewsItem, category: NewsCat, source: string) {
   const intro = pick(INTROS[category]).replace("{topic}", item.title);
-  const content = [intro, item.desc ? `Key signal (${source}): ${item.desc}` : "", `Jesper's take: ${pick(TAKES[category])}`].filter(Boolean).join("\n\n");
+  const content = [`Analysis by Jesper Jacobi — ${source} signal.`, intro, item.desc ? `Key signal (${source}): ${item.desc}` : "", `Jesper's take: ${pick(TAKES[category])}`].filter(Boolean).join("\n\n");
   return { title: pick(TITLES[category]).replace("{topic}", item.title).slice(0, 300), content, category, source_name: source, source_url: item.link, is_auto: true };
 }
