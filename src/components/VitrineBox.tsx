@@ -139,7 +139,7 @@ export function VitrineBox() {
     }
     start().catch(() => { if (!disposed) setError("The portrait could not be displayed. Please try another image."); });
     return () => { disposed = true; cleanup(); };
-  }, [image]);
+  }, [image, stored]);
 
   return (
     <div className="vitrine-stage relative w-full overflow-hidden" data-light={light}
