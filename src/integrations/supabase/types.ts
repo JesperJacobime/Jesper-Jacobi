@@ -80,6 +80,57 @@ export type Database = {
         }
         Relationships: []
       }
+      drama_angles: {
+        Row: {
+          category: string
+          created_at: string
+          id: string
+          keywords: string[]
+          last_used_at: string | null
+          line: string
+          target_path: string
+          times_used: number
+        }
+        Insert: {
+          category: string
+          created_at?: string
+          id?: string
+          keywords?: string[]
+          last_used_at?: string | null
+          line: string
+          target_path?: string
+          times_used?: number
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          id?: string
+          keywords?: string[]
+          last_used_at?: string | null
+          line?: string
+          target_path?: string
+          times_used?: number
+        }
+        Relationships: []
+      }
+      drama_hooks: {
+        Row: {
+          created_at: string
+          id: string
+          text: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          text: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          text?: string
+        }
+        Relationships: []
+      }
       feed_posts: {
         Row: {
           category: string | null
@@ -265,6 +316,31 @@ export type Database = {
       }
       increment_feed_metric: {
         Args: { metric_name: string; post_id: string }
+        Returns: {
+          agree_count: number
+          category: string
+          content: string
+          created_at: string
+          disagree_count: number
+          dwell_count: number
+          id: string
+          is_hot_take: boolean
+          momentum_score: number
+          seo_keywords: string[]
+          shares_count: number
+          slug: string
+          target_path: string
+          views_count: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "live_feed_posts"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
+      publish_drama_post: {
+        Args: { force?: boolean }
         Returns: {
           agree_count: number
           category: string

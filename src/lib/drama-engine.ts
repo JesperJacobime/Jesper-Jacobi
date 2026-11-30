@@ -40,3 +40,9 @@ export function timeAgo(iso: string, now = Date.now()) {
   if (s < 86400) return `${Math.floor(s / 3600)}h ago`;
   return `${Math.floor(s / 86400)}d ago`;
 }
+
+/** Builds one new English hot take from the database hooks/angles, at most once every 6 hours (gated in SQL). */
+export async function publishDramaIfStale() {
+  const { error } = await db.rpc("publish_drama_post", { force: false });
+  if (error) throw error;
+}

@@ -15,7 +15,10 @@ export const Route = createFileRoute("/api/public/news-cron")({
         if (diff !== 0) return new Response("Unauthorized", { status: 401 });
         // ~5h50m guard so duplicate scheduler calls don't double-post.
         const r = await publishNews(350 * 60 * 1000);
-        return Response.json(r);
+        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+        const { error: dramaError } = await (supabaseAdmin as any).rpc("publish_drama_post", { force: false });
+        if (dramaError) console.error("drama post failed", dramaError);
+        return Response.json({ ...r, hotTake: !dramaError });
       },
     },
   },

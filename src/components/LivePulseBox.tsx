@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Eye, ThumbsUp, ThumbsDown, Share2, TrendingUp, Instagram } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { fetchTrendingFeed, incrementFeedMetric, timeAgo, type FeedMetric, type LiveFeedPost } from "@/lib/drama-engine";
+import { fetchTrendingFeed, incrementFeedMetric, publishDramaIfStale, timeAgo, type FeedMetric, type LiveFeedPost } from "@/lib/drama-engine";
 
 const KEY = ["live_feed_posts", "trending"];
 
@@ -41,8 +41,8 @@ function PostCard({ p, onMetric }: { p: LiveFeedPost; onMetric: (id: string, m: 
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button onClick={() => onMetric(p.id, "agree")} className="flex items-center gap-1.5 rounded-full border border-success/50 bg-success/15 px-4 py-2 text-xs font-bold text-success transition hover:bg-success/25"><ThumbsUp className="h-3.5 w-3.5" /> ENIG (AGREE) · {p.agree_count}</button>
-        <button onClick={() => onMetric(p.id, "disagree")} className="flex items-center gap-1.5 rounded-full border border-destructive/50 bg-destructive/15 px-4 py-2 text-xs font-bold text-destructive transition hover:bg-destructive/25"><ThumbsDown className="h-3.5 w-3.5" /> UENIG (DISAGREE) · {p.disagree_count}</button>
+        <button onClick={() => onMetric(p.id, "agree")} className="flex items-center gap-1.5 rounded-full border border-success/50 bg-success/15 px-4 py-2 text-xs font-bold text-success transition hover:bg-success/25"><ThumbsUp className="h-3.5 w-3.5" /> AGREE · {p.agree_count}</button>
+        <button onClick={() => onMetric(p.id, "disagree")} className="flex items-center gap-1.5 rounded-full border border-destructive/50 bg-destructive/15 px-4 py-2 text-xs font-bold text-destructive transition hover:bg-destructive/25"><ThumbsDown className="h-3.5 w-3.5" /> DISAGREE · {p.disagree_count}</button>
         <button onClick={share} className="flex items-center gap-1.5 rounded-full border border-primary/50 px-4 py-2 text-xs font-bold text-primary transition hover:bg-primary/10"><Instagram className="h-3.5 w-3.5" /> SHARE TO STORY</button>
       </div>
     </article>
@@ -52,6 +52,10 @@ function PostCard({ p, onMetric }: { p: LiveFeedPost; onMetric: (id: string, m: 
 export function LivePulseBox() {
   const qc = useQueryClient();
   const q = useQuery({ queryKey: KEY, queryFn: () => fetchTrendingFeed(3) });
+
+  useEffect(() => {
+    publishDramaIfStale().then(() => qc.invalidateQueries({ queryKey: KEY })).catch(() => {});
+  }, [qc]);
 
   useEffect(() => {
     const ch = supabase

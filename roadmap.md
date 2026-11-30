@@ -12,3 +12,4 @@
 
 - [x] Blog + admin login (/admin, /blog) — first signup becomes admin
 - [ ] Schedule news posts every 6h (needs external scheduler set up by owner)
+- [x] Live Pulse in English; hot-take hooks/angles stored in DB, 4 posts/day max
