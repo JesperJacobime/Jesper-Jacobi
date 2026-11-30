@@ -15,3 +15,4 @@
 - Blog posts live in Supabase `posts`; admin is the `user_roles` admin row (first signup auto-granted via trigger) — RLS enforces writes, so admin UI uses the browser client.
 - Load the vitrine's Three.js renderer inside a browser effect and keep uploaded portrait/depth helpers separate; this avoids server-side WebGL execution and keeps photo changes local to the visitor.
 - Vitrine portrait lives in the private `vitrine` bucket + singleton `vitrine_settings` row; visitors get it only via the `getVitrinePortraitUrl` server fn signing the current path — keeps the bucket from being publicly listable.
+- Front-page Live Pulse reads `live_feed_posts` (public read, admin write); visitor votes/shares go only through the `increment_feed_metric` SECURITY DEFINER RPC, which whitelists counters — keeps anonymous voting without table write access.

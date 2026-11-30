@@ -113,6 +113,57 @@ export type Database = {
         }
         Relationships: []
       }
+      live_feed_posts: {
+        Row: {
+          agree_count: number
+          category: string
+          content: string
+          created_at: string
+          disagree_count: number
+          dwell_count: number
+          id: string
+          is_hot_take: boolean
+          momentum_score: number
+          seo_keywords: string[]
+          shares_count: number
+          slug: string
+          target_path: string
+          views_count: number
+        }
+        Insert: {
+          agree_count?: number
+          category?: string
+          content: string
+          created_at?: string
+          disagree_count?: number
+          dwell_count?: number
+          id?: string
+          is_hot_take?: boolean
+          momentum_score?: number
+          seo_keywords?: string[]
+          shares_count?: number
+          slug: string
+          target_path?: string
+          views_count?: number
+        }
+        Update: {
+          agree_count?: number
+          category?: string
+          content?: string
+          created_at?: string
+          disagree_count?: number
+          dwell_count?: number
+          id?: string
+          is_hot_take?: boolean
+          momentum_score?: number
+          seo_keywords?: string[]
+          shares_count?: number
+          slug?: string
+          target_path?: string
+          views_count?: number
+        }
+        Relationships: []
+      }
       posts: {
         Row: {
           category: string
@@ -211,6 +262,31 @@ export type Database = {
           _user_id: string
         }
         Returns: boolean
+      }
+      increment_feed_metric: {
+        Args: { metric_name: string; post_id: string }
+        Returns: {
+          agree_count: number
+          category: string
+          content: string
+          created_at: string
+          disagree_count: number
+          dwell_count: number
+          id: string
+          is_hot_take: boolean
+          momentum_score: number
+          seo_keywords: string[]
+          shares_count: number
+          slug: string
+          target_path: string
+          views_count: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "live_feed_posts"
+          isOneToOne: true
+          isSetofReturn: false
+        }
       }
       publish_next_auto_post: {
         Args: { force?: boolean }

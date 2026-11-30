@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { FeedCard } from "@/components/FeedCard";
 import { FEED, type Cat } from "@/lib/feed";
 import { LiveBox } from "@/components/LiveBox";
+import { LivePulseBox } from "@/components/LivePulseBox";
 import { GalleryShowcase } from "@/components/GalleryShowcase";
 
 export const Route = createFileRoute("/")({
@@ -58,6 +59,7 @@ function Index() {
         </div>
       </section>
 
+      <LivePulseBox />
       <LiveBox />
 
       <section className="mx-auto max-w-6xl px-6 py-20">

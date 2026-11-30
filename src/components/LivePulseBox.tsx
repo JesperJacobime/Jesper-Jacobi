@@ -1,0 +1,86 @@
+import { useEffect } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Eye, ThumbsUp, ThumbsDown, Share2, TrendingUp, Instagram } from "lucide-react";
+import { toast } from "sonner";
+import { supabase } from "@/integrations/supabase/client";
+import { fetchTrendingFeed, incrementFeedMetric, timeAgo, type FeedMetric, type LiveFeedPost } from "@/lib/drama-engine";
+
+const KEY = ["live_feed_posts", "trending"];
+
+function MomentumGraph({ score }: { score: number }) {
+  const pts = [8, 14, 11, 20, 18, 27, 25, 34].map((y, i) => `${i * 20},${40 - y}`).join(" ");
+  return (
+    <div className="flex items-center gap-3">
+      <svg viewBox="0 0 140 40" className="h-10 w-32 shrink-0" aria-hidden>
+        <polyline points={pts} fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+      <p className="text-xs font-semibold tracking-wider text-primary">Score: {score.toFixed(1)} / RISING <TrendingUp className="inline h-3 w-3" /></p>
+    </div>
+  );
+}
+
+function PostCard({ p, onMetric }: { p: LiveFeedPost; onMetric: (id: string, m: FeedMetric) => void }) {
+  const share = async () => {
+    try { await navigator.clipboard.writeText(`${p.content}\n\nhttps://jesperjacobi.com${p.target_path}`); toast.success("Copied — paste it into your story"); }
+    catch { toast.error("Could not copy"); }
+    onMetric(p.id, "share");
+  };
+  return (
+    <article className="rounded-2xl border border-border bg-card/60 p-5">
+      <div className="flex items-center justify-between gap-2">
+        <span className="rounded-full border border-primary/50 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] text-primary">{p.is_hot_take ? "HOT TAKE" : p.category} · {p.category}</span>
+        <time className="text-xs text-muted-foreground">{timeAgo(p.created_at)}</time>
+      </div>
+      <p className="mt-3 text-sm leading-relaxed">{p.content}</p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+        <MomentumGraph score={Number(p.momentum_score)} />
+        <div className="flex gap-3 text-xs text-muted-foreground">
+          <span className="flex items-center gap-1"><Eye className="h-3.5 w-3.5" />{p.views_count}</span>
+          <span className="flex items-center gap-1"><ThumbsUp className="h-3.5 w-3.5" />{p.agree_count + p.disagree_count}</span>
+          <span className="flex items-center gap-1"><Share2 className="h-3.5 w-3.5" />{p.shares_count}</span>
+        </div>
+      </div>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <button onClick={() => onMetric(p.id, "agree")} className="flex items-center gap-1.5 rounded-full border border-success/50 bg-success/15 px-4 py-2 text-xs font-bold text-success transition hover:bg-success/25"><ThumbsUp className="h-3.5 w-3.5" /> ENIG (AGREE) · {p.agree_count}</button>
+        <button onClick={() => onMetric(p.id, "disagree")} className="flex items-center gap-1.5 rounded-full border border-destructive/50 bg-destructive/15 px-4 py-2 text-xs font-bold text-destructive transition hover:bg-destructive/25"><ThumbsDown className="h-3.5 w-3.5" /> UENIG (DISAGREE) · {p.disagree_count}</button>
+        <button onClick={share} className="flex items-center gap-1.5 rounded-full border border-primary/50 px-4 py-2 text-xs font-bold text-primary transition hover:bg-primary/10"><Instagram className="h-3.5 w-3.5" /> SHARE TO STORY</button>
+      </div>
+    </article>
+  );
+}
+
+export function LivePulseBox() {
+  const qc = useQueryClient();
+  const q = useQuery({ queryKey: KEY, queryFn: () => fetchTrendingFeed(3) });
+
+  useEffect(() => {
+    const ch = supabase
+      .channel(`live-pulse-${Math.random().toString(36).slice(2)}`)
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "live_feed_posts" }, () => qc.invalidateQueries({ queryKey: KEY }))
+      .subscribe();
+    return () => { supabase.removeChannel(ch); };
+  }, [qc]);
+
+  const onMetric = async (id: string, m: FeedMetric) => {
+    try { await incrementFeedMetric(id, m); qc.invalidateQueries({ queryKey: KEY }); }
+    catch { toast.error("Could not register your vote"); }
+  };
+
+  return (
+    <section className="mx-auto max-w-6xl px-6 pt-8">
+      <div className="glass-panel rounded-3xl p-6">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="font-display text-xl font-light tracking-[0.2em]">24/7 LIVE PULSE &amp; TRAFFIC</h2>
+          <span className="flex items-center gap-2 rounded-full bg-destructive/15 px-3 py-1 text-[10px] font-bold tracking-[0.25em] text-destructive">
+            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-destructive opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-destructive" /></span>LIVE
+          </span>
+        </div>
+        <div className="mt-5 grid gap-4">
+          {q.isLoading && <p className="text-sm text-muted-foreground">Loading the pulse…</p>}
+          {q.data?.length === 0 && <p className="text-sm text-muted-foreground">No takes yet.</p>}
+          {q.data?.map((p) => <PostCard key={p.id} p={p} onMetric={onMetric} />)}
+        </div>
+      </div>
+    </section>
+  );
+}
