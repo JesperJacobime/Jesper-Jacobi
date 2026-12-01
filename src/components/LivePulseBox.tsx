@@ -25,25 +25,40 @@ function PostCard({ p, onMetric }: { p: LiveFeedPost; onMetric: (id: string, m: 
     catch { toast.error("Could not copy"); }
     onMetric(p.id, "share");
   };
+  const url = `https://jesperjacobi.com${p.target_path}`;
+  const postToX = () => {
+    const text = p.content.length > 200 ? `${p.content.slice(0, 197)}…` : p.content;
+    const href = `https://x.com/intent/post?text=${encodeURIComponent(`${text} — Jesper Jacobi`)}&url=${encodeURIComponent(url)}&hashtags=JesperJacobi`;
+    window.open(href, "_blank", "noopener,noreferrer");
+    onMetric(p.id, "share");
+  };
+  const total = p.agree_count + p.disagree_count;
+  const agreePct = total ? Math.round((p.agree_count / total) * 100) : 50;
   return (
-    <article className="rounded-2xl border border-border bg-card/60 p-5">
-      <div className="flex items-center justify-between gap-2">
-        <span className="rounded-full border border-primary/50 bg-primary/10 px-2.5 py-0.5 text-[10px] font-bold tracking-[0.2em] text-primary">{p.is_hot_take ? "HOT TAKE" : p.category} · {p.category}</span>
-        <time className="text-xs text-muted-foreground">{timeAgo(p.created_at)}</time>
+    <article className="rounded-2xl border border-primary/15 bg-night p-5 shadow-[inset_0_1px_0_0_color-mix(in_oklab,var(--primary)_18%,transparent)] md:p-7">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+        <span className="min-w-0 truncate text-[11px] font-bold tracking-[0.2em] text-primary">{p.is_hot_take ? "HOT TAKE" : p.category.toUpperCase()} · {p.category.toUpperCase()}</span>
+        <time className="shrink-0 text-xs text-muted-foreground">{timeAgo(p.created_at)}</time>
       </div>
-      <p className="mt-3 text-sm leading-relaxed">{p.content}</p>
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+      <p className="mt-4 text-base leading-relaxed text-night-foreground md:text-lg">{p.content}</p>
+      <p className="mt-3 text-xs tracking-wider text-muted-foreground">Analysis by <span className="font-semibold text-primary">Jesper Jacobi</span></p>
+      <div className="mt-5 h-1 overflow-hidden rounded-full bg-destructive/40" aria-label={`${agreePct}% agree`}>
+        <div className="h-full bg-success" style={{ width: `${agreePct}%` }} />
+      </div>
+      <p className="mt-1.5 text-[11px] text-muted-foreground">{agreePct}% agree · {total} votes</p>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-primary/10 pt-4">
         <MomentumGraph score={Number(p.momentum_score)} />
         <div className="flex gap-3 text-xs text-muted-foreground">
           <span className="flex items-center gap-1"><Eye className="h-3.5 w-3.5" />{p.views_count}</span>
-          <span className="flex items-center gap-1"><ThumbsUp className="h-3.5 w-3.5" />{p.agree_count + p.disagree_count}</span>
+          <span className="flex items-center gap-1"><ThumbsUp className="h-3.5 w-3.5" />{total}</span>
           <span className="flex items-center gap-1"><Share2 className="h-3.5 w-3.5" />{p.shares_count}</span>
         </div>
       </div>
       <div className="mt-4 flex flex-wrap gap-2">
-        <button onClick={() => onMetric(p.id, "agree")} className="flex items-center gap-1.5 rounded-full border border-success/50 bg-success/15 px-4 py-2 text-xs font-bold text-success transition hover:bg-success/25"><ThumbsUp className="h-3.5 w-3.5" /> AGREE · {p.agree_count}</button>
-        <button onClick={() => onMetric(p.id, "disagree")} className="flex items-center gap-1.5 rounded-full border border-destructive/50 bg-destructive/15 px-4 py-2 text-xs font-bold text-destructive transition hover:bg-destructive/25"><ThumbsDown className="h-3.5 w-3.5" /> DISAGREE · {p.disagree_count}</button>
-        <button onClick={share} className="flex items-center gap-1.5 rounded-full border border-primary/50 px-4 py-2 text-xs font-bold text-primary transition hover:bg-primary/10"><Instagram className="h-3.5 w-3.5" /> SHARE TO STORY</button>
+        <button onClick={() => onMetric(p.id, "agree")} className="flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-4 py-2 text-xs font-bold text-foreground transition hover:border-success/60 hover:text-success"><ThumbsUp className="h-3.5 w-3.5" /> AGREE · {p.agree_count}</button>
+        <button onClick={() => onMetric(p.id, "disagree")} className="flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-4 py-2 text-xs font-bold text-foreground transition hover:border-destructive/60 hover:text-destructive"><ThumbsDown className="h-3.5 w-3.5" /> DISAGREE · {p.disagree_count}</button>
+        <button onClick={postToX} className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:opacity-90"><span aria-hidden className="text-sm leading-none">𝕏</span> POST ON X</button>
+        <button onClick={share} className="flex items-center gap-1.5 rounded-full border border-primary/40 px-4 py-2 text-xs font-bold text-primary transition hover:bg-primary/10"><Instagram className="h-3.5 w-3.5" /> SHARE TO STORY</button>
       </div>
     </article>
   );
