@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { publishNews } from "@/lib/news-engine.server";
+import { postPendingToX } from "@/lib/x-poster.server";
 
-/** Called by an external scheduler every 6 hours. Requires the NEWS_CRON_SECRET header. */
+/** Called by an external scheduler every 1-2 hours. Requires the NEWS_CRON_SECRET header. */
 export const Route = createFileRoute("/api/public/news-cron")({
   staticData: { sitemap: false },
   server: {
@@ -18,7 +19,8 @@ export const Route = createFileRoute("/api/public/news-cron")({
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
         const { error: dramaError } = await (supabaseAdmin as any).rpc("publish_drama_post", { force: false });
         if (dramaError) console.error("drama post failed", dramaError);
-        return Response.json({ ...r, hotTake: !dramaError });
+        const x = await postPendingToX();
+        return Response.json({ ...r, hotTake: !dramaError, x });
       },
     },
   },
