@@ -27,7 +27,7 @@ export function buildTweet(content: string, targetPath: string): string {
   return `${text}\n${link}`;
 }
 
-async function postTweet(text: string): Promise<{ id?: string; error?: string }> {
+async function postTweet(text: string): Promise<{ id?: string | undefined; error?: string }> {
   const k = xKeys();
   if (!k) return { error: "X keys not configured" };
   const url = "https://api.twitter.com/2/tweets";
