@@ -20,6 +20,7 @@ export type Database = {
           keywords: string[]
           reply_text: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           keywords?: string[]
@@ -40,6 +41,7 @@ export type Database = {
           times_used: number
           title: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           id?: string
@@ -64,6 +66,7 @@ export type Database = {
           id: string
           sender_role: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -91,6 +94,7 @@ export type Database = {
           target_path: string
           times_used: number
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -119,6 +123,7 @@ export type Database = {
           id: string
           text: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -142,6 +147,7 @@ export type Database = {
           source_url: string | null
           title: string
         }
+        ComputedFields: never
         Insert: {
           category?: string | null
           content: string
@@ -183,6 +189,7 @@ export type Database = {
           x_post_id: string | null
           x_posted_at: string | null
         }
+        ComputedFields: never
         Insert: {
           agree_count?: number
           category?: string
@@ -235,6 +242,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           content?: string
@@ -269,6 +277,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -290,6 +299,7 @@ export type Database = {
           portrait_url: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           depth?: number
           id?: number
