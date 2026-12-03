@@ -1,8 +1,8 @@
 import { createServerFn } from "@tanstack/react-start";
-import { signCurrentPortrait } from "./vitrine.server";
+import { currentPortraitUrl } from "./vitrine.server";
 
-// Only ever signs the one portrait chosen in /admin — never an arbitrary file.
+// Returns a same-origin URL that checks the selected portrait on every request.
 export const getVitrinePortraitUrl = createServerFn({ method: "GET" }).handler(async () => {
-  try { return { url: await signCurrentPortrait() }; }
+  try { return { url: await currentPortraitUrl() }; }
   catch (e) { console.error("vitrine portrait", e); return { url: null }; }
 });

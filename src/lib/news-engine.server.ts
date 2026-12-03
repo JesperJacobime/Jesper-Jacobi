@@ -1,9 +1,11 @@
 import { NEWS_FEEDS, parseRss, buildPost } from "./news-engine";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { Database } from "@/integrations/supabase/types";
 
 /** Posts one fresh (never-seen) news item if the newest feed post is older than minAgeMs. */
-export async function publishNews(minAgeMs: number): Promise<{ posted: boolean; reason?: string }> {
-  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-  const db = supabaseAdmin as any;
+export async function publishNews(db: SupabaseClient<Database>, userId: string, minAgeMs: number): Promise<{ posted: boolean; reason?: string }> {
+  const { data: isAdmin, error: roleError } = await db.rpc("has_role", { _user_id: userId, _role: "admin" });
+  if (roleError || isAdmin !== true) throw new Error("Only administrators can publish news");
   const { data: latest } = await db.from("feed_posts").select("created_at").order("created_at", { ascending: false }).limit(1).maybeSingle();
   if (latest && Date.now() - new Date(latest.created_at).getTime() <= minAgeMs) return { posted: false, reason: "recent" };
   for (const f of [...NEWS_FEEDS].sort(() => Math.random() - 0.5)) {
