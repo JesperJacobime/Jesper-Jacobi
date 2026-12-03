@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -130,6 +130,7 @@ function Dashboard({ user }: { user: User }) {
           </div>
         </div>
         <div className="flex items-center gap-3 text-xs">
+          <Link to="/connect" className="opacity-70 hover:opacity-100">Connect an assistant</Link>
           <a href="/blog" target="_blank" rel="noreferrer" className="opacity-70 hover:opacity-100">View blog ↗</a>
           <button onClick={signOut} className="rounded-full border border-neon-cyan/30 px-4 py-2 hover:border-neon-cyan">Log out</button>
           <button onClick={() => setEditing("new")} className="rounded-full bg-neon-cyan px-4 py-2 font-bold text-night hover:bg-neon-pink hover:text-night-foreground">+ New post</button>

@@ -10,9 +10,10 @@ const appName = "Jesper Jacobi";
 const clients = ["ChatGPT", "Claude", "Claude Code", "Other MCP clients"] as const;
 
 export const Route = createFileRoute("/connect")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
+      { name: "robots", content: "noindex, nofollow" },
       { title: "Connect your AI assistant — Jesper Jacobi" },
       { name: "description", content: "Connect ChatGPT, Claude, Claude Code or another AI assistant to Jesper Jacobi's published analyses, and refresh your connection after updates." },
       { property: "og:title", content: "Connect your AI assistant — Jesper Jacobi" },
