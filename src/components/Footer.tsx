@@ -17,6 +17,9 @@ export function Footer() {
               {n.label.toUpperCase()}
             </Link>
           ))}
+          <Link to="/connect" className="opacity-60 hover:opacity-100 [&.active]:text-primary [&.active]:opacity-100">
+            CONNECT AN ASSISTANT
+          </Link>
         </nav>
       </div>
       <div className="border-t border-night-foreground/10 py-4 text-center text-[11px] tracking-[0.2em] opacity-50">

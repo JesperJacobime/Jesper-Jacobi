@@ -14,3 +14,4 @@
 - [x] Live Pulse in English; hot-take hooks/angles stored in DB, 2-hour publishing gate
 - [x] Add agent integrations (MCP) with OAuth-protected read tools and browser-local companion tools
 - [ ] Publish to activate Supabase OAuth and run the hosted end-to-end consent test — waiting for the owner to publish this revision
+- [x] Add an assistant connection guide with copyable URL, client-specific connect and refresh steps, and a footer link.
