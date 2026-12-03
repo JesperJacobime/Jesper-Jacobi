@@ -7,9 +7,15 @@ export const Route = createFileRoute("/api/public/news-cron")({
   staticData: { sitemap: false },
   server: {
     handlers: {
-      POST: async ({ request }) => {
+      GET: async ({ request }) => run(request),
+      POST: async ({ request }) => run(request),
+    },
+  },
+});
+
+async function run(request: Request): Promise<Response> {
         const secret = process.env["NEWS_CRON_SECRET"];
-        const given = request.headers.get("x-cron-secret") ?? "";
+        const given = request.headers.get("x-cron-secret") ?? new URL(request.url).searchParams.get("key") ?? "";
         if (!secret || given.length !== secret.length) return new Response("Unauthorized", { status: 401 });
         let diff = 0;
         for (let i = 0; i < secret.length; i++) diff |= secret.charCodeAt(i) ^ given.charCodeAt(i);
@@ -21,7 +27,4 @@ export const Route = createFileRoute("/api/public/news-cron")({
         if (dramaError) console.error("drama post failed", dramaError);
         const x = await postPendingToX();
         return Response.json({ ...r, hotTake: !dramaError, x });
-      },
-    },
-  },
-});
+}
