@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CategoryPage } from "@/components/CategoryPage";
+import { Header } from "@/components/Header";
+import { FeedCard } from "@/components/FeedCard";
 import { HackConsole } from "@/components/HackConsole";
+import { FEED } from "@/lib/feed";
 
 export const Route = createFileRoute("/hack")({
   staticData: { sitemap: true },
@@ -16,15 +18,18 @@ export const Route = createFileRoute("/hack")({
     ],
     links: [{ rel: "canonical", href: "https://jesperjacobi.com/hack" }],
   }),
-  component: () => (
-    <>
-      <CategoryPage
-        kicker="HACK"
-        title="Code & Studio Hacks"
-        text="Shortcuts, scripts and tricks that make production and coding faster."
-        cats={["Code", "Guide"]}
-      />
-      <HackConsole />
-    </>
-  ),
+  component: () => {
+    const items = FEED.filter((f) => f.cat === "Code" || f.cat === "Guide");
+    return (
+      <div className="min-h-screen bg-night text-night-foreground">
+        <Header />
+        <HackConsole />
+        <section className="mx-auto max-w-6xl px-6 py-16">
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {items.map((f) => <FeedCard key={f.title} f={f} />)}
+          </div>
+        </section>
+      </div>
+    );
+  },
 });

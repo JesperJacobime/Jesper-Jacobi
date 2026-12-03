@@ -428,7 +428,7 @@ export function HackConsole() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center w-full">
           
           {/* ================= LEFT COLUMN: BRAND PITCH & INTERACTIVE TRIGGERS ================= */}
-          <div className="lg:col-span-6 space-y-6">
+          <div className="lg:col-span-6 order-2 lg:order-1 space-y-6">
             
             {/* Live Corridor Status Badge */}
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-night/90 border border-neon-cyan/30 shadow-[0_0_25px_rgba(6,182,212,0.15)]">
@@ -563,7 +563,7 @@ export function HackConsole() {
           </div>
 
           {/* ================= RIGHT COLUMN: INTERACTIVE MACOS/IOS TERMINAL & CODE IDE ================= */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-6 order-1 lg:order-2">
             <div className={`relative rounded-2xl bg-night/90 backdrop-blur-2xl border transition-all duration-500 shadow-[0_25px_70px_rgba(0,0,0,0.75)] overflow-hidden ${
               sniperActive 
                 ? 'border-neon-cyan/60 shadow-[0_0_50px_rgba(6,182,212,0.25)]' 
