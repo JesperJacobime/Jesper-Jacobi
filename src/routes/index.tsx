@@ -7,6 +7,8 @@ import { FEED, type Cat } from "@/lib/feed";
 import { LiveBox } from "@/components/LiveBox";
 import { LivePulseBox } from "@/components/LivePulseBox";
 import { GalleryShowcase } from "@/components/GalleryShowcase";
+import { useWebMCP } from "use-webmcp-tool";
+import { runWebMCPTool } from "@/lib/webmcp-telemetry";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -40,6 +42,40 @@ function Index() {
   const [filter, setFilter] = useState<Cat | null>(null);
   const items = filter ? FEED.filter((f) => f.cat === filter) : FEED;
 
+  function changeFilter(next: Cat | null) {
+    if (next !== null && !CATS.some(({ c }) => c === next)) throw new Error("Unknown category; expected Music, Code, Guide, Travel, Deal, or All.");
+    setFilter(next);
+  }
+
+  useWebMCP({
+    name: "list_feed_items",
+    description: "List the feed items currently shown on Jesper Jacobi's homepage, respecting the active category filter.",
+    inputSchema: { type: "object", properties: {}, additionalProperties: false },
+    annotations: { readOnlyHint: true, untrustedContentHint: true },
+    execute: () => runWebMCPTool("list_feed_items", () =>
+      items.length === 0
+        ? "No feed items shown."
+        : items.map((item) => `${item.cat}: ${item.title} (${item.date})`).join("\n")),
+  });
+
+  useWebMCP({
+    name: "filter_feed_items",
+    description: "Change the homepage feed category to Music, Code, Guide, Travel, Deal, or All.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        category: { type: "string", enum: ["All", "Music", "Code", "Guide", "Travel", "Deal"], description: "The feed category to show." },
+      },
+      required: ["category"],
+      additionalProperties: false,
+    },
+    execute: ({ category }: { category: string }) => runWebMCPTool("filter_feed_items", () => {
+      if (category !== "All" && !CATS.some(({ c }) => c === category)) throw new Error("Unknown category; expected Music, Code, Guide, Travel, Deal, or All.");
+      changeFilter(category === "All" ? null : category as Cat);
+      return category === "All" ? "Showing all feed items." : `Showing ${category} feed items.`;
+    }),
+  });
+
   return (
     <div className="min-h-screen">
       <Header />
@@ -71,7 +107,7 @@ function Index() {
           </div>
           <div className="flex flex-wrap gap-2">
             {CATS.map(({ c, icon: Icon }) => (
-              <button key={c} onClick={() => setFilter(filter === c ? null : c)}
+              <button key={c} onClick={() => changeFilter(filter === c ? null : c)}
                 className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold tracking-widest transition ${filter === c ? "border-foreground bg-foreground text-background" : "border-border bg-card hover:border-foreground"}`}>
                 <Icon className="h-3 w-3" /> {c.toUpperCase()} · {FEED.filter((f) => f.cat === c).length}
               </button>

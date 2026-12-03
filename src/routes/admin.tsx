@@ -8,10 +8,14 @@ import logo from "@/assets/jesper-jacobi-logo.png.asset.json";
 import { AutoEngineAdmin } from "@/components/AutoEngineAdmin";
 import { VitrineAdmin } from "@/components/VitrineAdmin";
 import { POST_CATS, deletePost, formatDate, isAdmin, listAllPosts, savePost, slugify, type Post } from "@/lib/posts";
+import { oauthReturnPath } from "@/lib/oauth-return-path";
 
 export const Route = createFileRoute("/admin")({
   staticData: { sitemap: false },
   ssr: false,
+  validateSearch: (search: Record<string, unknown>) => ({
+    next: typeof search["next"] === "string" ? search["next"] : "",
+  }),
   head: () => ({
     meta: [
       { title: "Admin — Jesper Jacobi" },
@@ -29,6 +33,7 @@ export const Route = createFileRoute("/admin")({
 const input = "w-full rounded-md border border-neon-cyan/25 bg-night px-3 py-2 text-sm text-night-foreground outline-none focus:border-neon-cyan";
 
 function AdminPage() {
+  const { next } = Route.useSearch();
   const [user, setUser] = useState<User | null | undefined>(undefined);
   useEffect(() => {
     supabase.auth.getUser().then(({ data }) => setUser(data.user ?? null));
@@ -38,6 +43,10 @@ function AdminPage() {
     return () => sub.subscription.unsubscribe();
   }, []);
 
+  useEffect(() => {
+    if (user && next) window.location.assign(oauthReturnPath(next));
+  }, [user, next]);
+
   return (
     <div className="min-h-screen bg-night text-night-foreground">
       {user === undefined ? <p className="p-10 opacity-60">Loading…</p> : user ? <Dashboard user={user} /> : <Login />}
@@ -46,6 +55,7 @@ function AdminPage() {
 }
 
 function Login() {
+  const { next } = Route.useSearch();
   const [mode, setMode] = useState<"in" | "up">("in");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -53,9 +63,11 @@ function Login() {
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setBusy(true);
+    const returnPath = next ? oauthReturnPath(next) : "/admin";
+    const emailRedirectTo = new URL(returnPath, window.location.origin).href;
     const res = mode === "in"
       ? await supabase.auth.signInWithPassword({ email, password })
-      : await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/admin` } });
+      : await supabase.auth.signUp({ email, password, options: { emailRedirectTo } });
     setBusy(false);
     if (res.error) return void toast.error(res.error.message);
     if (mode === "up" && !res.data.session) toast.success("Check your email to confirm your account.");

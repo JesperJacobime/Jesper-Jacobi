@@ -17,3 +17,4 @@
 - Vitrine portrait lives in the private `vitrine` bucket + singleton `vitrine_settings` row; visitors get it only via the `getVitrinePortraitUrl` server fn signing the current path — keeps the bucket from being publicly listable.
 - Front-page Live Pulse reads `live_feed_posts` (public read, admin write); visitor votes/shares go only through the `increment_feed_metric` SECURITY DEFINER RPC, which whitelists counters — keeps anonymous voting without table write access.
 - Live Pulse hot takes are generated in SQL (`publish_drama_post`) from `drama_hooks`/`drama_angles`; the 2h gate lives in SQL so anonymous page loads can trigger it without write access.
+- Agent integrations use `@lovable.dev/mcp-js` at `/mcp` with Supabase OAuth and caller-scoped read-only tools; browser-local WebMCP registrations stay in their owning components so external agents retain existing authentication and permissions.
