@@ -25,13 +25,6 @@ function PostCard({ p, onMetric }: { p: LiveFeedPost; onMetric: (id: string, m: 
     catch { toast.error("Could not copy"); }
     onMetric(p.id, "share");
   };
-  const url = `https://jesperjacobi.com${p.target_path}`;
-  const postToX = () => {
-    const text = p.content.length > 200 ? `${p.content.slice(0, 197)}…` : p.content;
-    const href = `https://x.com/intent/post?text=${encodeURIComponent(`${text} — Jesper Jacobi`)}&url=${encodeURIComponent(url)}&hashtags=JesperJacobi`;
-    window.open(href, "_blank", "noopener,noreferrer");
-    onMetric(p.id, "share");
-  };
   const total = p.agree_count + p.disagree_count;
   const agreePct = total ? Math.round((p.agree_count / total) * 100) : 50;
   return (
@@ -57,7 +50,6 @@ function PostCard({ p, onMetric }: { p: LiveFeedPost; onMetric: (id: string, m: 
       <div className="mt-4 flex flex-wrap gap-2">
         <button onClick={() => onMetric(p.id, "agree")} className="flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-4 py-2 text-xs font-bold text-foreground transition hover:border-success/60 hover:text-success"><ThumbsUp className="h-3.5 w-3.5" /> AGREE · {p.agree_count}</button>
         <button onClick={() => onMetric(p.id, "disagree")} className="flex items-center gap-1.5 rounded-full border border-border bg-card/60 px-4 py-2 text-xs font-bold text-foreground transition hover:border-destructive/60 hover:text-destructive"><ThumbsDown className="h-3.5 w-3.5" /> DISAGREE · {p.disagree_count}</button>
-        <button onClick={postToX} className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-bold text-primary-foreground transition hover:opacity-90"><span aria-hidden className="text-sm leading-none">𝕏</span> POST ON X</button>
         <button onClick={share} className="flex items-center gap-1.5 rounded-full border border-primary/40 px-4 py-2 text-xs font-bold text-primary transition hover:bg-primary/10"><Instagram className="h-3.5 w-3.5" /> SHARE TO STORY</button>
       </div>
     </article>
