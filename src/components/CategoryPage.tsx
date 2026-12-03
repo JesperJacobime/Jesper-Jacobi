@@ -28,6 +28,9 @@ export function CategoryPage({
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((f) => <FeedCard key={f.title} f={f} />)}
         </div>
+        {items.length === 0 && (
+          <p className="max-w-2xl text-sm opacity-80 md:text-base">New stories are on the way. Meanwhile, this page is where Jesper Jacobi shares {kicker.toLowerCase()} notes: {text.charAt(0).toLowerCase() + text.slice(1)}</p>
+        )}
       </section>
     </div>
   );

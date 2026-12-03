@@ -5,18 +5,27 @@ import { getPublishedPost, formatDate } from "@/lib/posts";
 
 export const Route = createFileRoute("/blog/$slug")({
   staticData: { sitemap: false },
-  head: ({ params }) => ({
-    meta: [
-      { title: "Blog post — Jesper Jacobi" },
-      { name: "description", content: "A post from Jesper Jacobi's blog." },
-      { property: "og:title", content: "Blog post — Jesper Jacobi" },
-      { property: "og:description", content: "A post from Jesper Jacobi's blog." },
-      { property: "og:url", content: `https://jesperjacobi.com/blog/${params.slug}` },
-      { property: "og:type", content: "article" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [{ rel: "canonical", href: `https://jesperjacobi.com/blog/${params.slug}` }],
-  }),
+  loader: async ({ params }) => ({ post: await getPublishedPost(params.slug).catch(() => null) }),
+  head: ({ params, loaderData }) => {
+    const p = loaderData?.post;
+    const title = p ? `${p.title} — Jesper Jacobi` : "Blog post — Jesper Jacobi";
+    const desc = p?.excerpt || (p ? `${p.title}: a ${p.category.toLowerCase()} post by Jesper Jacobi.` : "A post from Jesper Jacobi's blog.");
+    const url = `https://jesperjacobi.com/blog/${params.slug}`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: desc },
+        { property: "og:url", content: url },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(p?.cover_url?.startsWith("https://") ? [{ property: "og:image", content: p.cover_url }, { name: "twitter:image", content: p.cover_url }] : []),
+        ...(p ? [] : [{ name: "robots", content: "noindex" }]),
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: PostPage,
 });
 

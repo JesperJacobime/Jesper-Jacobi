@@ -79,6 +79,7 @@ function Index() {
   return (
     <div className="min-h-screen">
       <Header />
+      <h1 className="mx-auto max-w-6xl px-6 pt-6 text-center font-display text-xl font-black tracking-wide md:text-2xl">Jesper Jacobi — electronic music, studio & code hacks, travel</h1>
       <GalleryShowcase />
 
 

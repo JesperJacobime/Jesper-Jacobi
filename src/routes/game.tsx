@@ -5,9 +5,9 @@ export const Route = createFileRoute("/game")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Game — Jesper Jacobi" },
+      { title: "Beat Catcher Arcade Game — Jesper Jacobi" },
       { name: "description", content: "Play Beat Catcher, a neon arcade mini-game by Jesper Jacobi." },
-      { property: "og:title", content: "Game — Jesper Jacobi" },
+      { property: "og:title", content: "Beat Catcher Arcade Game — Jesper Jacobi" },
       { property: "og:description", content: "Play Beat Catcher, a neon arcade mini-game by Jesper Jacobi." },
       { property: "og:url", content: "https://jesperjacobi.com/game" },
       { property: "og:type", content: "website" },

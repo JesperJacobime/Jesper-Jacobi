@@ -7,10 +7,10 @@ export const Route = createFileRoute("/travel")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Travel — Jesper Jacobi" },
-      { name: "description", content: "Travel stories and guides for the nomad producer, from Jesper Jacobi." },
-      { property: "og:title", content: "Travel — Jesper Jacobi" },
-      { property: "og:description", content: "Travel stories and guides for the nomad producer, from Jesper Jacobi." },
+      { title: "Travel Stories & Hotel Finder for Music Nomads — Jesper Jacobi" },
+      { name: "description", content: "Festival trips, nomad studio cities and travel guides from Jesper Jacobi, with a hotel search and AI concierge for your next trip." },
+      { property: "og:title", content: "Travel Stories & Hotel Finder for Music Nomads — Jesper Jacobi" },
+      { property: "og:description", content: "Festival trips, nomad studio cities and travel guides from Jesper Jacobi, with a hotel search and AI concierge for your next trip." },
       { property: "og:url", content: "https://jesperjacobi.com/travel" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

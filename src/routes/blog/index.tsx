@@ -31,7 +31,7 @@ function BlogIndex() {
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {isLoading && <p className="opacity-60">Loading…</p>}
           {error && <p className="text-neon-pink">Couldn't load posts.</p>}
-          {data?.length === 0 && <p className="opacity-60">No posts yet — stay tuned.</p>}
+          {data?.length === 0 && <p className="opacity-80 sm:col-span-2 lg:col-span-3">No posts yet. This journal will hold Jesper Jacobi's studio notes, production and code hacks, and travel logs from festivals and nomad studios. Meanwhile, catch the latest takes on the <Link to="/live" className="text-neon-cyan underline">Live feed</Link>.</p>}
           {data?.map((p) => (
             <Link key={p.id} to="/blog/$slug" params={{ slug: p.slug }} className="group overflow-hidden rounded-xl border border-neon-cyan/20 bg-card text-card-foreground transition hover:-translate-y-1 hover:border-neon-cyan">
               {p.cover_url && <div className="aspect-[4/3] overflow-hidden"><img src={p.cover_url} alt="" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" /></div>}

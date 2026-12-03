@@ -81,11 +81,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jesper Jacobi" },
-      { name: "description", content: "Music, media and tech by Jesper Jacobi." },
+      { title: "Jesper Jacobi — Electronic & Cyberpunk Music" },
+      { name: "description", content: "Electronic and cyberpunk music by Jesper Jacobi, plus studio and code hacks, travel stories, live takes and arcade games." },
       
-      { property: "og:title", content: "Jesper Jacobi" },
-      { property: "og:description", content: "Music, media and tech by Jesper Jacobi." },
+      { property: "og:title", content: "Jesper Jacobi — Electronic & Cyberpunk Music" },
+      { property: "og:description", content: "Electronic and cyberpunk music by Jesper Jacobi, plus studio and code hacks, travel stories, live takes and arcade games." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       
