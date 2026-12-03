@@ -7,7 +7,7 @@ import { getVitrineSettings } from "@/lib/vitrine";
 type View = "3d" | "depth" | "original";
 type Light = "white" | "champagne" | "noir";
 const LIGHTS: { id: Light; label: string }[] = [
-  { id: "white", label: "White" }, { id: "champagne", label: "Gold" }, { id: "noir", label: "Noir" },
+  { id: "white", label: "White" }, { id: "champagne", label: "Platinum" }, { id: "noir", label: "Noir" },
 ];
 
 export function VitrineBox() {

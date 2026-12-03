@@ -1,6 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 
-export const POST_CATS = ["Music", "Code", "Guide", "Travel", "Deal"] as const;
+export const POST_CATS = ["Music", "AI", "Technology", "Business", "Travel", "Creativity", "Personal", "Code", "Guide", "Deal"] as const;
 
 export type Post = {
   id: string;

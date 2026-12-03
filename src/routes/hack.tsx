@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useState } from "react";
 import { Header } from "@/components/Header";
 import { FeedCard } from "@/components/FeedCard";
 import { HackConsole } from "@/components/HackConsole";
@@ -18,21 +19,32 @@ export const Route = createFileRoute("/hack")({
     ],
     links: [{ rel: "canonical", href: "https://jesperjacobi.com/hack" }],
   }),
-  component: () => {
-    const items = FEED.filter((f) => f.cat === "Code" || f.cat === "Guide");
-    return (
-      <div className="min-h-screen bg-night text-night-foreground">
-        <Header />
-        <HackConsole />
-        <section className="mx-auto max-w-6xl px-6 py-16">
-          <p className="font-display text-xs font-extrabold tracking-[0.3em] text-neon-cyan">HACK</p>
-          <h1 className="mt-3 font-display text-4xl font-black md:text-5xl">Code, security & studio hacks</h1>
-          <p className="mt-4 max-w-2xl text-sm opacity-80 md:text-base">Practical tips from Jesper Jacobi's own setup: small scripts that automate studio chores, DAW shortcuts that speed up a session, and security basics for keeping your music, accounts and gear safe. Try the terminal above, then dig into the guides below.</p>
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((f) => <FeedCard key={f.title} f={f} />)}
-          </div>
-        </section>
-      </div>
-    );
-  },
+  component: HackPage,
 });
+
+const HACK_CATS = ["AI Tools", "Digital Hacks", "Coding", "API & Integrations", "Automation", "Tutorials", "Tech Discoveries", "AI & Music"];
+
+function HackPage() {
+  const [q, setQ] = useState("");
+  const term = q.trim().toLowerCase();
+  const items = FEED.filter((f) => (f.cat === "Code" || f.cat === "Guide") && (!term || `${f.title} ${f.text}`.toLowerCase().includes(term)));
+  return (
+    <div className="min-h-screen">
+      <Header />
+      <HackConsole />
+      <section className="mx-auto max-w-6xl px-6 py-20">
+        <p className="text-[11px] tracking-[0.3em] text-muted-foreground">HACK · EXPLORE. EXPERIMENT. INNOVATE.</p>
+        <h1 className="reveal mt-4 max-w-3xl font-editorial text-5xl md:text-6xl">Digital hacks, AI tools & practical code.</h1>
+        <p className="mt-6 max-w-2xl text-muted-foreground">Practical tips from Jesper Jacobi's own setup: small scripts that automate studio chores, DAW shortcuts, AI experiments and security basics. Try the terminal above, then dig into the guides below.</p>
+        <div className="mt-8 flex flex-wrap gap-2" aria-label="Topics">
+          {HACK_CATS.map((c) => <span key={c} className="rounded-full hairline px-3 py-1.5 text-[11px] tracking-widest text-muted-foreground">{c.toUpperCase()}</span>)}
+        </div>
+        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search hacks & guides" aria-label="Search hacks and guides" className="mt-8 w-full max-w-md rounded-full hairline bg-card px-5 py-3 text-sm outline-hidden focus:border-primary" />
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((f) => <FeedCard key={f.title} f={f} />)}
+        </div>
+        {items.length === 0 && <p className="mt-10 text-muted-foreground">Nothing matches that search yet.</p>}
+      </section>
+    </div>
+  );
+}

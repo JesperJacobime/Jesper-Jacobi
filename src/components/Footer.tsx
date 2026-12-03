@@ -1,28 +1,34 @@
 import { Link } from "@tanstack/react-router";
-import { NAV } from "./Header";
+import { NAV, SECONDARY } from "./Header";
 import logo from "@/assets/jesper-jacobi-logo.png.asset.json";
 
 export function Footer() {
   return (
-    <footer className="border-t border-night-foreground/10 bg-night text-night-foreground">
-      <div className="mx-auto flex max-w-6xl flex-col gap-8 px-6 py-10 md:flex-row md:items-center md:justify-between">
-        <Link to="/" className="block w-fit">
-          <img src={logo.url} alt="Jesper Jacobi logo" className="h-12 w-12 rounded" />
-          <div className="mt-2 font-display text-sm font-extrabold tracking-[0.2em]">JESPER JACOBI</div>
-          <div className="mt-1 text-[10px] tracking-[0.3em] text-neon-amber">MUSIC · MEDIA · TECH</div>
-        </Link>
-        <nav className="flex flex-wrap gap-x-6 gap-y-3 text-xs font-medium tracking-[0.15em]">
-          {NAV.map((n) => (
-            <Link key={n.to} to={n.to} className="opacity-60 hover:opacity-100 [&.active]:text-neon-cyan [&.active]:opacity-100">
-              {n.label.toUpperCase()}
-            </Link>
-          ))}
-          <Link to="/connect" className="opacity-60 hover:opacity-100 [&.active]:text-primary [&.active]:opacity-100">
-            CONNECT AN ASSISTANT
+    <footer className="border-t border-border bg-background">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
+        <div>
+          <Link to="/" className="flex w-fit items-center gap-3">
+            <img src={logo.url} alt="Jesper Jacobi logo" className="h-10 w-10 rounded-lg" />
+            <span className="font-display text-sm font-semibold tracking-[0.2em]">JESPER JACOBI</span>
           </Link>
+          <p className="mt-5 font-editorial text-3xl">Beyond boundaries.</p>
+          <p className="mt-2 text-xs tracking-[0.2em] text-muted-foreground">MUSIC · TECHNOLOGY · INNOVATION · BUSINESS</p>
+        </div>
+        <nav aria-label="Footer" className="flex flex-col gap-3 text-xs tracking-[0.18em]">
+          {NAV.map((n) => (
+            <Link key={n.to} to={n.to} className="w-fit text-muted-foreground hover:text-foreground">{n.label.toUpperCase()}</Link>
+          ))}
+        </nav>
+        <nav aria-label="More" className="flex flex-col gap-3 text-xs tracking-[0.18em]">
+          {SECONDARY.map((n) => (
+            <Link key={n.to} to={n.to} className="w-fit text-muted-foreground hover:text-foreground">{n.label.toUpperCase()}</Link>
+          ))}
+          <Link to="/travel" className="w-fit text-muted-foreground hover:text-foreground">TRAVEL</Link>
+          <Link to="/connect" className="w-fit text-muted-foreground hover:text-foreground">CONNECT AN ASSISTANT</Link>
+          <Link to="/contact" className="mt-3 w-fit rounded-full hairline px-4 py-2 text-foreground hover:bg-card">WORK WITH JESPER →</Link>
         </nav>
       </div>
-      <div className="border-t border-night-foreground/10 py-4 text-center text-[11px] tracking-[0.2em] opacity-50">
+      <div className="border-t border-border py-5 text-center text-[11px] tracking-[0.2em] text-muted-foreground">
         © {new Date().getFullYear()} JESPER JACOBI
       </div>
     </footer>

@@ -12,14 +12,17 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ConnectRouteImport } from './routes/connect'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as GameRouteImport } from './routes/game'
 import { Route as HackRouteImport } from './routes/hack'
 import { Route as JesperJacobiRouteImport } from './routes/jesper-jacobi'
+import { Route as LabRouteImport } from './routes/lab'
 import { Route as LiveRouteImport } from './routes/live'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MusicRouteImport } from './routes/music'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TravelRouteImport } from './routes/travel'
+import { Route as VenturesRouteImport } from './routes/ventures'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
@@ -41,6 +44,11 @@ const ConnectRoute = ConnectRouteImport.update({
   path: '/connect',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GameRoute = GameRouteImport.update({
   id: '/game',
   path: '/game',
@@ -54,6 +62,11 @@ const HackRoute = HackRouteImport.update({
 const JesperJacobiRoute = JesperJacobiRouteImport.update({
   id: '/jesper-jacobi',
   path: '/jesper-jacobi',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LabRoute = LabRouteImport.update({
+  id: '/lab',
+  path: '/lab',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LiveRoute = LiveRouteImport.update({
@@ -79,6 +92,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const TravelRoute = TravelRouteImport.update({
   id: '/travel',
   path: '/travel',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VenturesRoute = VenturesRouteImport.update({
+  id: '/ventures',
+  path: '/ventures',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char91DotwellKnownChar93OauthProtectedResourceRoute =
@@ -113,14 +131,17 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/connect': typeof ConnectRoute
+  '/contact': typeof ContactRoute
   '/game': typeof GameRoute
   '/hack': typeof HackRoute
   '/jesper-jacobi': typeof JesperJacobiRoute
+  '/lab': typeof LabRoute
   '/live': typeof LiveRoute
   '/mcp': typeof McpRoute
   '/music': typeof MusicRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/travel': typeof TravelRoute
+  '/ventures': typeof VenturesRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -131,14 +152,17 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/connect': typeof ConnectRoute
+  '/contact': typeof ContactRoute
   '/game': typeof GameRoute
   '/hack': typeof HackRoute
   '/jesper-jacobi': typeof JesperJacobiRoute
+  '/lab': typeof LabRoute
   '/live': typeof LiveRoute
   '/mcp': typeof McpRoute
   '/music': typeof MusicRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/travel': typeof TravelRoute
+  '/ventures': typeof VenturesRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog': typeof BlogIndexRoute
@@ -150,14 +174,17 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/connect': typeof ConnectRoute
+  '/contact': typeof ContactRoute
   '/game': typeof GameRoute
   '/hack': typeof HackRoute
   '/jesper-jacobi': typeof JesperJacobiRoute
+  '/lab': typeof LabRoute
   '/live': typeof LiveRoute
   '/mcp': typeof McpRoute
   '/music': typeof MusicRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/travel': typeof TravelRoute
+  '/ventures': typeof VenturesRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -170,14 +197,17 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/connect'
+    | '/contact'
     | '/game'
     | '/hack'
     | '/jesper-jacobi'
+    | '/lab'
     | '/live'
     | '/mcp'
     | '/music'
     | '/sitemap.xml'
     | '/travel'
+    | '/ventures'
     | '/.well-known/oauth-protected-resource'
     | '/blog/$slug'
     | '/blog/'
@@ -188,14 +218,17 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/connect'
+    | '/contact'
     | '/game'
     | '/hack'
     | '/jesper-jacobi'
+    | '/lab'
     | '/live'
     | '/mcp'
     | '/music'
     | '/sitemap.xml'
     | '/travel'
+    | '/ventures'
     | '/.well-known/oauth-protected-resource'
     | '/blog/$slug'
     | '/blog'
@@ -206,14 +239,17 @@ export interface FileRouteTypes {
     | '/'
     | '/admin'
     | '/connect'
+    | '/contact'
     | '/game'
     | '/hack'
     | '/jesper-jacobi'
+    | '/lab'
     | '/live'
     | '/mcp'
     | '/music'
     | '/sitemap.xml'
     | '/travel'
+    | '/ventures'
     | '/.well-known/oauth-protected-resource'
     | '/blog/$slug'
     | '/blog/'
@@ -225,14 +261,17 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   ConnectRoute: typeof ConnectRoute
+  ContactRoute: typeof ContactRoute
   GameRoute: typeof GameRoute
   HackRoute: typeof HackRoute
   JesperJacobiRoute: typeof JesperJacobiRoute
+  LabRoute: typeof LabRoute
   LiveRoute: typeof LiveRoute
   McpRoute: typeof McpRoute
   MusicRoute: typeof MusicRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TravelRoute: typeof TravelRoute
+  VenturesRoute: typeof VenturesRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   BlogSlugRoute: typeof BlogSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -263,6 +302,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ConnectRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/game': {
       id: '/game'
       path: '/game'
@@ -282,6 +328,13 @@ declare module '@tanstack/react-router' {
       path: '/jesper-jacobi'
       fullPath: '/jesper-jacobi'
       preLoaderRoute: typeof JesperJacobiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lab': {
+      id: '/lab'
+      path: '/lab'
+      fullPath: '/lab'
+      preLoaderRoute: typeof LabRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/live': {
@@ -317,6 +370,13 @@ declare module '@tanstack/react-router' {
       path: '/travel'
       fullPath: '/travel'
       preLoaderRoute: typeof TravelRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ventures': {
+      id: '/ventures'
+      path: '/ventures'
+      fullPath: '/ventures'
+      preLoaderRoute: typeof VenturesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/.well-known/oauth-protected-resource': {
@@ -361,14 +421,17 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   ConnectRoute: ConnectRoute,
+  ContactRoute: ContactRoute,
   GameRoute: GameRoute,
   HackRoute: HackRoute,
   JesperJacobiRoute: JesperJacobiRoute,
+  LabRoute: LabRoute,
   LiveRoute: LiveRoute,
   McpRoute: McpRoute,
   MusicRoute: MusicRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TravelRoute: TravelRoute,
+  VenturesRoute: VenturesRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   BlogSlugRoute: BlogSlugRoute,

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { getVitrineSettings, saveVitrineSettings, uploadVitrinePortrait, type VitrineLight } from "@/lib/vitrine";
 
 const LIGHTS: { id: VitrineLight; label: string }[] = [
-  { id: "white", label: "White" }, { id: "champagne", label: "Gold" }, { id: "noir", label: "Noir" },
+  { id: "white", label: "White" }, { id: "champagne", label: "Platinum" }, { id: "noir", label: "Noir" },
 ];
 
 export function VitrineAdmin() {
