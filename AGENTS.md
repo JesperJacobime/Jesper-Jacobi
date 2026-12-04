@@ -23,3 +23,4 @@
 - Platinum Editorial redesign: primary nav is exactly Home/Music/Hack/Ventures/Journal/About (Header NAV), Live/Lab/Contact are SECONDARY; /blog, /jesper-jacobi, /hack URLs stay so search rankings survive label renames.
 - Contact form writes to `contact_messages` (anon insert-only, admin read) through the browser client; validation lives in src/lib/contact.ts so the form and tests share one rule.
 - Venture statuses live in src/lib/ventures.ts and must reflect the owner's confirmed status, never "Live" by assumption.
+- Homepage hero uses GalleryGlassBox (Three.js GLB vitrine) loaded client-only via GlassBoxSlot; default model path /jesper.glb — avoids SSR WebGL and lets the owner drop in a model file.

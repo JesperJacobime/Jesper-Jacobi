@@ -6,7 +6,7 @@ import { FeedCard } from "@/components/FeedCard";
 import { FEED, type Cat } from "@/lib/feed";
 import { LiveBox } from "@/components/LiveBox";
 import { LivePulseBox } from "@/components/LivePulseBox";
-import { VitrineBox } from "@/components/VitrineBox";
+import { GlassBoxSlot } from "@/components/GlassBoxSlot";
 import { useQuery } from "@tanstack/react-query";
 import { listPublishedPosts, formatDate } from "@/lib/posts";
 import { VENTURES } from "@/lib/ventures";
@@ -104,7 +104,7 @@ function Index() {
               <Link to="/ventures" className="rounded-full hairline px-6 py-3 text-xs tracking-[0.2em] transition hover:bg-card">EXPLORE WORK</Link>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-sm"><VitrineBox /></div>
+          <div className="mx-auto w-full max-w-sm"><GlassBoxSlot /></div>
         </div>
       </section>
 
