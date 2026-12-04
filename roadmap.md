@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Integrate Avatar Studio into admin, persist models/photos/outfits/settings and connect the published model to the homepage.
+- [ ] Connect photo scanning and body deformation — waiting for the owner's AvatarEngine.ts and PhotoTo3DScanner.ts.
+
 - [x] Rebuild homepage (map hero + feed grid)
 - [x] Hero with slider on homepage
 - [x] Pages: Hack, Travel, Music, Jesper Jacobi
