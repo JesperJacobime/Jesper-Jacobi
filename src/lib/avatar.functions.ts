@@ -10,7 +10,9 @@ export const getShowroom = createServerFn({ method: "GET" }).handler(async () =>
   if (error) throw error;
   const config = avatarConfigSchema.parse(data.config);
   if (!data.model_path) return { modelUrl: "", title: data.title, edition: data.edition, config, version: data.updated_at };
-  const { data: asset, error: assetError } = await db.storage.from("avatar-studio").createSignedUrl(data.model_path, 300);
+  // Only the model currently selected in showroom_settings is signed, server-side.
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { data: asset, error: assetError } = await supabaseAdmin.storage.from("avatar-studio").createSignedUrl(data.model_path, 300);
   if (assetError) throw assetError;
   return { modelUrl: asset.signedUrl, title: data.title, edition: data.edition, config, version: data.updated_at };
 });
