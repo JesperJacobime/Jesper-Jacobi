@@ -23,4 +23,8 @@
 - Platinum Editorial redesign: primary nav is exactly Home/Music/Hack/Ventures/Journal/About (Header NAV), Live/Lab/Contact are SECONDARY; /blog, /jesper-jacobi, /hack URLs stay so search rankings survive label renames.
 - Contact form writes to `contact_messages` (anon insert-only, admin read) through the browser client; validation lives in src/lib/contact.ts so the form and tests share one rule.
 - Venture statuses live in src/lib/ventures.ts and must reflect the owner's confirmed status, never "Live" by assumption.
-- Homepage hero uses GalleryGlassBox (Three.js GLB vitrine) loaded client-only via GlassBoxSlot; default model path /jesper.glb — avoids SSR WebGL and lets the owner drop in a model file.
+- Homepage hero uses GalleryGlassBox loaded client-only via GlassBoxSlot and public showroom_settings; only admins upload through AvatarStudio, avoiding public editing and missing default-model requests.
+- Avatar Studio stores private projects/configuration and reference photos separately from public showroom_settings; private storage permits anonymous access only to the currently selected GLB, keeping photos and drafts private.
+- Avatar Studio uses existing admin login, RLS and authenticated caller-scoped server mutations; never use a VITE owner key or browser-stored key for authorization.
+- Persist known garment groups by name and other layers by deterministic scene-node paths rather than Three.js UUIDs; this preserves outfit visibility across reloads and prevents jacket/coat overlap.
+- The uploaded AvatarEngine generates a procedural humanoid, not a photoreal scan; PhotoTo3DScanner runs MediaPipe locally and applies a face texture plus estimated proportions, while Save stores the complete GLB and private scan metadata.

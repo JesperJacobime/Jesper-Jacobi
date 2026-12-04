@@ -11,6 +11,8 @@ export const Route = createFileRoute("/lab")({
       { property: "og:title", content: "Lab — Experiments by Jesper Jacobi" },
       { property: "og:description", content: "Games, interactive experiments and creative coding prototypes by Jesper Jacobi." },
       { property: "og:url", content: "https://jesperjacobi.com/lab" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://jesperjacobi.com/lab" }],
   }),

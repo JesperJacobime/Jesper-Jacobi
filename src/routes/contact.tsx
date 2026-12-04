@@ -12,6 +12,8 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact — Jesper Jacobi" },
       { property: "og:description", content: "Contact Jesper Jacobi for collaborations, business, music and media inquiries." },
       { property: "og:url", content: "https://jesperjacobi.com/contact" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://jesperjacobi.com/contact" }],
   }),

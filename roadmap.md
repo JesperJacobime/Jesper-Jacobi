@@ -1,7 +1,8 @@
 # Roadmap
 
-- [ ] Integrate Avatar Studio into admin, persist models/photos/outfits/settings and connect the published model to the homepage.
-- [ ] Connect photo scanning and body deformation — waiting for the owner's AvatarEngine.ts and PhotoTo3DScanner.ts.
+- [x] Integrate Avatar Studio into admin, persist models/photos/outfits/settings and connect the published model to the homepage.
+- [x] Connect the uploaded AvatarEngine and PhotoTo3DScanner; browser-tested generation, garment exclusivity, proportions, GLB export and no-face detection.
+- [ ] Verify admin upload → save → publish → reload through the signed-in UI — blocked because the external Supabase project has no administrator account and no available test session.
 
 - [x] Rebuild homepage (map hero + feed grid)
 - [x] Hero with slider on homepage

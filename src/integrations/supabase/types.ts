@@ -58,6 +58,37 @@ export type Database = {
         }
         Relationships: []
       }
+      avatar_projects: {
+        Row: {
+          config: NonNullable<Json>
+          created_at: string
+          id: string
+          model_path: string | null
+          name: string
+          photo_path: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          config?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          model_path?: string | null
+          name?: string
+          photo_path?: string | null
+          updated_at?: string
+        }
+        Update: {
+          config?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          model_path?: string | null
+          name?: string
+          photo_path?: string | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       chat_messages: {
         Row: {
           content: string
@@ -288,6 +319,37 @@ export type Database = {
           published?: boolean
           published_at?: string | null
           slug?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      showroom_settings: {
+        Row: {
+          config: NonNullable<Json>
+          created_at: string
+          edition: string
+          id: number
+          model_path: string | null
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          config?: NonNullable<Json>
+          created_at?: string
+          edition?: string
+          id?: number
+          model_path?: string | null
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          config?: NonNullable<Json>
+          created_at?: string
+          edition?: string
+          id?: number
+          model_path?: string | null
           title?: string
           updated_at?: string
         }

@@ -1,6 +1,9 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { Button } from "@/components/ui/button";
+import { avatarGarments, defaultAvatarConfig, toggleAvatarLayer, type AvatarConfig } from "@/lib/avatar";
+import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
 type LightMode = "PLATINUM SHOWROOM" | "GALLERY WHITE" | "STEALTH";
@@ -22,6 +25,7 @@ export interface OutfitOption {
 }
 
 interface GalleryGlassBoxProps {
+  source?: { scene: THREE.Group; animations: THREE.AnimationClip[] } | null;
   /** Standard sti til din .glb-fil i /public */
   modelUrl?: string;
   /** Valgfri liste hvis du har flere separate .glb-outfits */
@@ -31,6 +35,10 @@ interface GalleryGlassBoxProps {
   autoRotate?: boolean;
   /** Tillad drag & drop af .glb direkte i boksen til test */
   allowUpload?: boolean;
+  allowControls?: boolean;
+  initialConfig?: AvatarConfig;
+  onConfigChange?: (config: AvatarConfig) => void;
+  onExportReady?: (exporter: (() => Promise<Blob>) | null) => void;
 }
 
 const LIGHT_MODES: LightMode[] = [
@@ -79,21 +87,26 @@ export const GalleryGlassBox = ({
   edition = "EDITION 01",
   autoRotate = true,
   allowUpload = true,
+  allowControls = true,
+  initialConfig = defaultAvatarConfig(),
+  onConfigChange,
+  onExportReady,
+  source = null,
 }: GalleryGlassBoxProps) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [activeUrl, setActiveUrl] = useState<string>(outfits[0]?.modelUrl || modelUrl);
   const [activeOutfitId, setActiveOutfitId] = useState<string>(outfits[0]?.id || "");
-  const [lightMode, setLightMode] = useState<LightMode>("PLATINUM SHOWROOM");
+  const [lightMode, setLightMode] = useState<LightMode>(initialConfig.light);
   const [status, setStatus] = useState<"loading" | "ready" | "empty">("loading");
   const [isDraggingFile, setIsDraggingFile] = useState(false);
 
   // Animations-state
   const [animations, setAnimations] = useState<string[]>([]);
-  const [activeAnim, setActiveAnim] = useState<number>(0);
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
-  const [isRotating, setIsRotating] = useState<boolean>(autoRotate);
+  const [activeAnim, setActiveAnim] = useState<number>(initialConfig.animation);
+  const [isPlaying, setIsPlaying] = useState<boolean>(initialConfig.playing);
+  const [isRotating, setIsRotating] = useState<boolean>(initialConfig.autoRotate && autoRotate);
 
   // Virtual Wardrobe-state
   const [wardrobeOpen, setWardrobeOpen] = useState<boolean>(false);
@@ -107,7 +120,28 @@ export const GalleryGlassBox = ({
   const mixerRef = useRef<THREE.AnimationMixer | null>(null);
   const actionsRef = useRef<THREE.AnimationAction[]>([]);
   const currentActionRef = useRef<THREE.AnimationAction | null>(null);
+  const configRef = useRef(initialConfig);
+  configRef.current = { ...configRef.current, proportions: initialConfig.proportions, source: initialConfig.source, scan: initialConfig.scan };
+  const exportCallbackRef = useRef(onExportReady);
+  exportCallbackRef.current = onExportReady;
   const objectUrlRef = useRef<string | null>(null);
+  const loadGenerationRef = useRef(0);
+  const sourceRef = useRef(source);
+  sourceRef.current = source;
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setIsRotating(false);
+      setIsPlaying(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const config = { ...configRef.current, light: lightMode, autoRotate: isRotating, playing: isPlaying, animation: activeAnim,
+      wardrobe: wardrobeItems.length ? Object.fromEntries(wardrobeItems.map((item) => [item.id, item.visible])) : configRef.current.wardrobe };
+    configRef.current = config;
+    onConfigChange?.(config);
+  }, [lightMode, isRotating, isPlaying, activeAnim, wardrobeItems, onConfigChange]);
 
   const lightsRef = useRef<{
     topSpot?: THREE.SpotLight;
@@ -164,7 +198,7 @@ export const GalleryGlassBox = ({
       bulbMat.color.setHex(0xb0ccf0);
       ringMat.color.setHex(0x5a6578);
     }
-  }, [lightMode]);
+  }, [lightMode, status]);
 
   // Synkroniser auto-rotation
   useEffect(() => {
@@ -206,20 +240,28 @@ export const GalleryGlassBox = ({
     const obj = meshMapRef.current.get(id);
     if (!obj) return;
     obj.visible = !obj.visible;
-    setWardrobeItems((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, visible: obj.visible } : item))
-    );
+    setWardrobeItems((prev) => {
+      const next = toggleAvatarLayer(Object.fromEntries(prev.map((item) => [item.id, item.visible])), id, obj.visible);
+      return prev.map((item) => {
+        const visible = next[item.id] ?? item.visible;
+        const mesh = meshMapRef.current.get(item.id);
+        if (mesh) mesh.visible = visible;
+        return { ...item, visible };
+      });
+    });
   }, []);
 
   // Indlæs .GLB-fil i scenen
   const loadModel = useCallback((url: string) => {
+    const generation = ++loadGenerationRef.current;
     const scene = sceneRef.current;
-    if (!scene || !url) {
+    if (!scene || (!url && !sourceRef.current)) {
       setStatus("empty");
       return;
     }
 
     setStatus("loading");
+    exportCallbackRef.current?.(null);
 
     // Ryd tidligere model
     if (modelGroupRef.current) {
@@ -246,10 +288,8 @@ export const GalleryGlassBox = ({
     currentActionRef.current = null;
     meshMapRef.current.clear();
 
-    const loader = new GLTFLoader();
-    loader.load(
-      url,
-      (gltf) => {
+    const acceptModel = (gltf: { scene: THREE.Group; animations: THREE.AnimationClip[] }) => {
+        if (generation !== loadGenerationRef.current) return;
         const model = gltf.scene;
 
         // Automatisk skalering og centrering på drejeskiven
@@ -259,26 +299,41 @@ export const GalleryGlassBox = ({
 
         const targetHeight = 2.05;
         const scale = size.y > 0 ? targetHeight / size.y : 1;
-        model.scale.setScalar(scale);
+        if (!sourceRef.current) model.scale.setScalar(scale);
 
         const scaledBox = new THREE.Box3().setFromObject(model);
         const scaledCenter = new THREE.Vector3();
         scaledBox.getCenter(scaledCenter);
 
-        model.position.x -= scaledCenter.x;
-        model.position.z -= scaledCenter.z;
-        model.position.y -= scaledBox.min.y - 0.12;
+        if (!sourceRef.current) {
+          model.position.x -= scaledCenter.x;
+          model.position.z -= scaledCenter.z;
+          model.position.y -= scaledBox.min.y - 0.12;
+        } else model.position.y = 0.12;
 
         // Aflæs alle tøjlag til Virtual Wardrobe
         const detectedItems: WardrobeItem[] = [];
+        const nodePaths = new Map<THREE.Object3D, string>();
+        const collectPaths = (node: THREE.Object3D, path: string) => {
+          nodePaths.set(node, path);
+          node.children.forEach((child, index) => collectPaths(child, `${path}/${index}`));
+        };
+        collectPaths(model, "root");
         model.traverse((child) => {
-          if ((child as THREE.Mesh).isMesh) {
+          const garment = avatarGarments.some((name) => name === child.name);
+          let parent = child.parent;
+          while (parent && parent !== model) {
+            if (avatarGarments.some((name) => name === parent?.name)) return;
+            parent = parent.parent;
+          }
+          if ((child as THREE.Mesh).isMesh || garment) {
             child.castShadow = true;
             child.receiveShadow = true;
 
             const info = classifyMesh(child.name || `Lag ${detectedItems.length + 1}`);
             if (info) {
-              const id = child.uuid;
+              const id = garment ? child.name : nodePaths.get(child) ?? child.name;
+              child.visible = configRef.current.wardrobe[id] ?? child.visible;
               meshMapRef.current.set(id, child);
               detectedItems.push({
                 id,
@@ -314,23 +369,30 @@ export const GalleryGlassBox = ({
 
           // Start med Idle hvis den findes, ellers første animation
           const idleIdx = clipNames.findIndex((n) => /idle|breath|stand/i.test(n));
-          const startIdx = idleIdx >= 0 ? idleIdx : 0;
-          const startAction = actions[startIdx]!;
+          const startIdx = actions[configRef.current.animation] ? configRef.current.animation : idleIdx >= 0 ? idleIdx : 0;
+          const startAction = actions[startIdx];
+          if (!startAction) return;
           startAction.play();
+          mixer.timeScale = configRef.current.playing ? 1 : 0;
           currentActionRef.current = startAction;
           setActiveAnim(startIdx);
-          setIsPlaying(true);
+          setIsPlaying(configRef.current.playing);
         } else {
           setAnimations([]);
         }
 
+        exportCallbackRef.current?.(async () => {
+          const result = await new GLTFExporter().parseAsync(model, { binary: true, onlyVisible: false, animations: gltf.animations });
+          if (!(result instanceof ArrayBuffer)) throw new Error("GLB export failed.");
+          return new Blob([result], { type: "model/gltf-binary" });
+        });
         setStatus("ready");
-      },
-      undefined,
-      () => {
+      };
+    if (sourceRef.current) acceptModel(sourceRef.current);
+    else new GLTFLoader().load(url, acceptModel, undefined, () => {
+        if (generation !== loadGenerationRef.current) return;
         setStatus("empty");
-      }
-    );
+      });
   }, []);
 
   // Initier Three.js-scene én gang
@@ -353,7 +415,7 @@ export const GalleryGlassBox = ({
     renderer.setSize(width, height);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -483,22 +545,34 @@ export const GalleryGlassBox = ({
     });
     resizeObserver.observe(container);
 
-    const clock = new THREE.Clock();
+    let previousTime = performance.now();
     let frameId = 0;
     const animate = () => {
       frameId = requestAnimationFrame(animate);
-      const delta = clock.getDelta();
+      const now = performance.now();
+      const delta = Math.min((now - previousTime) / 1000, 0.05);
+      previousTime = now;
       if (mixerRef.current) mixerRef.current.update(delta);
       controls.update();
       renderer.render(scene, camera);
+      container.dataset["sceneReady"] = "true";
     };
     animate();
 
     return () => {
+      loadGenerationRef.current += 1;
       cancelAnimationFrame(frameId);
       resizeObserver.disconnect();
       controls.dispose();
+      exportCallbackRef.current?.(null);
+      scene.traverse((node) => {
+        if (!(node instanceof THREE.Mesh)) return;
+        node.geometry.dispose();
+        const materials = Array.isArray(node.material) ? node.material : [node.material];
+        materials.forEach((material) => material.dispose());
+      });
       renderer.dispose();
+      renderer.domElement.remove();
       if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
     };
   }, []);
@@ -506,7 +580,7 @@ export const GalleryGlassBox = ({
   // Genindlæs når aktiv model-URL ændres
   useEffect(() => {
     loadModel(activeUrl);
-  }, [activeUrl, loadModel]);
+  }, [activeUrl, loadModel, source]);
 
   // Håndter lokal .GLB-fil (drag & drop eller upload-knap)
   const handleFile = (file?: File) => {
@@ -526,7 +600,7 @@ export const GalleryGlassBox = ({
 
   return (
     <div
-      className="relative w-full h-full min-h-[580px] rounded-2xl overflow-hidden bg-[#09090b] border border-white/10 select-none"
+      className="relative w-full h-full min-h-[580px] rounded-2xl overflow-hidden bg-background border border-border select-none"
       onDragOver={(e) => {
         if (!allowUpload) return;
         e.preventDefault();
@@ -544,27 +618,27 @@ export const GalleryGlassBox = ({
       <div ref={mountRef} className="w-full h-full cursor-grab active:cursor-grabbing" />
 
       {/* Topbar: Wardrobe + Upload til venstre, Lys-skifter til højre */}
-      <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2 pointer-events-none">
+      {allowControls && <div className="absolute top-4 inset-x-4 flex items-center justify-between gap-2 pointer-events-none">
         <div className="flex items-center gap-2 pointer-events-auto">
-          <button
+          <Button
             onClick={() => setWardrobeOpen((v) => !v)}
             className={`px-3.5 py-1.5 rounded-full backdrop-blur-md border text-[10px] tracking-[0.2em] uppercase transition ${
               wardrobeOpen
-                ? "bg-white text-black border-white"
-                : "bg-black/60 border-white/15 text-neutral-300 hover:border-white/40 hover:text-white"
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-background/80 border-border text-foreground hover:border-primary/40 hover:text-foreground"
             }`}
           >
             Wardrobe {wardrobeItems.length > 0 ? `(${wardrobeItems.length})` : ""}
-          </button>
+          </Button>
 
           {allowUpload && (
             <>
-              <button
+              <Button
                 onClick={() => fileInputRef.current?.click()}
-                className="px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] tracking-[0.18em] uppercase text-neutral-400 hover:border-white/40 hover:text-white transition"
+                className="px-3 py-1.5 rounded-full bg-background/80 backdrop-blur-md border border-border text-[10px] tracking-[0.18em] uppercase text-muted-foreground hover:border-primary/40 hover:text-foreground transition"
               >
                 + .GLB
-              </button>
+              </Button>
               <input
                 ref={fileInputRef}
                 type="file"
@@ -576,26 +650,27 @@ export const GalleryGlassBox = ({
           )}
         </div>
 
-        <button
+        <Button
           onClick={cycleLight}
-          className="pointer-events-auto px-3.5 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/15 text-[10px] tracking-[0.2em] uppercase text-neutral-200 hover:border-[#d6dce5]/60 hover:text-white transition"
+          className="pointer-events-auto px-3.5 py-1.5 rounded-full bg-background/80 backdrop-blur-md border border-border text-[10px] tracking-[0.2em] uppercase text-foreground hover:border-primary/60 hover:text-foreground transition"
         >
           {lightMode}
-        </button>
+        </Button>
       </div>
 
+      }
       {/* Virtual Wardrobe skuffe */}
-      {wardrobeOpen && (
-        <div className="absolute top-14 left-4 w-64 max-h-[65%] overflow-y-auto rounded-xl bg-black/80 backdrop-blur-xl border border-white/15 p-3.5 text-left space-y-4">
+      {allowControls && wardrobeOpen && (
+        <div className="absolute top-14 left-4 w-64 max-h-[65%] overflow-y-auto rounded-xl bg-background/95 backdrop-blur-xl border border-border p-3.5 text-left space-y-4">
           {/* Skift mellem separate .GLB-outfits hvis angivet */}
           {outfits.length > 0 && (
             <div>
-              <p className="text-[9px] tracking-[0.22em] uppercase text-neutral-500 mb-2">
+              <p className="text-[9px] tracking-[0.22em] uppercase text-muted-foreground mb-2">
                 Outfits
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {outfits.map((o) => (
-                  <button
+                  <Button
                     key={o.id}
                     onClick={() => {
                       setActiveOutfitId(o.id);
@@ -603,12 +678,12 @@ export const GalleryGlassBox = ({
                     }}
                     className={`px-2.5 py-1 rounded-md text-[10px] tracking-[0.12em] uppercase border transition ${
                       activeOutfitId === o.id
-                        ? "bg-white text-black border-white"
-                        : "bg-white/5 text-neutral-300 border-white/10 hover:border-white/30"
+                        ? "bg-primary text-primary-foreground border-primary"
+                        : "bg-secondary text-foreground border-border hover:border-primary/30"
                     }`}
                   >
                     {o.label}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>
@@ -618,31 +693,31 @@ export const GalleryGlassBox = ({
           {wardrobeItems.length > 0 ? (
             Object.entries(groupedWardrobe).map(([category, items]) => (
               <div key={category}>
-                <p className="text-[9px] tracking-[0.22em] uppercase text-neutral-500 mb-1.5">
+                <p className="text-[9px] tracking-[0.22em] uppercase text-muted-foreground mb-1.5">
                   {category}
                 </p>
                 <div className="space-y-1">
                   {items.map((item) => (
-                    <button
+                    <Button
                       key={item.id}
                       onClick={() => toggleWardrobeItem(item.id)}
-                      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/5 text-[11px] text-neutral-200 transition"
+                      className="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-secondary hover:bg-accent border border-border text-[11px] text-foreground transition"
                     >
                       <span className="truncate capitalize pr-2">{item.label}</span>
                       <span
                         className={`w-2 h-2 rounded-full shrink-0 ${
-                          item.visible ? "bg-emerald-400" : "bg-neutral-600"
+                          item.visible ? "bg-success" : "bg-muted-foreground"
                         }`}
                       />
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
             ))
           ) : (
-            <p className="text-[11px] text-neutral-400 leading-relaxed">
+            <p className="text-[11px] text-muted-foreground leading-relaxed">
               Ingen separate tøjlag fundet endnu. Upload en lagdelt{" "}
-              <span className="text-white">.GLB</span> (f.eks. fra Avaturn) for at tænde/slukke
+              <span className="text-foreground">.GLB</span> (f.eks. fra Avaturn) for at tænde/slukke
               jakker, bukser og sko live.
             </p>
           )}
@@ -650,42 +725,43 @@ export const GalleryGlassBox = ({
       )}
 
       {/* Animations-bar over plaketten (vises automatisk hvis modellen har animationer) */}
-      <div className="absolute bottom-16 inset-x-4 flex items-center justify-center gap-1.5 flex-wrap pointer-events-none">
+      {allowControls && <div className="absolute bottom-16 inset-x-4 flex items-center justify-center gap-1.5 flex-wrap pointer-events-none">
         {animations.map((name, idx) => (
-          <button
+          <Button
             key={`${name}-${idx}`}
             onClick={() => switchAnimation(idx)}
             className={`pointer-events-auto px-3 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase border backdrop-blur-md transition ${
               activeAnim === idx
-                ? "bg-white text-black border-white"
-                : "bg-black/60 text-neutral-300 border-white/15 hover:border-white/40"
+                ? "bg-primary text-primary-foreground border-primary"
+                : "bg-background/80 text-foreground border-border hover:border-primary/40"
             }`}
           >
             {name}
-          </button>
+          </Button>
         ))}
 
         {animations.length > 0 && (
-          <button
+          <Button
             onClick={() => setIsPlaying((p) => !p)}
-            className="pointer-events-auto px-2.5 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase bg-black/60 text-neutral-300 border border-white/15 hover:border-white/40 backdrop-blur-md transition"
+            className="pointer-events-auto px-2.5 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase bg-background/80 text-foreground border border-border hover:border-primary/40 backdrop-blur-md transition"
           >
             {isPlaying ? "Pause" : "Play"}
-          </button>
+          </Button>
         )}
 
-        <button
+        <Button
           onClick={() => setIsRotating((r) => !r)}
-          className="pointer-events-auto px-2.5 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase bg-black/60 text-neutral-400 border border-white/10 hover:border-white/30 backdrop-blur-md transition"
+          className="pointer-events-auto px-2.5 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase bg-background/80 text-muted-foreground border border-border hover:border-primary/30 backdrop-blur-md transition"
         >
           {isRotating ? "360° On" : "360° Off"}
-        </button>
+        </Button>
       </div>
 
+      }
       {/* Drag & drop overlay */}
       {isDraggingFile && (
-        <div className="pointer-events-none absolute inset-0 bg-black/75 backdrop-blur-sm flex items-center justify-center border-2 border-dashed border-white/40 rounded-2xl">
-          <p className="text-xs tracking-[0.25em] uppercase text-white">
+        <div className="pointer-events-none absolute inset-0 bg-background/95 backdrop-blur-sm flex items-center justify-center border-2 border-dashed border-primary/40 rounded-2xl">
+          <p className="text-xs tracking-[0.25em] uppercase text-foreground">
             Slip din .GLB-avatar her
           </p>
         </div>
@@ -694,18 +770,18 @@ export const GalleryGlassBox = ({
       {/* Tom-tilstand hvis filen ikke er lagt i /public endnu */}
       {status === "empty" && !isDraggingFile && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <p className="text-[11px] tracking-[0.18em] uppercase text-neutral-400 bg-black/70 px-4 py-2 rounded-full border border-white/10">
-            Træk en .GLB hertil eller læg /public/jesper.glb
+          <p className="text-[11px] tracking-[0.18em] uppercase text-muted-foreground bg-background/90 px-4 py-2 rounded-full border border-border">
+            {allowUpload ? "Upload a .GLB model" : "Jesper Jacobi — model coming soon"}
           </p>
         </div>
       )}
 
       {/* Plakette i bunden */}
       <div className="pointer-events-none absolute bottom-4 inset-x-0 flex flex-col items-center text-center">
-        <span className="text-xs font-medium tracking-[0.28em] text-neutral-200 uppercase">
+        <span className="text-xs font-medium tracking-[0.28em] text-foreground uppercase">
           {title}
         </span>
-        <span className="mt-1 text-[10px] tracking-[0.25em] text-[#b8c4d4] uppercase">
+        <span className="mt-1 text-[10px] tracking-[0.25em] text-silver uppercase">
           {edition}
         </span>
       </div>

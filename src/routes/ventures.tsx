@@ -12,6 +12,8 @@ export const Route = createFileRoute("/ventures")({
       { property: "og:title", content: "Ventures — Jesper Jacobi" },
       { property: "og:description", content: "Entrepreneurial and digital projects by Jesper Jacobi." },
       { property: "og:url", content: "https://jesperjacobi.com/ventures" },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://jesperjacobi.com/ventures" }],
   }),
