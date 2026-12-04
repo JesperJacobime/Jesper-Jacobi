@@ -402,6 +402,46 @@ export type Database = {
         }
         Relationships: []
       }
+      wardrobe_items: {
+        Row: {
+          active: boolean
+          category: string
+          color: string
+          created_at: string
+          finish: string
+          id: string
+          name: string
+          sort_order: number
+          style: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          category: string
+          color?: string
+          created_at?: string
+          finish?: string
+          id?: string
+          name: string
+          sort_order?: number
+          style?: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          category?: string
+          color?: string
+          created_at?: string
+          finish?: string
+          id?: string
+          name?: string
+          sort_order?: number
+          style?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
