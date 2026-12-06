@@ -1,5 +1,8 @@
 # Roadmap
 
+- [ ] Run Live Pulse autonomously every two hours in PostgreSQL, without X or an external HTTP cron.
+- [ ] Add native sharing, individual Pulse pages, RSS and public sitemap discovery; verify live data and mobile controls.
+
 - [x] Integrate Avatar Studio into admin, persist models/photos/outfits/settings and connect the published model to the homepage.
 - [x] Connect the uploaded AvatarEngine and PhotoTo3DScanner; browser-tested generation, garment exclusivity, proportions, GLB export and no-face detection.
 - [ ] Verify admin upload → save → publish → reload through the signed-in UI — blocked because the external Supabase project has no administrator account and no available test session.
