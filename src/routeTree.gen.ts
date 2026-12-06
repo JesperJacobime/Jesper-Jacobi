@@ -27,7 +27,9 @@ import { Route as VenturesRouteImport } from './routes/ventures'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
+import { Route as PulseSlugRouteImport } from './routes/pulse.$slug'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
+import { Route as ApiPublicPulseDotrssRouteImport } from './routes/api/public/pulse[.]rss'
 import { Route as ApiPublicVitrinePortraitRouteImport } from './routes/api/public/vitrine-portrait'
 
 const IndexRoute = IndexRouteImport.update({
@@ -121,9 +123,19 @@ const BlogSlugRoute = BlogSlugRouteImport.update({
   path: '/blog/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PulseSlugRoute = PulseSlugRouteImport.update({
+  id: '/pulse/$slug',
+  path: '/pulse/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DotlovableOauthConsentRoute = DotlovableOauthConsentRouteImport.update({
   id: '/.lovable/oauth/consent',
   path: '/.lovable/oauth/consent',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPulseDotrssRoute = ApiPublicPulseDotrssRouteImport.update({
+  id: '/api/public/pulse.rss',
+  path: '/api/public/pulse.rss',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicVitrinePortraitRoute =
@@ -151,8 +163,10 @@ export interface FileRoutesByFullPath {
   '/ventures': typeof VenturesRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/pulse/$slug': typeof PulseSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/pulse.rss': typeof ApiPublicPulseDotrssRoute
   '/api/public/vitrine-portrait': typeof ApiPublicVitrinePortraitRoute
 }
 export interface FileRoutesByTo {
@@ -173,8 +187,10 @@ export interface FileRoutesByTo {
   '/ventures': typeof VenturesRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/pulse/$slug': typeof PulseSlugRoute
   '/blog': typeof BlogIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/pulse.rss': typeof ApiPublicPulseDotrssRoute
   '/api/public/vitrine-portrait': typeof ApiPublicVitrinePortraitRoute
 }
 export interface FileRoutesById {
@@ -196,8 +212,10 @@ export interface FileRoutesById {
   '/ventures': typeof VenturesRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   '/blog/$slug': typeof BlogSlugRoute
+  '/pulse/$slug': typeof PulseSlugRoute
   '/blog/': typeof BlogIndexRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
+  '/api/public/pulse.rss': typeof ApiPublicPulseDotrssRoute
   '/api/public/vitrine-portrait': typeof ApiPublicVitrinePortraitRoute
 }
 export interface FileRouteTypes {
@@ -220,8 +238,10 @@ export interface FileRouteTypes {
     | '/ventures'
     | '/.well-known/oauth-protected-resource'
     | '/blog/$slug'
+    | '/pulse/$slug'
     | '/blog/'
     | '/.lovable/oauth/consent'
+    | '/api/public/pulse.rss'
     | '/api/public/vitrine-portrait'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -242,8 +262,10 @@ export interface FileRouteTypes {
     | '/ventures'
     | '/.well-known/oauth-protected-resource'
     | '/blog/$slug'
+    | '/pulse/$slug'
     | '/blog'
     | '/.lovable/oauth/consent'
+    | '/api/public/pulse.rss'
     | '/api/public/vitrine-portrait'
   id:
     | '__root__'
@@ -264,8 +286,10 @@ export interface FileRouteTypes {
     | '/ventures'
     | '/.well-known/oauth-protected-resource'
     | '/blog/$slug'
+    | '/pulse/$slug'
     | '/blog/'
     | '/.lovable/oauth/consent'
+    | '/api/public/pulse.rss'
     | '/api/public/vitrine-portrait'
   fileRoutesById: FileRoutesById
 }
@@ -287,8 +311,10 @@ export interface RootRouteChildren {
   VenturesRoute: typeof VenturesRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
   BlogSlugRoute: typeof BlogSlugRoute
+  PulseSlugRoute: typeof PulseSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
+  ApiPublicPulseDotrssRoute: typeof ApiPublicPulseDotrssRoute
   ApiPublicVitrinePortraitRoute: typeof ApiPublicVitrinePortraitRoute
 }
 
@@ -420,11 +446,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pulse/$slug': {
+      id: '/pulse/$slug'
+      path: '/pulse/$slug'
+      fullPath: '/pulse/$slug'
+      preLoaderRoute: typeof PulseSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/.lovable/oauth/consent': {
       id: '/.lovable/oauth/consent'
       path: '/.lovable/oauth/consent'
       fullPath: '/.lovable/oauth/consent'
       preLoaderRoute: typeof DotlovableOauthConsentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/pulse.rss': {
+      id: '/api/public/pulse.rss'
+      path: '/api/public/pulse.rss'
+      fullPath: '/api/public/pulse.rss'
+      preLoaderRoute: typeof ApiPublicPulseDotrssRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/vitrine-portrait': {
@@ -456,8 +496,10 @@ const rootRouteChildren: RootRouteChildren = {
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
   BlogSlugRoute: BlogSlugRoute,
+  PulseSlugRoute: PulseSlugRoute,
   BlogIndexRoute: BlogIndexRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
+  ApiPublicPulseDotrssRoute: ApiPublicPulseDotrssRoute,
   ApiPublicVitrinePortraitRoute: ApiPublicVitrinePortraitRoute,
 }
 export const routeTree = rootRouteImport

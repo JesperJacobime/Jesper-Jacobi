@@ -2,6 +2,7 @@
 
 - [ ] Run Live Pulse autonomously every two hours in PostgreSQL, without X or an external HTTP cron.
 - [ ] Add native sharing, individual Pulse pages, RSS and public sitemap discovery; verify live data and mobile controls.
+- [ ] Integrate the uploaded no-paid-AI quote algorithm into the scheduled Pulse, keeping quotes and vocabulary in the database.
 
 - [x] Integrate Avatar Studio into admin, persist models/photos/outfits/settings and connect the published model to the homepage.
 - [x] Connect the uploaded AvatarEngine and PhotoTo3DScanner; browser-tested generation, garment exclusivity, proportions, GLB export and no-face detection.

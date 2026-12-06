@@ -16,12 +16,11 @@ export interface LiveFeedPost {
   created_at: string;
 }
 
-// live_feed_posts is not in the generated types yet
-const db = supabase as any;
+const db = supabase;
 
 /** Most "trending" posts, ordered by momentum_score. */
 export async function fetchTrendingFeed(limit = 3): Promise<LiveFeedPost[]> {
-  const { data, error } = await db.from("live_feed_posts").select("*").order("momentum_score", { ascending: false }).limit(limit);
+  const { data, error } = await db.from("live_feed_posts").select("*").order("created_at", { ascending: false }).order("momentum_score", { ascending: false }).limit(limit);
   if (error) throw error;
   return (data ?? []) as LiveFeedPost[];
 }
@@ -41,7 +40,7 @@ export function timeAgo(iso: string, now = Date.now()) {
   return `${Math.floor(s / 86400)}d ago`;
 }
 
-/** Builds one new English hot take from the database hooks/angles, at most once every 6 hours (gated in SQL). */
+/** Database-gated fallback; the autonomous SQL schedule publishes every two hours. */
 export async function publishDramaIfStale() {
   const { error } = await db.rpc("publish_drama_post", { force: false });
   if (error) throw error;

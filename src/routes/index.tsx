@@ -25,7 +25,7 @@ export const Route = createFileRoute("/")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "canonical", href: "https://jesperjacobi.com/" }],
+    links: [{ rel: "canonical", href: "https://jesperjacobi.com/" }, { rel: "alternate", type: "application/rss+xml", title: "Jesper Jacobi Live Pulse", href: "/api/public/pulse.rss" }],
   }),
   component: Index,
 });
