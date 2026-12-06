@@ -19,9 +19,9 @@ describe("Public page discovery", () => {
 
   it("includes concrete public Pulse URLs but not unmatched or private paths", () => {
     const router = getRouter();
-    const path = sitemapPathForLocation(router, router.buildLocation({ to: "/pulse/a-published-take" }), "/pulse/$slug");
+    const path = sitemapPathForLocation(router, router.buildLocation({ to: "/pulse/$slug", params: { slug: "a-published-take" } }), "/pulse/$slug");
     expect(path).toBe("/pulse/a-published-take");
-    expect(sitemapPathForLocation(router, router.buildLocation({ to: "/admin" }), "/admin")).toBeUndefined();
-    expect(sitemapPathForLocation(router, router.buildLocation({ to: "/does-not-exist" }), "/pulse/$slug")).toBeUndefined();
+    expect(sitemapPathForLocation(router, { pathname: "/admin", publicHref: "/admin" }, "/admin")).toBeUndefined();
+    expect(sitemapPathForLocation(router, { pathname: "/does-not-exist", publicHref: "/does-not-exist" }, "/pulse/$slug")).toBeUndefined();
   });
 });
