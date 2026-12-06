@@ -447,6 +447,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      generate_pulse_quote: { Args: { seed: string }; Returns: Json }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

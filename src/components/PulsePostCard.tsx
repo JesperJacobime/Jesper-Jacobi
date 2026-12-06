@@ -58,7 +58,7 @@ export function PulsePostCard({ post, onUpdated, detail = false }: { post: LiveF
         <span className="font-semibold uppercase text-primary">{post.category} · {post.is_hot_take ? "Hot take" : "Pulse"}</span>
         <time dateTime={post.created_at} title={new Date(post.created_at).toUTCString()}>{timeAgo(post.created_at)}</time>
       </div>
-      <p className="mt-5 break-words text-lg leading-relaxed text-foreground">{post.content}</p>
+      <p className="mt-5 whitespace-pre-line break-words text-lg leading-relaxed text-foreground">{post.content}</p>
       <p className="mt-4 text-xs text-muted-foreground">Analysis by <span className="text-primary">Jesper Jacobi</span></p>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-xs text-muted-foreground">
         <span>Momentum {Number(post.momentum_score).toFixed(1)}</span>
@@ -76,7 +76,7 @@ export function PulsePostCard({ post, onUpdated, detail = false }: { post: LiveF
       </div>
       {total > 0 && <p className="mt-3 text-xs text-muted-foreground">{Math.round(post.agree_count / total * 100)}% agree · {total} votes</p>}
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-xs">
-        <Button asChild variant="link" size="sm" className="h-auto p-0"><Link to={destination}>EXPLORE {destination.slice(1).toUpperCase()}<ArrowUpRight /></Link></Button>
+        <Button asChild variant="link" size="sm" className="h-auto p-0"><Link to={destination}>EXPLORE {destination === "/jesper-jacobi" ? "ABOUT" : destination.slice(1).toUpperCase()}<ArrowUpRight /></Link></Button>
         {!detail && <Link to="/pulse/$slug" params={{ slug: post.slug }} className="text-muted-foreground hover:text-foreground">OPEN TAKE →</Link>}
         {detail && <a href={pulseURL(post.slug)} className="text-muted-foreground">PERMALINK</a>}
       </div>

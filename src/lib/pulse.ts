@@ -5,9 +5,9 @@ export const PULSE_RSS_PATH = "/api/public/pulse.rss";
 export const pulsePath = (slug: string) => `/pulse/${encodeURIComponent(slug)}`;
 export const pulseURL = (slug: string) => `${PULSE_ORIGIN}${pulsePath(slug)}`;
 
-export function pulseDestination(path: string): "/music" | "/hack" | "/travel" | "/ventures" | "/blog" {
+export function pulseDestination(path: string): "/music" | "/hack" | "/travel" | "/ventures" | "/blog" | "/jesper-jacobi" {
   switch (path) {
-    case "/music": case "/hack": case "/travel": case "/ventures": case "/blog": return path;
+    case "/music": case "/hack": case "/travel": case "/ventures": case "/blog": case "/jesper-jacobi": return path;
     default: return "/blog";
   }
 }
