@@ -41,6 +41,9 @@
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-pulse-paper: var(--pulse-paper);
+  --color-pulse-ink: var(--pulse-ink);
+  --color-pulse-caption: var(--pulse-caption);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
@@ -87,6 +90,9 @@
   --foreground: oklch(0.965 0.004 100);
   --card: oklch(0.21 0.007 260);
   --card-foreground: oklch(0.965 0.004 100);
+  --pulse-paper: oklch(0.93 0.006 255);
+  --pulse-ink: oklch(0.19 0.005 270);
+  --pulse-caption: oklch(0.43 0.012 255);
   --popover: oklch(0.21 0.007 260);
   --popover-foreground: oklch(0.965 0.004 100);
   --primary: oklch(0.88 0.007 255);
