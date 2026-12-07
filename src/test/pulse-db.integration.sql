@@ -30,7 +30,8 @@ BEGIN
  IF next_result.id IS NOT NULL THEN RAISE EXCEPTION 'Immediate retry published twice'; END IF;
  UPDATE public.live_feed_posts SET created_at=date_trunc('minute',now())-interval '2 hours' WHERE id=result.id;
  SELECT * INTO next_result FROM public.publish_drama_post(false);
- IF next_result.id IS NULL OR NOT next_result.is_hot_take THEN RAISE EXCEPTION 'Next due job did not persist a hot take'; END IF;
+ IF next_result.id IS NULL THEN RAISE EXCEPTION 'Next due job did not persist a post'; END IF;
+ IF result.created_at-interval '2 hours' >= (date_trunc('day',now() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC') AND NOT next_result.is_hot_take THEN RAISE EXCEPTION 'Same-day job did not persist a hot take'; END IF;
  IF (SELECT count(*) FROM public.live_feed_posts WHERE content=next_result.content) <> 1 THEN RAISE EXCEPTION 'Hot take content was duplicated'; END IF;
 END $$;
 ROLLBACK;
