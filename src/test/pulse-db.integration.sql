@@ -25,9 +25,10 @@ DECLARE result public.live_feed_posts; next_result public.live_feed_posts;
 BEGIN
  SELECT * INTO result FROM public.publish_drama_post(false);
  IF result.id IS NULL OR result.category NOT IN ('Vibe & Boundaries','Real Over Image','Independence','Rock & Hustle') THEN RAISE EXCEPTION 'Overdue job did not persist a daily quote'; END IF;
+ IF result.created_at <> date_trunc('minute',now()) THEN RAISE EXCEPTION 'Scheduled timestamp contains timing jitter'; END IF;
  SELECT * INTO next_result FROM public.publish_drama_post(false);
  IF next_result.id IS NOT NULL THEN RAISE EXCEPTION 'Immediate retry published twice'; END IF;
- UPDATE public.live_feed_posts SET created_at=now()-interval '3 hours' WHERE id=result.id;
+ UPDATE public.live_feed_posts SET created_at=date_trunc('minute',now())-interval '2 hours' WHERE id=result.id;
  SELECT * INTO next_result FROM public.publish_drama_post(false);
  IF next_result.id IS NULL OR NOT next_result.is_hot_take THEN RAISE EXCEPTION 'Next due job did not persist a hot take'; END IF;
  IF (SELECT count(*) FROM public.live_feed_posts WHERE content=next_result.content) <> 1 THEN RAISE EXCEPTION 'Hot take content was duplicated'; END IF;
