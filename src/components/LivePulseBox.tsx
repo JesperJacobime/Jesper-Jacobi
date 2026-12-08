@@ -1,4 +1,4 @@
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Rss } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,12 +10,22 @@ import { PULSE_RSS_PATH } from "@/lib/pulse";
 const KEY = ["live_feed_posts", "trending"];
 export function LivePulseBox() {
   const qc = useQueryClient();
+  const refreshTimer = useRef<number | null>(null);
   const q = useQuery({ queryKey: KEY, queryFn: () => fetchTrendingFeed(3), refetchInterval: 60_000 });
-  const updated = useCallback(() => { void qc.invalidateQueries({ queryKey: KEY }); }, [qc]);
+  const updated = useCallback(() => {
+    if (refreshTimer.current !== null) window.clearTimeout(refreshTimer.current);
+    refreshTimer.current = window.setTimeout(() => {
+      refreshTimer.current = null;
+      void qc.invalidateQueries({ queryKey: KEY });
+    }, 200);
+  }, [qc]);
   useEffect(() => {
     const channel = supabase.channel(`live-pulse-${Math.random().toString(36).slice(2)}`)
       .on("postgres_changes", { event: "*", schema: "public", table: "live_feed_posts" }, updated).subscribe();
-    return () => { void supabase.removeChannel(channel); };
+    return () => {
+      if (refreshTimer.current !== null) window.clearTimeout(refreshTimer.current);
+      void supabase.removeChannel(channel);
+    };
   }, [updated]);
   return <section className="mx-auto max-w-6xl px-6 py-12">
     <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-8">

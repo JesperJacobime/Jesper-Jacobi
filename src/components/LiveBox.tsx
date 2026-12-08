@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Radio } from "lucide-react";
-import { listFeedPosts } from "@/lib/auto-engine";
+import { fetchLatestFeedPost } from "@/lib/auto-engine";
 
 export function LiveBox() {
-  const q = useQuery({ queryKey: ["feed_posts"], queryFn: listFeedPosts });
-  const latest = q.data?.[0];
+  const q = useQuery({ queryKey: ["feed_posts", "latest"], queryFn: fetchLatestFeedPost });
+  const latest = q.data;
   return (
     <section className="mx-auto max-w-6xl px-6 pt-8">
       <Link to="/live" className="group flex flex-col gap-4 rounded-2xl border border-neon-pink/40 bg-night p-6 text-night-foreground transition hover:border-neon-pink md:flex-row md:items-center md:justify-between">

@@ -1,5 +1,6 @@
 # Roadmap
 
+- [x] Measured 14-day requested credits and database health, inspected queries/indexes/schedules, consolidated redundant read policies, narrowed feed/Journal reads, and coalesced Live Pulse refreshes; identical browser flow dropped from 9 to 2 Pulse reads, public voting and all 56 tests pass.
 - [x] Enable Lovable Cloud; restore application schema, seed content, private storage, email auth, Live Pulse scheduling and managed OAuth; 56 tests pass.
 - [x] Run Live Pulse autonomously every two hours in PostgreSQL, without X or an external HTTP cron; verified active schedule and transactional publication tests.
 - [x] Add native sharing, individual Pulse pages, RSS and public sitemap discovery; verified real votes, copied permalink, RSS, sitemap, missing-page handling and 951px/390px layouts.

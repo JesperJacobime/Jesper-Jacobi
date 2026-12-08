@@ -162,6 +162,13 @@
       "when": 1796689955355,
       "tag": "0022_stabilize_pulse_schedule",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796690150864,
+      "tag": "0023_consolidate_read_policies",
+      "breakpoints": true
     }
   ]
 }

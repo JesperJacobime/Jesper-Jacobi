@@ -16,6 +16,8 @@ export type Post = {
   updated_at: string;
 };
 
+export type PostSummary = Pick<Post, "id" | "slug" | "title" | "category" | "excerpt" | "cover_url" | "published_at">;
+
 export function slugify(s: string) {
   return s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/æ/g, "ae").replace(/ø/g, "oe").replace(/å/g, "aa")
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
@@ -30,8 +32,11 @@ export function formatDate(iso: string | null) {
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as any;
 
-export async function listPublishedPosts(): Promise<Post[]> {
-  const { data, error } = await db.from("posts").select("*").eq("published", true).order("published_at", { ascending: false });
+export async function listPublishedPosts(): Promise<PostSummary[]> {
+  const { data, error } = await db.from("posts")
+    .select("id,slug,title,category,excerpt,cover_url,published_at")
+    .eq("published", true)
+    .order("published_at", { ascending: false });
   if (error) throw error;
   return data ?? [];
 }

@@ -16,6 +16,12 @@ export async function listFeedPosts() {
   return data;
 }
 
+export async function fetchLatestFeedPost() {
+  const { data, error } = await supabase.from("feed_posts").select("*").order("created_at", { ascending: false }).limit(1).maybeSingle();
+  if (error) throw error;
+  return data;
+}
+
 /** Publishes the next template when stale (the database re-checks the 6h rule). */
 export async function autoPublishIfStale(latest: string | null | undefined) {
   if (!isFeedStale(latest)) return false;
