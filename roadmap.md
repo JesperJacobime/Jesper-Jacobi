@@ -1,12 +1,13 @@
 # Roadmap
 
+- [x] Enable Lovable Cloud; restore application schema, seed content, private storage, email auth, Live Pulse scheduling and managed OAuth; 56 tests pass.
 - [x] Run Live Pulse autonomously every two hours in PostgreSQL, without X or an external HTTP cron; verified active schedule and transactional publication tests.
 - [x] Add native sharing, individual Pulse pages, RSS and public sitemap discovery; verified real votes, copied permalink, RSS, sitemap, missing-page handling and 951px/390px layouts.
 - [x] Integrate the uploaded no-paid-AI quote algorithm into the scheduled Pulse, keeping quotes and vocabulary in the database; all 56 tests pass.
 
 - [x] Integrate Avatar Studio into admin, persist models/photos/outfits/settings and connect the published model to the homepage.
 - [x] Connect the uploaded AvatarEngine and PhotoTo3DScanner; browser-tested generation, garment exclusivity, proportions, GLB export and no-face detection.
-- [ ] Verify admin upload → save → publish → reload through the signed-in UI — blocked because the external Supabase project has no administrator account and no available test session.
+- [ ] Verify admin upload → save → publish → reload through the signed-in UI — blocked until the owner creates an account in Lovable Cloud and receives an administrator role.
 
 - [x] Rebuild homepage (map hero + feed grid)
 - [x] Hero with slider on homepage
@@ -18,7 +19,7 @@
 - [x] SEO: router-derived sitemap, canonical URLs and search-focused music metadata; verified public XML, all six page heads and music navigation.
 - [x] Brand logo (gold JJ on dark) in header, footer and browser tab icon; both header and footer logo click through to the homepage.
 
-- [x] Blog + admin login (/admin, /blog) — first signup becomes admin
+- [x] Blog + admin login (/admin, /blog) — administrator roles are assigned manually
 - [x] Live Pulse in English; hot-take hooks/angles stored in DB, 2-hour publishing gate
 - [x] Add agent integrations (MCP) with OAuth-protected read tools and browser-local companion tools
 - [ ] Publish to activate Supabase OAuth and run the hosted end-to-end consent test — waiting for the owner to publish this revision

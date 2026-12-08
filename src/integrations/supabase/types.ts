@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.18"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -245,6 +245,8 @@ export type Database = {
           slug: string
           target_path: string
           views_count: number
+          x_post_id: string | null
+          x_posted_at: string | null
         }
         ComputedFields: never
         Insert: {
@@ -262,6 +264,8 @@ export type Database = {
           slug: string
           target_path?: string
           views_count?: number
+          x_post_id?: string | null
+          x_posted_at?: string | null
         }
         Update: {
           agree_count?: number
@@ -278,6 +282,8 @@ export type Database = {
           slug?: string
           target_path?: string
           views_count?: number
+          x_post_id?: string | null
+          x_posted_at?: string | null
         }
         Relationships: []
       }
@@ -472,6 +478,8 @@ export type Database = {
           slug: string
           target_path: string
           views_count: number
+          x_post_id: string | null
+          x_posted_at: string | null
         }
         SetofOptions: {
           from: "*"
@@ -497,6 +505,8 @@ export type Database = {
           slug: string
           target_path: string
           views_count: number
+          x_post_id: string | null
+          x_posted_at: string | null
         }
         SetofOptions: {
           from: "*"

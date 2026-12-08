@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Public reads selected showroom model only" ON storage.objects;

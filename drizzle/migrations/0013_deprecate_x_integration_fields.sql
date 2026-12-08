@@ -1,0 +1,2 @@
+COMMENT ON COLUMN public.live_feed_posts.x_posted_at IS 'DEPRECATED: X integration removed; retained for backward compatibility';
+COMMENT ON COLUMN public.live_feed_posts.x_post_id IS 'DEPRECATED: X integration removed; retained for backward compatibility';

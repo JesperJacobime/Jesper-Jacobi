@@ -12,7 +12,7 @@
 - Derive sitemap URLs from explicit route staticData.sitemap decisions; omit lastmod without authoritative page timestamps so discovery stays accurate as routes change.
 - Keep canonical and page-specific search/social metadata in leaf route heads to prevent duplicate or cross-page signals.
 
-- Blog posts live in Supabase `posts`; admin is the `user_roles` admin row (first signup auto-granted via trigger) — RLS enforces writes, so admin UI uses the browser client.
+- Application data, auth, storage and scheduled jobs live in Lovable Cloud; blog posts use `posts`, and admin access requires a manually assigned `user_roles` admin row — RLS enforces writes, so admin UI uses the browser client.
 - Load the vitrine's Three.js renderer inside a browser effect and keep uploaded portrait/depth helpers separate; this avoids server-side WebGL execution and keeps photo changes local to the visitor.
 - Vitrine portraits stay in the private bucket; the server function returns a same-origin image endpoint that checks the selected path on each uncached request, so replacing a portrait revokes previous endpoint URLs without exposing storage links.
 - Front-page Live Pulse reads `live_feed_posts` (public read, admin write); visitor votes/shares go only through the `increment_feed_metric` SECURITY DEFINER RPC, which whitelists counters — keeps anonymous voting without table write access.
@@ -27,7 +27,7 @@
 - Contact form writes to `contact_messages` (anon insert-only, admin read) through the browser client; validation lives in src/lib/contact.ts so the form and tests share one rule.
 - Venture statuses live in src/lib/ventures.ts and must reflect the owner's confirmed status, never "Live" by assumption.
 - Homepage hero uses GalleryGlassBox loaded client-only via GlassBoxSlot and public showroom_settings; only admins upload through AvatarStudio, avoiding public editing and missing default-model requests.
-- Avatar Studio stores private projects/configuration and reference photos separately from public showroom_settings; private storage permits anonymous access only to the currently selected GLB, keeping photos and drafts private.
+- Avatar Studio stores private projects/configuration and reference photos separately from public showroom_settings; anonymous visitors receive only the currently selected GLB through the server's short-lived signed URL, keeping photos and drafts private.
 - Avatar Studio uses existing admin login, RLS and authenticated caller-scoped server mutations; never use a VITE owner key or browser-stored key for authorization.
 - Persist known garment groups by name and other layers by deterministic scene-node paths rather than Three.js UUIDs; this preserves outfit visibility across reloads and prevents jacket/coat overlap.
 - The uploaded AvatarEngine generates a procedural humanoid, not a photoreal scan; PhotoTo3DScanner runs MediaPipe locally and applies a face texture plus estimated proportions, while Save stores the complete GLB and private scan metadata.

@@ -1,0 +1,2 @@
+ALTER TABLE public.feed_posts ADD COLUMN IF NOT EXISTS source_name text, ADD COLUMN IF NOT EXISTS source_url text, ADD COLUMN IF NOT EXISTS category text;
+CREATE UNIQUE INDEX IF NOT EXISTS feed_posts_source_url_key ON public.feed_posts(source_url);

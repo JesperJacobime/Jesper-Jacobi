@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS "Public reads vitrine files" ON storage.objects;
+CREATE POLICY "Admin reads vitrine files" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'vitrine' AND has_role(auth.uid(),'admin'));
