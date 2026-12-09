@@ -51,25 +51,47 @@ function BlogIndex() {
           <Link to="/blog/$slug" params={{ slug: featured.slug }} className="group mt-12 grid overflow-hidden rounded-2xl hairline bg-card md:grid-cols-2">
             {featured.cover_url && <div className="aspect-[4/3] overflow-hidden"><img src={featured.cover_url} alt="" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" /></div>}
             <div className="flex flex-col justify-center p-8 md:p-12">
-              <p className="text-[10px] tracking-[0.2em] text-muted-foreground">FEATURED · {featured.category.toUpperCase()} · {formatDate(featured.published_at)}</p>
+              <p className="text-[10px] tracking-[0.2em] text-muted-foreground">CURRENT FOCUS · {featured.category.toUpperCase()} · {formatDate(featured.published_at)}</p>
               <h2 className="mt-4 font-editorial text-4xl">{featured.title}</h2>
               <p className="mt-3 text-muted-foreground">{featured.excerpt}</p>
             </div>
           </Link>
         )}
-        <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {rest.map((p) => (
-            <Link key={p.id} to="/blog/$slug" params={{ slug: p.slug }} className="group overflow-hidden rounded-2xl hairline bg-card transition hover:-translate-y-1">
-              {p.cover_url && <div className="aspect-[4/3] overflow-hidden"><img src={p.cover_url} alt="" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" /></div>}
-              <div className="p-6">
-                <p className="text-[10px] tracking-[0.2em] text-muted-foreground">{p.category.toUpperCase()} · {formatDate(p.published_at)}</p>
-                <h2 className="mt-2 font-editorial text-2xl leading-snug">{p.title}</h2>
-                <p className="mt-2 text-sm text-muted-foreground">{p.excerpt}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
+        {rest.length > 0 && (
+          <ol className="relative mt-16 border-l border-border pl-8 md:pl-12" aria-label="Journal timeline">
+            {groupByMonth(rest).map(([label, posts]) => (
+              <li key={label} className="mb-14 last:mb-0">
+                <p className="-ml-8 mb-6 text-[11px] tracking-[0.35em] text-muted-foreground md:-ml-12"><span className="bg-background pr-3">{label}</span></p>
+                <ul className="space-y-6">
+                  {posts.map((p) => (
+                    <li key={p.id} className="relative">
+                      <span aria-hidden className="absolute -left-[37px] top-7 h-2.5 w-2.5 rounded-full bg-primary ring-4 ring-background md:-left-[53px]" />
+                      <Link to="/blog/$slug" params={{ slug: p.slug }} className="group grid gap-5 overflow-hidden rounded-2xl hairline bg-card p-5 transition hover:-translate-y-0.5 sm:grid-cols-[minmax(0,1fr)_180px]">
+                        <div className="min-w-0">
+                          <p className="text-[10px] tracking-[0.2em] text-muted-foreground">{formatDate(p.published_at)} · {p.category.toUpperCase()}</p>
+                          <h2 className="mt-2 font-editorial text-2xl leading-snug">{p.title}</h2>
+                          <p className="mt-2 text-sm text-muted-foreground">{p.excerpt}</p>
+                        </div>
+                        {p.cover_url && <div className="aspect-[4/3] overflow-hidden rounded-xl"><img src={p.cover_url} alt="" loading="lazy" className="h-full w-full object-cover transition group-hover:scale-105" /></div>}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        )}
       </section>
     </div>
   );
+}
+
+function groupByMonth<T extends { published_at: string | null }>(posts: T[]): [string, T[]][] {
+  const map = new Map<string, T[]>();
+  for (const p of posts) {
+    const d = p.published_at ? new Date(p.published_at) : null;
+    const label = d ? `${d.getUTCFullYear()} · ${d.toLocaleString("en-US", { month: "short", timeZone: "UTC" }).toUpperCase()}` : "UNDATED";
+    map.set(label, [...(map.get(label) ?? []), p]);
+  }
+  return [...map.entries()];
 }
