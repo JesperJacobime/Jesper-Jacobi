@@ -11,6 +11,7 @@
 
 - Derive sitemap URLs from explicit route staticData.sitemap decisions; omit lastmod without authoritative page timestamps so discovery stays accurate as routes change.
 - Keep canonical and page-specific search/social metadata in leaf route heads to prevent duplicate or cross-page signals.
+- Keep the Journal's undated journey overview separate from its dated published-post archive; missing biographical dates must never become invented milestones.
 
 - Application data, auth, storage and scheduled jobs live in Lovable Cloud; blog posts use `posts`, and admin access requires a manually assigned `user_roles` admin row — RLS enforces writes, so admin UI uses the browser client.
 - Load the vitrine's Three.js renderer inside a browser effect and keep uploaded portrait/depth helpers separate; this avoids server-side WebGL execution and keeps photo changes local to the visitor.
