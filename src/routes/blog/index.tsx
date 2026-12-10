@@ -36,9 +36,9 @@ const JOURNEY = [
 ] as const;
 
 const CHAPTERS = [
-  { number: "01", title: "Music & production", category: "MUSIC", icon: Music, text: "Rock, stoner rock, songwriting and studio sessions. A place for the sounds, recordings and releases that shape my creative work.", to: "/music" },
-  { number: "02", title: "Code & experiments", category: "HACK", icon: Code2, text: "Exploring AI, full-stack builds, creative tools and automation — including the Live Pulse and digital showroom on this site.", to: "/hack" },
-  { number: "03", title: "Ideas into ventures", category: "VENTURES", icon: Briefcase, text: "Music services, digital platforms and travel hacking concepts. Projects in progress, not a list of finished launches.", to: "/ventures" },
+  { number: "01", title: "Music & production", category: "MUSIC", icon: Music, intro: "Songwriting, studio sessions and the sounds that shape my creative work.", text: "Rock, stoner rock, songwriting and studio sessions. A place for the sounds, recordings and releases that shape my creative work.", to: "/music" },
+  { number: "02", title: "Code & experiments", category: "HACK", icon: Code2, intro: "AI, creative tools and automation — including Live Pulse and the digital showroom.", text: "Exploring AI, full-stack builds, creative tools and automation — including the Live Pulse and digital showroom on this site.", to: "/hack" },
+  { number: "03", title: "Ideas into ventures", category: "VENTURES", icon: Briefcase, intro: "Music services, digital platforms and travel concepts currently in progress.", text: "Music services, digital platforms and travel hacking concepts. Projects in progress, not a list of finished launches.", to: "/ventures" },
 ] as const;
 
 export const Route = createFileRoute("/blog/")({
@@ -79,6 +79,28 @@ function BlogIndex() {
         </div>
         <h1 className="reveal mt-4 max-w-3xl font-editorial text-5xl md:text-7xl">Jesper Jacobi</h1>
         <p className="mt-5 max-w-xl text-lg text-muted-foreground">Music. Code. Ideas in motion. One journey, beyond boundaries.</p>
+
+        <section aria-labelledby="overview-heading" className="mt-12 border-t border-border pt-8">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <h2 id="overview-heading" className="font-display text-sm font-medium">The journey in brief</h2>
+            <span className="text-xs text-muted-foreground">Ongoing chapters</span>
+          </div>
+          <ol aria-label="Jesper Jacobi journey overview" className="relative ml-2 mt-8 max-w-4xl border-l border-border">
+            {CHAPTERS.map(({ title, category, icon: Icon, intro, to }) => (
+              <li key={category} className="relative pb-10 pl-8 last:pb-0 md:pl-12">
+                <span aria-hidden="true" className="absolute -left-[5px] top-2 h-2 w-2 rounded-full bg-primary ring-4 ring-background" />
+                <Link to={to} className="group block border-b border-border pb-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground"><Icon aria-hidden="true" className="h-3.5 w-3.5" />{category}</div>
+                  <div className="mt-3 flex items-start justify-between gap-4">
+                    <h3 className="font-editorial text-3xl leading-tight md:text-4xl">{title}</h3>
+                    <ArrowUpRight aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />
+                  </div>
+                  <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">{intro}</p>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <section aria-labelledby="journey-heading" className="mt-16 border-t border-border pt-10">
           <p className="text-[11px] tracking-[0.3em] text-muted-foreground">TIMELINE</p>
