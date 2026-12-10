@@ -1,6 +1,6 @@
 # Roadmap
 
-- [x] Build a mini Journal journey with undated music, code and venture chapters; retain the published article archive and leave full biography uploads for later.
+- [x] Replace the mini Journal journey with the uploaded five-period biography, ongoing chapter links and the existing published article archive.
 
 - [x] Measured 14-day requested credits and database health, inspected queries/indexes/schedules, consolidated redundant read policies, narrowed feed/Journal reads, and coalesced Live Pulse refreshes; identical browser flow dropped from 9 to 2 Pulse reads, public voting and all 56 tests pass.
 - [x] Enable Lovable Cloud; restore application schema, seed content, private storage, email auth, Live Pulse scheduling and managed OAuth; 56 tests pass.
