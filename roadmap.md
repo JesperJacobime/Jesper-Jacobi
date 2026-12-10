@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Publish four original English Journal essays with distinct editorial cover images; make each manageable in Admin and discoverable through the public Journal.
+
 - [x] Keep the mini Journal journey as a short introduction before the uploaded five-period biography, ongoing chapter links and published article archive.
 
 - [x] Measured 14-day requested credits and database health, inspected queries/indexes/schedules, consolidated redundant read policies, narrowed feed/Journal reads, and coalesced Live Pulse refreshes; identical browser flow dropped from 9 to 2 Pulse reads, public voting and all 56 tests pass.
