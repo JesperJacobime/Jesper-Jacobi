@@ -1,4 +1,4 @@
-import { recordFeedMetric } from "@/lib/feed-metric.functions";
+import { recordFeedMetric, recordFeedVote } from "@/lib/feed-metric.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 export interface LiveFeedPost {
@@ -29,7 +29,12 @@ export async function fetchTrendingFeed(limit = 3): Promise<LiveFeedPost[]> {
 export type FeedMetric = "agree" | "disagree" | "view" | "share" | "dwell";
 
 export async function incrementFeedMetric(postId: string, metric: FeedMetric) {
-  await recordFeedMetric({ data: { postId, metric } });
+  if (metric === "agree" || metric === "disagree") {
+    const r = await recordFeedVote({ data: { postId, metric } });
+    return r.counted;
+  }
+  const r = await recordFeedMetric({ data: { postId, metric } });
+  return r.counted;
 }
 
 export function timeAgo(iso: string, now = Date.now()) {

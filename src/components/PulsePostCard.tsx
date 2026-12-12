@@ -33,8 +33,12 @@ export function PulsePostCard({ post, onUpdated, detail = false }: { post: LiveF
   async function metric(name: FeedMetric) {
     if (busy) return;
     setBusy(true);
-    try { await incrementFeedMetric(post.id, name); onUpdated(); }
-    catch { toast.error("Could not save your response. Please try again."); }
+    try {
+      const counted = await incrementFeedMetric(post.id, name);
+      if (!counted) toast("You've already voted on this take.");
+      onUpdated();
+    }
+    catch { toast.error("Sign in to vote — use the Sign in button above Live Pulse."); }
     finally { setBusy(false); }
   }
   async function share(copyOnly = false) {

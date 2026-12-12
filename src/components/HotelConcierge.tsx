@@ -2,10 +2,13 @@ import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { Sparkles, MapPin } from "lucide-react";
 import { recommendHotels, type HotelRecommendation } from "@/lib/hotel-recommend.functions";
+import { VisitorSignIn } from "@/components/VisitorSignIn";
+import { useSessionUser } from "@/hooks/use-session";
 import { HOTEL_OFFERS, formatRate } from "@/lib/hotels";
 
 export function HotelConcierge() {
   const recommend = useServerFn(recommendHotels);
+  const user = useSessionUser();
   const [text, setText] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -21,7 +24,7 @@ export function HotelConcierge() {
       if (r.error) setError(r.error);
       else setResult(r);
     } catch {
-      setError("The AI concierge is available to signed-in members only.");
+      setError("Something went wrong. Please sign in and try again.");
     } finally {
       setLoading(false);
     }
@@ -44,13 +47,17 @@ export function HotelConcierge() {
           maxLength={1000}
           onChange={(e) => setText(e.target.value)}
         />
+        <div className="mt-4 flex flex-wrap items-center gap-4">
         <button
           onClick={submit}
-          disabled={loading || text.trim().length < 5}
-          className="mt-4 rounded-lg bg-neon-cyan px-6 py-2.5 font-display text-sm font-extrabold tracking-widest text-night-foreground transition hover:opacity-90 disabled:opacity-50"
+          disabled={!user || loading || text.trim().length < 5}
+          className="rounded-lg bg-neon-cyan px-6 py-2.5 font-display text-sm font-extrabold tracking-widest text-night-foreground transition hover:opacity-90 disabled:opacity-50"
         >
           {loading ? "FINDING MATCHES…" : "RECOMMEND HOTELS"}
         </button>
+        <VisitorSignIn reason="Sign in to get AI hotel recommendations from the concierge." />
+        {user === null && <span className="text-xs text-muted-foreground">Sign in to use the AI concierge.</span>}
+        </div>
         {error && <p className="mt-4 text-sm text-destructive">{error}</p>}
       </div>
 
