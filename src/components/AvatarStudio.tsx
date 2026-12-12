@@ -55,7 +55,7 @@ export function AvatarStudio() {
   useEffect(() => () => engine?.dispose(), [engine]);
 
   async function signed(path: string) {
-    const { data, error } = await supabase.storage.from("avatar-studio").createSignedUrl(path, 3600);
+    const { data, error } = await supabase.storage.from("avatar-studio").createSignedUrl(path, 60);
     if (error) throw error;
     return data.signedUrl;
   }

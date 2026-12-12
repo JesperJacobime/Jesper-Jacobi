@@ -195,6 +195,36 @@ export type Database = {
         }
         Relationships: []
       }
+      feed_metric_events: {
+        Row: {
+          created_at: string
+          metric: string
+          post_id: string
+          voter_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          metric: string
+          post_id: string
+          voter_hash: string
+        }
+        Update: {
+          created_at?: string
+          metric?: string
+          post_id?: string
+          voter_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "feed_metric_events_post_id_fkey"
+            columns: ["post_id"]
+            isOneToOne: false
+            referencedRelation: "live_feed_posts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       feed_posts: {
         Row: {
           category: string | null
@@ -533,6 +563,10 @@ export type Database = {
           isOneToOne: true
           isSetofReturn: false
         }
+      }
+      record_feed_metric: {
+        Args: { _metric: string; _post_id: string; _voter_hash: string }
+        Returns: boolean
       }
       send_chat_message: {
         Args: { _content: string; _conversation_id: string }

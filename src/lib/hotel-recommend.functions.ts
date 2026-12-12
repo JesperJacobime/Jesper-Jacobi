@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { HOTEL_OFFERS, formatRate } from "@/lib/hotels";
 
 const InputSchema = z.object({
@@ -14,6 +15,7 @@ const RecSchema = z.object({
 export type HotelRecommendation = z.infer<typeof RecSchema>;
 
 export const recommendHotels = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
   .inputValidator((input: unknown) => InputSchema.parse(input))
   .handler(async ({ data }): Promise<HotelRecommendation & { error?: string }> => {
     const apiKey = process.env["LOVABLE_API_KEY"];

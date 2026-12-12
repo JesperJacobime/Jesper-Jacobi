@@ -1,3 +1,4 @@
+import { recordFeedMetric } from "@/lib/feed-metric.functions";
 import { supabase } from "@/integrations/supabase/client";
 
 export interface LiveFeedPost {
@@ -28,8 +29,7 @@ export async function fetchTrendingFeed(limit = 3): Promise<LiveFeedPost[]> {
 export type FeedMetric = "agree" | "disagree" | "view" | "share" | "dwell";
 
 export async function incrementFeedMetric(postId: string, metric: FeedMetric) {
-  const { error } = await db.rpc("increment_feed_metric", { post_id: postId, metric_name: metric });
-  if (error) throw error;
+  await recordFeedMetric({ data: { postId, metric } });
 }
 
 export function timeAgo(iso: string, now = Date.now()) {
@@ -40,8 +40,3 @@ export function timeAgo(iso: string, now = Date.now()) {
   return `${Math.floor(s / 86400)}d ago`;
 }
 
-/** Database-gated fallback; the autonomous SQL schedule publishes every two hours. */
-export async function publishDramaIfStale() {
-  const { error } = await db.rpc("publish_drama_post", { force: false });
-  if (error) throw error;
-}

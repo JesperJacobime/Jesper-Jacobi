@@ -21,7 +21,7 @@ export function HotelConcierge() {
       if (r.error) setError(r.error);
       else setResult(r);
     } catch {
-      setError("Something went wrong. Please try again.");
+      setError("The AI concierge is available to signed-in members only.");
     } finally {
       setLoading(false);
     }

@@ -27,18 +27,20 @@ export async function autoPublishIfStale(latest: string | null | undefined) {
   if (!isFeedStale(latest)) return false;
   try {
     const { data: session } = await supabase.auth.getSession();
-    if (session.session) {
-      const { data: isAdmin, error } = await supabase.rpc("has_role", { _user_id: session.session.user.id, _role: "admin" });
-      if (!error && isAdmin === true) {
-        const news = await publishNewsIfStale();
-        if (news.posted) return true;
-      }
+    if (!session.session) return false;
+    const { data: isAdmin, error } = await supabase.rpc("has_role", { _user_id: session.session.user.id, _role: "admin" });
+    if (error || isAdmin !== true) return false;
+    try {
+      const news = await publishNewsIfStale();
+      if (news.posted) return true;
+    } catch (e) {
+      console.error("news engine failed, falling back to templates", e);
     }
-  } catch (e) {
-    console.error("news engine failed, falling back to templates", e);
+    const { data } = await supabase.rpc("publish_next_auto_post", { force: false });
+    return !!(data && (data as { id?: string }).id);
+  } catch {
+    return false;
   }
-  const { data } = await supabase.rpc("publish_next_auto_post", { force: false });
-  return !!(data && (data as { id?: string }).id);
 }
 
 export async function postNow() {
