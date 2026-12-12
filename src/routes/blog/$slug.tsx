@@ -33,20 +33,24 @@ function PostPage() {
   const { slug } = Route.useParams();
   const { data: p, isLoading } = useQuery({ queryKey: ["post", slug], queryFn: () => getPublishedPost(slug) });
   return (
-    <div className="min-h-screen bg-night text-night-foreground">
+    <div className="min-h-screen">
       <Header />
-      <article className="mx-auto max-w-3xl px-6 py-16">
-        <Link to="/blog" className="text-xs font-semibold tracking-widest text-neon-cyan">← ALL POSTS</Link>
-        {isLoading && <p className="mt-8 opacity-60">Loading…</p>}
-        {!isLoading && !p && <p className="mt-8">This post doesn't exist.</p>}
+      <article className="mx-auto max-w-3xl px-6 py-20">
+        <Link to="/blog" className="text-[11px] tracking-[0.3em] text-muted-foreground transition-colors hover:text-primary">← JOURNAL</Link>
+        {isLoading && <p className="mt-12 text-muted-foreground">Loading…</p>}
+        {!isLoading && !p && <p className="mt-12 text-muted-foreground">This article doesn't exist.</p>}
         {p && (
           <>
-            <p className="mt-8 text-xs tracking-widest text-neon-amber">{p.category.toUpperCase()} · {formatDate(p.published_at)}</p>
-            <h1 className="mt-3 font-display text-4xl font-black md:text-5xl">{p.title}</h1>
-            {p.excerpt && <p className="mt-4 text-lg opacity-80">{p.excerpt}</p>}
-            {p.cover_url && <img src={p.cover_url} alt="" className="mt-8 w-full rounded-xl border border-neon-cyan/20" />}
-            <div className="mt-8 space-y-4 leading-relaxed opacity-90">
+            <p className="mt-12 text-[11px] tracking-[0.3em] text-muted-foreground">{p.category.toUpperCase()} · {formatDate(p.published_at)}</p>
+            <h1 className="mt-4 font-editorial text-4xl leading-tight md:text-6xl">{p.title}</h1>
+            {p.excerpt && <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{p.excerpt}</p>}
+            <p className="mt-6 text-[11px] tracking-[0.3em] text-muted-foreground">BY JESPER JACOBI</p>
+            {p.cover_url && <img src={p.cover_url} alt="" className="mt-10 w-full rounded-2xl hairline" />}
+            <div className="mt-12 space-y-6 border-t border-border pt-10 text-base leading-8 text-foreground/90 md:text-lg">
               {p.content.split(/\n{2,}/).map((para, i) => <p key={i} className="whitespace-pre-line">{para}</p>)}
+            </div>
+            <div className="mt-16 border-t border-border pt-8">
+              <Link to="/blog" className="text-sm text-foreground underline underline-offset-4 hover:text-primary">Back to the Journal</Link>
             </div>
           </>
         )}
