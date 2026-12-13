@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Header } from "@/components/Header";
-import { AutoChat } from "@/components/AutoChat";
+import { BrainChat } from "@/components/BrainChat";
 import { autoPublishIfStale, listFeedPosts } from "@/lib/auto-engine";
 import dj from "@/assets/music-dj.jpg";
 import vinyl from "@/assets/music-vinyl.jpg";
@@ -80,7 +80,7 @@ function LivePage() {
               </article>
             ))}
           </main>
-          <aside className="space-y-6"><AutoChat /><Banner img={vinyl} kicker="CYBER ARCADE" title="Play Beat Catcher" to="/game" /></aside>
+          <aside className="space-y-6"><BrainChat /><Banner img={vinyl} kicker="CYBER ARCADE" title="Play Beat Catcher" to="/game" /></aside>
         </div>
       </section>
     </div>

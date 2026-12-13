@@ -8,6 +8,7 @@ import logo from "@/assets/jesper-jacobi-logo.png.asset.json";
 import { AutoEngineAdmin } from "@/components/AutoEngineAdmin";
 import { VitrineAdmin } from "@/components/VitrineAdmin";
 import { AvatarStudio } from "@/components/AvatarStudio";
+import { BrainAdmin } from "@/components/BrainAdmin";
 import { POST_CATS, deletePost, formatDate, isAdmin, listAllPosts, savePost, slugify, type Post } from "@/lib/posts";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 
@@ -150,6 +151,8 @@ function Dashboard({ user }: { user: User }) {
       <VitrineAdmin />
 
       <AvatarStudio />
+
+      <BrainAdmin />
 
       <AutoEngineAdmin />
 

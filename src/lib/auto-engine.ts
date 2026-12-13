@@ -48,8 +48,3 @@ export async function postNow() {
   if (error) throw error;
 }
 
-export async function sendChat(conversationId: string, content: string) {
-  const { data, error } = await supabase.rpc("send_chat_message", { _conversation_id: conversationId, _content: content });
-  if (error) throw error;
-  return data as string;
-}

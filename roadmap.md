@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Jesper's Brain: admin-managed knowledge base, signed-in AI chat on Live with a daily limit — waiting on the owner's answers about extra uses, open access and his own knowledge text.
+
 - [ ] Publish four original English Journal essays with distinct editorial cover images; make each manageable in Admin and discoverable through the public Journal.
 
 - [x] Keep the mini Journal journey as a short introduction before the uploaded five-period biography, ongoing chapter links and published article archive.

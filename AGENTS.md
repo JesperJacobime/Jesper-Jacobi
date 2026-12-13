@@ -32,3 +32,4 @@
 - Avatar Studio uses existing admin login, RLS and authenticated caller-scoped server mutations; never use a VITE owner key or browser-stored key for authorization.
 - Persist known garment groups by name and other layers by deterministic scene-node paths rather than Three.js UUIDs; this preserves outfit visibility across reloads and prevents jacket/coat overlap.
 - The uploaded AvatarEngine generates a procedural humanoid, not a photoreal scan; PhotoTo3DScanner runs MediaPipe locally and applies a face texture plus estimated proportions, while Save stores the complete GLB and private scan metadata.
+- Jesper's Brain chat (`askBrain`, `src/lib/brain.ts`) requires sign-in, enforces the per-account daily limit from `brain_messages`, and builds its prompt only from admin-only `brain_entries` plus public essays and takes via `@lovable.dev/ai-gateway`; this keeps AI usage bounded and answers grounded.
