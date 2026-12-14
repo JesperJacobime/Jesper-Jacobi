@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Jesper's Brain: admin-managed knowledge base, signed-in AI chat on Live with a daily limit — waiting on the owner's answers about extra uses, open access and his own knowledge text.
+- [ ] Jesper's Brain: signed-in visitor chat, admin-managed knowledge, AI-generated Live Pulse takes queued for the two-hour publisher, and Journal drafts for owner approval. Verify and save; additional knowledge awaits the owner's file.
 
 - [ ] Publish four original English Journal essays with distinct editorial cover images; make each manageable in Admin and discoverable through the public Journal.
 

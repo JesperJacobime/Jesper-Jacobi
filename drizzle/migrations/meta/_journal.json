@@ -183,6 +183,13 @@
       "when": 1797142516966,
       "tag": "0025_create_brain",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1797208218690,
+      "tag": "0026_brain_writing_queue",
+      "breakpoints": true
     }
   ]
 }

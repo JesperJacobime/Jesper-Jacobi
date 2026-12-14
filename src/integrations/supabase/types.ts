@@ -148,6 +148,34 @@ export type Database = {
         }
         Relationships: []
       }
+      brain_pulse_queue: {
+        Row: {
+          category: string
+          content: string
+          created_at: string
+          id: string
+          published_at: string | null
+          target_path: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          content: string
+          created_at?: string
+          id?: string
+          published_at?: string | null
+          target_path: string
+        }
+        Update: {
+          category?: string
+          content?: string
+          created_at?: string
+          id?: string
+          published_at?: string | null
+          target_path?: string
+        }
+        Relationships: []
+      }
       chat_messages: {
         Row: {
           content: string

@@ -3,6 +3,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 
+import { BrainWriter } from "@/components/BrainWriter";
+
 type Entry = { id: string; topic: string; title: string; content: string; active: boolean; sort_order: number };
 const EMPTY = { topic: "Views", title: "", content: "" };
 const field = "w-full rounded-md border border-border bg-background px-3 py-2 text-sm outline-hidden focus:border-primary";
@@ -92,6 +94,7 @@ export function BrainAdmin() {
           </div>
         ))}
       </div>
+      <BrainWriter />
     </section>
   );
 }
