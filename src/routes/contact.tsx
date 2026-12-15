@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Header } from "@/components/Header";
 import { CONTACT_TOPICS, sendContact, type ContactTopic } from "@/lib/contact";
+import { COLLABORATION_RULES } from "@/lib/principles";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
@@ -44,6 +45,14 @@ function Contact() {
           <p className="text-[11px] tracking-[0.3em] text-muted-foreground">CONTACT</p>
           <h1 className="mt-4 font-editorial text-5xl md:text-7xl">Let's build something.</h1>
           <p className="mt-6 max-w-md text-muted-foreground">Collaborations, business, music or media — send a note and Jesper will get back to you.</p>
+          <section aria-labelledby="rules-heading" className="mt-10 max-w-md border-t border-border pt-8">
+            <h2 id="rules-heading" className="text-[11px] tracking-[0.3em] text-muted-foreground">BEFORE YOU WRITE</h2>
+            <ol className="mt-5 space-y-3 text-sm text-muted-foreground">
+              {COLLABORATION_RULES.map((r, i) => (
+                <li key={r} className="grid grid-cols-[auto_minmax(0,1fr)] gap-4"><span className="text-[11px] tracking-[0.2em]">0{i + 1}</span><span>{r}</span></li>
+              ))}
+            </ol>
+          </section>
         </div>
         {state === "sent" ? (
           <div className="rounded-2xl hairline bg-card p-10" role="status">

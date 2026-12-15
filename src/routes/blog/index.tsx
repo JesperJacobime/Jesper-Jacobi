@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { Principles } from "@/components/Principles";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { Header } from "@/components/Header";
@@ -136,6 +137,8 @@ function BlogIndex() {
             ))}
           </div>
         </section>
+
+        <Principles className="mt-20 border-t border-border pt-10" />
 
         <section aria-labelledby="notes-heading" className="mt-20 border-t border-border pt-10">
           <p className="text-[11px] tracking-[0.3em] text-muted-foreground">NOTES & PERSPECTIVES</p>

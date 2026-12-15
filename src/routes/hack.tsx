@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Header } from "@/components/Header";
 import { FeedCard } from "@/components/FeedCard";
@@ -44,6 +44,13 @@ function HackPage() {
           {items.map((f) => <FeedCard key={f.title} f={f} />)}
         </div>
         {items.length === 0 && <p className="mt-10 text-muted-foreground">Nothing matches that search yet.</p>}
+        <nav aria-label="More in Hack" className="mt-16 border-t border-border pt-10">
+          <p className="text-[11px] tracking-[0.3em] text-muted-foreground">MORE IN HACK</p>
+          <Link to="/travel" className="group mt-6 flex max-w-xl items-center justify-between gap-6 rounded-2xl hairline bg-card p-7 transition hover:bg-background">
+            <span className="min-w-0"><span className="block font-display text-lg font-semibold">Travel hacking</span><span className="mt-1 block text-sm text-muted-foreground">Hotel finder, loyalty tricks and travel guides.</span></span>
+            <span aria-hidden="true" className="shrink-0 text-muted-foreground transition group-hover:text-foreground">→</span>
+          </Link>
+        </nav>
       </section>
     </div>
   );

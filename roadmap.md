@@ -1,5 +1,14 @@
 # Roadmap
 
+## Master Map merge (approved plan: .lovable/plan/master-map-digital-brain-engine-merge-plan-2026-12-15.md; each phase needs the owner's go-ahead)
+- [x] Phase 1 — principles block on Journal and About, sub-links under Hack and Lab, collaboration rules on Contact; browser-checked at 1280 and 390 px.
+- [ ] Phase 2 — Home 25/50/25 layout with live ticker and daily vibe from existing data.
+- [ ] Phase 3 — content sections (Music tracks, Hack, Ventures, About manifesto/EPK) — waits on the owner's facts: track status, ClickConstrua and Jacobi Media status, 37 vs 30+ countries, manifesto/EPK text.
+- [ ] Phase 4 — Lab quote generator section and rule-based red-flag simulator.
+- [ ] Phase 5 — outgoing content queue, Admin review, share-image composer, logs (no sending) — needs an administrator account.
+- [ ] Phase 6–7 — Bluesky, then Threads and Instagram — each waits on the owner's credentials and approval.
+
+
 - [ ] Jesper's Brain: signed-in visitor chat, admin-managed knowledge, AI-generated Live Pulse takes queued for the two-hour publisher, and Journal drafts for owner approval. Verify and save; additional knowledge awaits the owner's file.
 
 - [ ] Publish four original English Journal essays with distinct editorial cover images; make each manageable in Admin and discoverable through the public Journal.

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { VitrineBox } from "@/components/VitrineBox";
 import { Header } from "@/components/Header";
+import { Principles } from "@/components/Principles";
 import { Music, Code2, Briefcase } from "lucide-react";
 
 export const Route = createFileRoute("/jesper-jacobi")({
@@ -50,6 +51,7 @@ function About() {
           ))}
         </div>
       </section>
+      <div className="mx-auto max-w-6xl px-6 pb-20"><Principles /></div>
       <section className="mx-auto max-w-4xl px-6 pb-24 text-center">
         <p className="text-[11px] tracking-[0.3em] text-muted-foreground">PHILOSOPHY</p>
         <p className="mt-6 font-editorial text-4xl md:text-5xl">Beyond boundaries.</p>

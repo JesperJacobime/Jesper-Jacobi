@@ -34,6 +34,19 @@ function Lab() {
           <NeonCatch />
         </div>
       </section>
+      <nav aria-label="More in Lab" className="mx-auto max-w-6xl px-6 pb-24">
+        <p className="text-[11px] tracking-[0.3em] text-muted-foreground">MORE IN LAB</p>
+        <div className="mt-6 grid gap-6 sm:grid-cols-2">
+          <Link to="/game" className="group rounded-2xl hairline bg-card p-7 transition hover:bg-background">
+            <span className="block font-display text-lg font-semibold">Arcade</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Beat Catcher in full screen.</span>
+          </Link>
+          <Link to="/showroom" className="group rounded-2xl hairline bg-card p-7 transition hover:bg-background">
+            <span className="block font-display text-lg font-semibold">Showroom</span>
+            <span className="mt-1 block text-sm text-muted-foreground">Dress the 3D avatar from the wardrobe.</span>
+          </Link>
+        </div>
+      </nav>
     </div>
   );
 }
