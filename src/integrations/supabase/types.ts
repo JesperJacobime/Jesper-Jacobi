@@ -229,6 +229,143 @@ export type Database = {
         }
         Relationships: []
       }
+      content_deliveries: {
+        Row: {
+          attempts: number
+          created_at: string
+          external_url: string | null
+          id: string
+          last_error: string | null
+          next_retry_at: string | null
+          platform: string
+          queue_id: string
+          sent_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          created_at?: string
+          external_url?: string | null
+          id?: string
+          last_error?: string | null
+          next_retry_at?: string | null
+          platform: string
+          queue_id: string
+          sent_at?: string | null
+          status?: string
+        }
+        Update: {
+          attempts?: number
+          created_at?: string
+          external_url?: string | null
+          id?: string
+          last_error?: string | null
+          next_retry_at?: string | null
+          platform?: string
+          queue_id?: string
+          sent_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "content_deliveries_platform_fkey"
+            columns: ["platform"]
+            isOneToOne: false
+            referencedRelation: "social_accounts"
+            referencedColumns: ["platform"]
+          },
+          {
+            foreignKeyName: "content_deliveries_queue_id_fkey"
+            columns: ["queue_id"]
+            isOneToOne: false
+            referencedRelation: "content_queue"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      content_queue: {
+        Row: {
+          approved_at: string | null
+          approved_by: string | null
+          body: string
+          created_at: string
+          id: string
+          image_path: string | null
+          link_url: string | null
+          scheduled_for: string | null
+          source_id: string | null
+          source_type: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          approved_at?: string | null
+          approved_by?: string | null
+          body: string
+          created_at?: string
+          id?: string
+          image_path?: string | null
+          link_url?: string | null
+          scheduled_for?: string | null
+          source_id?: string | null
+          source_type: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          approved_at?: string | null
+          approved_by?: string | null
+          body?: string
+          created_at?: string
+          id?: string
+          image_path?: string | null
+          link_url?: string | null
+          scheduled_for?: string | null
+          source_id?: string | null
+          source_type?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      delivery_logs: {
+        Row: {
+          attempt: number
+          created_at: string
+          delivery_id: string
+          id: string
+          note: string | null
+          ok: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          attempt: number
+          created_at?: string
+          delivery_id: string
+          id?: string
+          note?: string | null
+          ok: boolean
+        }
+        Update: {
+          attempt?: number
+          created_at?: string
+          delivery_id?: string
+          id?: string
+          note?: string | null
+          ok?: boolean
+        }
+        Relationships: [
+          {
+            foreignKeyName: "delivery_logs_delivery_id_fkey"
+            columns: ["delivery_id"]
+            isOneToOne: false
+            referencedRelation: "content_deliveries"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       drama_angles: {
         Row: {
           category: string
@@ -478,6 +615,40 @@ export type Database = {
         }
         Relationships: []
       }
+      social_accounts: {
+        Row: {
+          auto_publish: boolean
+          enabled: boolean
+          handle: string | null
+          last_check_at: string | null
+          last_check_note: string | null
+          last_check_ok: boolean | null
+          platform: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          auto_publish?: boolean
+          enabled?: boolean
+          handle?: string | null
+          last_check_at?: string | null
+          last_check_note?: string | null
+          last_check_ok?: boolean | null
+          platform: string
+          updated_at?: string
+        }
+        Update: {
+          auto_publish?: boolean
+          enabled?: boolean
+          handle?: string | null
+          last_check_at?: string | null
+          last_check_note?: string | null
+          last_check_ok?: boolean | null
+          platform?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -570,6 +741,29 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      approve_content: {
+        Args: { _id: string; _scheduled_for?: string }
+        Returns: {
+          approved_at: string | null
+          approved_by: string | null
+          body: string
+          created_at: string
+          id: string
+          image_path: string | null
+          link_url: string | null
+          scheduled_for: string | null
+          source_id: string | null
+          source_type: string
+          status: string
+          updated_at: string
+        }
+        SetofOptions: {
+          from: "*"
+          to: "content_queue"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       generate_pulse_quote: { Args: { seed: string }; Returns: Json }
       has_role: {
         Args: {
