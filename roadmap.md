@@ -5,7 +5,8 @@
 - [ ] Phase 2 — Home 25/50/25 layout with live ticker and daily vibe from existing data.
 - [ ] Phase 3 — content sections (Music tracks, Hack, Ventures, About manifesto/EPK) — waits on the owner's facts: track status, ClickConstrua and Jacobi Media status, 37 vs 30+ countries, manifesto/EPK text.
 - [ ] Phase 4 — Lab quote generator section and rule-based red-flag simulator.
-- [ ] Phase 5 — outgoing content queue, Admin review, share-image composer, logs (no sending) — needs an administrator account.
+- [ ] Phase 5 — outgoing queue: database queue, automatic drafts from essays and takes, admin-only approval and the Admin review list are built (review list not yet tried signed in — needs an administrator account). Still open: share-image composer and the sender with retries, which wait on phase 6 credentials.
+- [x] REAL OVER IMAGE Content Studio v1: static 8-card library in src/lib/contentStudio.ts, unlinked noindex preview at /content-studio, unit tests; no database, AI or publishing. Portrait stays unset until the owner supplies one.
 - [ ] Phase 6–7 — Bluesky, then Threads and Instagram — each waits on the owner's credentials and approval.
 
 

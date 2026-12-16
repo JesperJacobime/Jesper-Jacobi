@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as ConnectRouteImport } from './routes/connect'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as ContentStudioRouteImport } from './routes/content-studio'
 import { Route as GameRouteImport } from './routes/game'
 import { Route as HackRouteImport } from './routes/hack'
 import { Route as JesperJacobiRouteImport } from './routes/jesper-jacobi'
@@ -50,6 +51,11 @@ const ConnectRoute = ConnectRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContentStudioRoute = ContentStudioRouteImport.update({
+  id: '/content-studio',
+  path: '/content-studio',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GameRoute = GameRouteImport.update({
@@ -150,6 +156,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
+  '/content-studio': typeof ContentStudioRoute
   '/game': typeof GameRoute
   '/hack': typeof HackRoute
   '/jesper-jacobi': typeof JesperJacobiRoute
@@ -174,6 +181,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
+  '/content-studio': typeof ContentStudioRoute
   '/game': typeof GameRoute
   '/hack': typeof HackRoute
   '/jesper-jacobi': typeof JesperJacobiRoute
@@ -199,6 +207,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/connect': typeof ConnectRoute
   '/contact': typeof ContactRoute
+  '/content-studio': typeof ContentStudioRoute
   '/game': typeof GameRoute
   '/hack': typeof HackRoute
   '/jesper-jacobi': typeof JesperJacobiRoute
@@ -225,6 +234,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/connect'
     | '/contact'
+    | '/content-studio'
     | '/game'
     | '/hack'
     | '/jesper-jacobi'
@@ -249,6 +259,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/connect'
     | '/contact'
+    | '/content-studio'
     | '/game'
     | '/hack'
     | '/jesper-jacobi'
@@ -273,6 +284,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/connect'
     | '/contact'
+    | '/content-studio'
     | '/game'
     | '/hack'
     | '/jesper-jacobi'
@@ -298,6 +310,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   ConnectRoute: typeof ConnectRoute
   ContactRoute: typeof ContactRoute
+  ContentStudioRoute: typeof ContentStudioRoute
   GameRoute: typeof GameRoute
   HackRoute: typeof HackRoute
   JesperJacobiRoute: typeof JesperJacobiRoute
@@ -346,6 +359,13 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/content-studio': {
+      id: '/content-studio'
+      path: '/content-studio'
+      fullPath: '/content-studio'
+      preLoaderRoute: typeof ContentStudioRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/game': {
@@ -482,6 +502,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   ConnectRoute: ConnectRoute,
   ContactRoute: ContactRoute,
+  ContentStudioRoute: ContentStudioRoute,
   GameRoute: GameRoute,
   HackRoute: HackRoute,
   JesperJacobiRoute: JesperJacobiRoute,
