@@ -19,7 +19,7 @@
   "dependencies": {
     "@ai-sdk/openai": "^4.0.111",
     "@hookform/resolvers": "^5.2.2",
-    "@lovable.dev/ai-gateway": "^0.2.1",
+    "@lovable.dev/ai-gateway": "0.3.7",
     "@lovable.dev/mcp-js": "^3.6.2",
     "@mediapipe/tasks-vision": "0.10.14",
     "@radix-ui/react-accordion": "^1.2.12",
