@@ -26,6 +26,7 @@ import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TravelRouteImport } from './routes/travel'
 import { Route as VenturesRouteImport } from './routes/ventures'
 import { Route as Char91DotwellKnownChar93OauthProtectedResourceRouteImport } from './routes/[.well-known]/oauth-protected-resource'
+import { Route as AuthCallbackRouteImport } from './routes/auth/callback'
 import { Route as BlogIndexRouteImport } from './routes/blog/index'
 import { Route as BlogSlugRouteImport } from './routes/blog/$slug'
 import { Route as PulseSlugRouteImport } from './routes/pulse.$slug'
@@ -119,6 +120,11 @@ const Char91DotwellKnownChar93OauthProtectedResourceRoute =
     path: '/.well-known/oauth-protected-resource',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AuthCallbackRoute = AuthCallbackRouteImport.update({
+  id: '/auth/callback',
+  path: '/auth/callback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -169,6 +175,7 @@ export interface FileRoutesByFullPath {
   '/travel': typeof TravelRoute
   '/ventures': typeof VenturesRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/pulse/$slug': typeof PulseSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -194,6 +201,7 @@ export interface FileRoutesByTo {
   '/travel': typeof TravelRoute
   '/ventures': typeof VenturesRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/pulse/$slug': typeof PulseSlugRoute
   '/blog': typeof BlogIndexRoute
@@ -220,6 +228,7 @@ export interface FileRoutesById {
   '/travel': typeof TravelRoute
   '/ventures': typeof VenturesRoute
   '/.well-known/oauth-protected-resource': typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  '/auth/callback': typeof AuthCallbackRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/pulse/$slug': typeof PulseSlugRoute
   '/blog/': typeof BlogIndexRoute
@@ -247,6 +256,7 @@ export interface FileRouteTypes {
     | '/travel'
     | '/ventures'
     | '/.well-known/oauth-protected-resource'
+    | '/auth/callback'
     | '/blog/$slug'
     | '/pulse/$slug'
     | '/blog/'
@@ -272,6 +282,7 @@ export interface FileRouteTypes {
     | '/travel'
     | '/ventures'
     | '/.well-known/oauth-protected-resource'
+    | '/auth/callback'
     | '/blog/$slug'
     | '/pulse/$slug'
     | '/blog'
@@ -297,6 +308,7 @@ export interface FileRouteTypes {
     | '/travel'
     | '/ventures'
     | '/.well-known/oauth-protected-resource'
+    | '/auth/callback'
     | '/blog/$slug'
     | '/pulse/$slug'
     | '/blog/'
@@ -323,6 +335,7 @@ export interface RootRouteChildren {
   TravelRoute: typeof TravelRoute
   VenturesRoute: typeof VenturesRoute
   Char91DotwellKnownChar93OauthProtectedResourceRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRoute
+  AuthCallbackRoute: typeof AuthCallbackRoute
   BlogSlugRoute: typeof BlogSlugRoute
   PulseSlugRoute: typeof PulseSlugRoute
   BlogIndexRoute: typeof BlogIndexRoute
@@ -452,6 +465,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char91DotwellKnownChar93OauthProtectedResourceRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth/callback': {
+      id: '/auth/callback'
+      path: '/auth/callback'
+      fullPath: '/auth/callback'
+      preLoaderRoute: typeof AuthCallbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -516,6 +536,7 @@ const rootRouteChildren: RootRouteChildren = {
   VenturesRoute: VenturesRoute,
   Char91DotwellKnownChar93OauthProtectedResourceRoute:
     Char91DotwellKnownChar93OauthProtectedResourceRoute,
+  AuthCallbackRoute: AuthCallbackRoute,
   BlogSlugRoute: BlogSlugRoute,
   PulseSlugRoute: PulseSlugRoute,
   BlogIndexRoute: BlogIndexRoute,

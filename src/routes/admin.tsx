@@ -12,6 +12,7 @@ import { BrainAdmin } from "@/components/BrainAdmin";
 import { ContentQueueAdmin } from "@/components/ContentQueueAdmin";
 import { POST_CATS, deletePost, formatDate, isAdmin, listAllPosts, savePost, slugify, type Post } from "@/lib/posts";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
+import { GoogleSignIn } from "@/components/GoogleSignIn";
 
 export const Route = createFileRoute("/admin")({
   staticData: { sitemap: false },
@@ -80,6 +81,8 @@ function Login() {
       <form onSubmit={submit} className="w-full max-w-sm rounded-2xl border border-neon-cyan/30 bg-card p-8 text-card-foreground shadow-[0_0_60px_-20px_var(--color-neon-cyan)]">
         <img src={logo.url} alt="Jesper Jacobi logo" className="mx-auto h-16 w-16 rounded" />
         <h1 className="mt-4 text-center font-display text-xl font-black tracking-[0.2em]">ADMIN</h1>
+        <div className="mt-6"><GoogleSignIn returnTo={next ? `/admin?next=${encodeURIComponent(oauthReturnPath(next))}` : "/admin"} /></div>
+        <p className="mt-4 text-center text-xs opacity-60">Or use email and password</p>
         <div className="mt-6 grid grid-cols-2 rounded-full border border-neon-cyan/25 p-1 text-xs font-bold">
           {(["in", "up"] as const).map((m) => (
             <button type="button" key={m} onClick={() => setMode(m)} className={`rounded-full py-2 ${mode === m ? "bg-neon-cyan text-night" : "opacity-60"}`}>

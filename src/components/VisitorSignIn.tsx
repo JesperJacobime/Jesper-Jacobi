@@ -4,6 +4,7 @@ import { LogIn, LogOut } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useSessionUser } from "@/hooks/use-session";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { GoogleSignIn } from "@/components/GoogleSignIn";
 
 const field = "mt-1 w-full rounded-full hairline bg-background px-4 py-2.5 text-sm outline-hidden focus:border-primary";
 
@@ -49,6 +50,8 @@ export function VisitorSignIn({ reason }: { reason: string }) {
             <DialogTitle className="font-editorial text-3xl font-normal">{mode === "in" ? "Sign in" : "Create account"}</DialogTitle>
             <DialogDescription>{reason}</DialogDescription>
           </DialogHeader>
+          <GoogleSignIn onSuccess={() => setOpen(false)} />
+          <p className="text-center text-xs text-muted-foreground">Or use email and password</p>
           <form onSubmit={submit} className="grid gap-3">
             <label className="text-xs text-muted-foreground">Email
               <input className={field} type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
