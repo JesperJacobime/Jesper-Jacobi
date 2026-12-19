@@ -23,7 +23,7 @@ async function loadQueue(status: Status) {
 /** Admin review list for outgoing posts (RLS: admins only). Approving never sends by itself. */
 export function ContentQueueAdmin() {
   const qc = useQueryClient();
-  const [status, setStatus] = useState<Status>("draft");
+  const [status, setStatus] = useState<Status>("approved");
   const [when, setWhen] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string | null>(null);
   const q = useQuery({ queryKey: ["content_queue", status], queryFn: () => loadQueue(status) });
@@ -47,7 +47,7 @@ export function ContentQueueAdmin() {
   return (
     <section className="mt-8 rounded-xl border border-border bg-card p-5 text-card-foreground">
       <h2 className="font-display text-lg font-medium">Outgoing queue</h2>
-      <p className="mt-1 max-w-xl text-xs text-muted-foreground">Every published essay and Live Pulse take lands here as a draft. Nothing leaves the site until you approve it and a channel is connected.</p>
+      <p className="mt-1 max-w-xl text-xs text-muted-foreground">Auto approval is on for every published essay and Live Pulse take, including AI-written content. Approved does not mean sent: nothing leaves the site while channels are off, and social delivery is not connected yet.</p>
       <p className="mt-3 text-xs text-muted-foreground">
         Channels: {(q.data?.accounts ?? []).map((a) => `${a.platform} — ${a.enabled ? "on" : "not connected"}`).join(" · ") || "…"}
       </p>

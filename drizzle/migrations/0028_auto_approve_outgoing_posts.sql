@@ -1,0 +1,6 @@
+CREATE OR REPLACE FUNCTION public.auto_approve_outgoing_content() RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$ BEGIN IF NEW.status = 'draft' THEN NEW.status := 'approved'; NEW.approved_at := now(); NEW.approved_by := auth.uid(); END IF; RETURN NEW; END $$;
+CREATE TRIGGER content_queue_auto_approve BEFORE INSERT ON public.content_queue FOR EACH ROW EXECUTE FUNCTION public.auto_approve_outgoing_content();
+CREATE OR REPLACE FUNCTION public.queue_approved_content_deliveries() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN IF NEW.status IN ('approved','scheduled') THEN INSERT INTO public.content_deliveries(queue_id,platform,next_retry_at) SELECT NEW.id,platform,coalesce(NEW.scheduled_for,now()) FROM public.social_accounts WHERE enabled ON CONFLICT(queue_id,platform) DO NOTHING; END IF; RETURN NEW; END $$;
+CREATE TRIGGER content_queue_approved_deliveries AFTER INSERT OR UPDATE OF status ON public.content_queue FOR EACH ROW EXECUTE FUNCTION public.queue_approved_content_deliveries();
+REVOKE ALL ON FUNCTION public.auto_approve_outgoing_content() FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.queue_approved_content_deliveries() FROM PUBLIC, anon, authenticated;

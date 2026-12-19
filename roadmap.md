@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Standing auto approval — automatically approve outgoing posts, including AI-written content; generated Journal essays publish on generation and takes join the existing two-hour queue. Channels remain off; tests cover automatic save and failure recovery.
+
 ## Master Map merge (approved plan: .lovable/plan/master-map-digital-brain-engine-merge-plan-2026-12-15.md; each phase needs the owner's go-ahead)
 - [x] Phase 1 — principles block on Journal and About, sub-links under Hack and Lab, collaboration rules on Contact; browser-checked at 1280 and 390 px.
 - [ ] Phase 2 — Home 25/50/25 layout with live ticker and daily vibe from existing data.
