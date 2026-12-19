@@ -47,9 +47,9 @@ export const Route = createFileRoute("/blog/")({
   head: () => ({
     meta: [
       { title: "Journal — Jesper Jacobi" },
-      { name: "description", content: "Explore Jesper Jacobi's journey across music, code and ventures, alongside his published essays and analysis." },
+      { name: "description", content: "Explore Jesper Jacobi's playbook across music, code and ventures, alongside his published essays and analysis." },
       { property: "og:title", content: "Journal — Jesper Jacobi" },
-      { property: "og:description", content: "Explore Jesper Jacobi's journey across music, code and ventures, alongside his published essays and analysis." },
+      { property: "og:description", content: "Explore Jesper Jacobi's playbook across music, code and ventures, alongside his published essays and analysis." },
       { property: "og:url", content: "https://jesperjacobi.com/blog" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -79,14 +79,14 @@ function BlogIndex() {
           <span className="text-xs text-muted-foreground">#RealOverImage</span>
         </div>
         <h1 className="reveal mt-4 max-w-3xl font-editorial text-5xl md:text-7xl">Jesper Jacobi</h1>
-        <p className="mt-5 max-w-xl text-lg text-muted-foreground">Music. Code. Ideas in motion. One journey, beyond boundaries.</p>
+        <p className="mt-5 max-w-xl text-lg text-muted-foreground">Music. Code. Ideas in motion. One playbook, beyond boundaries.</p>
 
         <section aria-labelledby="overview-heading" className="mt-12 border-t border-border pt-8">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <h2 id="overview-heading" className="font-display text-sm font-medium">The journey in brief</h2>
+            <h2 id="overview-heading" className="font-display text-sm font-medium">The playbook in brief</h2>
             <span className="text-xs text-muted-foreground">Ongoing chapters</span>
           </div>
-          <ol aria-label="Jesper Jacobi journey overview" className="relative ml-2 mt-8 max-w-4xl border-l border-border">
+          <ol aria-label="Jesper Jacobi playbook overview" className="relative ml-2 mt-8 max-w-4xl border-l border-border">
             {CHAPTERS.map(({ title, category, icon: Icon, intro, to }) => (
               <li key={category} className="relative pb-10 pl-8 last:pb-0 md:pl-12">
                 <span aria-hidden="true" className="absolute -left-[5px] top-2 h-2 w-2 rounded-full bg-primary ring-4 ring-background" />
@@ -105,7 +105,7 @@ function BlogIndex() {
 
         <section aria-labelledby="journey-heading" className="mt-16 border-t border-border pt-10">
           <p className="text-[11px] tracking-[0.3em] text-muted-foreground">TIMELINE</p>
-          <h2 id="journey-heading" className="mt-3 font-editorial text-4xl md:text-5xl">The journey so far</h2>
+          <h2 id="journey-heading" className="mt-3 font-editorial text-4xl md:text-5xl">The playbook so far</h2>
           <ol aria-label="Jesper Jacobi biographical timeline" className="relative ml-2 mt-10 max-w-4xl border-l border-border">
             {JOURNEY.map(({ period, title, text }) => (
               <li key={period} className="relative pb-12 pl-8 last:pb-0 md:pl-12">
