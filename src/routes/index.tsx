@@ -142,9 +142,9 @@ function Index() {
       <LiveBox />
 
       <section className="mx-auto max-w-6xl px-6 py-24">
-        <div className="flex items-end justify-between gap-6"><div><p className="text-[11px] tracking-[0.3em] text-muted-foreground">JOURNAL</p><h2 className="mt-3 font-editorial text-4xl md:text-5xl">Latest writing</h2></div><Link to="/blog" className="shrink-0 text-xs tracking-[0.2em] text-muted-foreground hover:text-foreground">ALL →</Link></div>
+        <div className="flex items-end justify-between gap-6"><div><p className="text-[11px] tracking-[0.3em] text-muted-foreground">PLAYBOOK</p><h2 className="mt-3 font-editorial text-4xl md:text-5xl">Latest writing</h2></div><Link to="/blog" className="shrink-0 text-xs tracking-[0.2em] text-muted-foreground hover:text-foreground">ALL →</Link></div>
         {latest.length === 0 ? (
-          <p className="mt-8 max-w-xl text-muted-foreground">The first Journal articles are on their way.</p>
+          <p className="mt-8 max-w-xl text-muted-foreground">The first Playbook articles are on their way.</p>
         ) : (
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             {latest.map((p) => (

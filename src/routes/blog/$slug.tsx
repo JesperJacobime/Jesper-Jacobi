@@ -36,7 +36,7 @@ function PostPage() {
     <div className="min-h-screen">
       <Header />
       <article className="mx-auto max-w-3xl px-6 py-20">
-        <Link to="/blog" className="text-[11px] tracking-[0.3em] text-muted-foreground transition-colors hover:text-primary">← JOURNAL</Link>
+        <Link to="/blog" className="text-[11px] tracking-[0.3em] text-muted-foreground transition-colors hover:text-primary">← PLAYBOOK</Link>
         {isLoading && <p className="mt-12 text-muted-foreground">Loading…</p>}
         {!isLoading && !p && <p className="mt-12 text-muted-foreground">This article doesn't exist.</p>}
         {p && (
@@ -50,7 +50,7 @@ function PostPage() {
               {p.content.split(/\n{2,}/).map((para, i) => <p key={i} className="whitespace-pre-line">{para}</p>)}
             </div>
             <div className="mt-16 border-t border-border pt-8">
-              <Link to="/blog" className="text-sm text-foreground underline underline-offset-4 hover:text-primary">Back to the Journal</Link>
+              <Link to="/blog" className="text-sm text-foreground underline underline-offset-4 hover:text-primary">Back to the Playbook</Link>
             </div>
           </>
         )}

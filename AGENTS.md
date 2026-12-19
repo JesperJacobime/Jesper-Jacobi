@@ -24,7 +24,7 @@
 - Agent integrations use `@lovable.dev/mcp-js` at `/mcp` with Supabase OAuth and caller-scoped read-only tools; browser-local WebMCP registrations stay in their owning components so external agents retain existing authentication and permissions.
 - The connection guide derives its MCP URL from the browser origin after hydration and uses a shared shell-escaping helper for Claude Code commands, so custom domains remain correct and copied commands stay safe.
 - RSS publishing requires authenticated administrator verification and writes through the caller-scoped client; anonymous visits retain the database-gated template publisher instead of privileged news writes.
-- Platinum Editorial redesign: primary nav is exactly Home/Music/Hack/Ventures/Journal/About (Header NAV), Live/Lab/Contact are SECONDARY; /blog, /jesper-jacobi, /hack URLs stay so search rankings survive label renames.
+- Platinum Editorial redesign: primary nav is exactly Home/Music/Hack/Ventures/Playbook/About (Header NAV), Live/Lab/Contact are SECONDARY; /blog, /jesper-jacobi, /hack URLs stay so search rankings survive label renames.
 - Contact form writes to `contact_messages` (anon insert-only, admin read) through the browser client; validation lives in src/lib/contact.ts so the form and tests share one rule.
 - Venture statuses live in src/lib/ventures.ts and must reflect the owner's confirmed status, never "Live" by assumption.
 - Homepage hero uses GalleryGlassBox loaded client-only via GlassBoxSlot and public showroom_settings; only admins upload through AvatarStudio, avoiding public editing and missing default-model requests.

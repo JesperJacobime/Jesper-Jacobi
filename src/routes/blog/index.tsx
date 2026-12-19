@@ -46,9 +46,9 @@ export const Route = createFileRoute("/blog/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: "Journal — Jesper Jacobi" },
+      { title: "Playbook — Jesper Jacobi" },
       { name: "description", content: "Explore Jesper Jacobi's playbook across music, code and ventures, alongside his published essays and analysis." },
-      { property: "og:title", content: "Journal — Jesper Jacobi" },
+      { property: "og:title", content: "Playbook — Jesper Jacobi" },
       { property: "og:description", content: "Explore Jesper Jacobi's playbook across music, code and ventures, alongside his published essays and analysis." },
       { property: "og:url", content: "https://jesperjacobi.com/blog" },
       { property: "og:type", content: "website" },
@@ -74,7 +74,7 @@ function BlogIndex() {
       <section className="mx-auto max-w-6xl px-6 py-20">
         <div className="flex items-center gap-3">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-primary" />
-          <p className="text-[11px] tracking-[0.3em] text-muted-foreground">JOURNAL</p>
+          <p className="text-[11px] tracking-[0.3em] text-muted-foreground">PLAYBOOK</p>
           <span aria-hidden="true" className="text-xs text-muted-foreground">·</span>
           <span className="text-xs text-muted-foreground">#RealOverImage</span>
         </div>
@@ -145,7 +145,7 @@ function BlogIndex() {
           <h2 id="notes-heading" className="mt-3 font-editorial text-4xl">Essays and analysis</h2>
           <p className="mt-3 text-sm text-muted-foreground">Perspectives on music, AI, technology and business from Jesper Jacobi.</p>
           <div className="mt-10 grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the Journal" aria-label="Search the Journal" className="w-full rounded-full hairline bg-card px-5 py-3 text-sm outline-hidden focus:border-primary" />
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search the Playbook" aria-label="Search the Playbook" className="w-full rounded-full hairline bg-card px-5 py-3 text-sm outline-hidden focus:border-primary" />
             <div className="flex flex-wrap gap-2">
               {cats.map((c) => (
                 <Button key={c} size="sm" variant={cat === c ? "default" : "outline"} aria-pressed={cat === c} onClick={() => setCat(cat === c ? null : c)}>{c.toUpperCase()}</Button>
@@ -167,7 +167,7 @@ function BlogIndex() {
             </Link>
           )}
           {rest.length > 0 && (
-            <ol className="relative mt-16 border-l border-border pl-8 md:pl-12" aria-label="Journal article timeline">
+            <ol className="relative mt-16 border-l border-border pl-8 md:pl-12" aria-label="Playbook article timeline">
               {groupByMonth(rest).map(([label, posts]) => (
                 <li key={label} className="mb-14 last:mb-0">
                   <p className="-ml-8 mb-6 text-[11px] tracking-[0.35em] text-muted-foreground md:-ml-12"><span className="bg-background pr-3">{label}</span></p>
