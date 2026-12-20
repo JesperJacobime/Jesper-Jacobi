@@ -6,7 +6,6 @@ import { FeedCard } from "@/components/FeedCard";
 import { FEED, type Cat } from "@/lib/feed";
 import { LiveBox } from "@/components/LiveBox";
 import { LivePulseBox } from "@/components/LivePulseBox";
-import { GlassBoxSlot } from "@/components/GlassBoxSlot";
 import { useQuery } from "@tanstack/react-query";
 import { listPublishedPosts, formatDate } from "@/lib/posts";
 import { VENTURES } from "@/lib/ventures";
@@ -93,25 +92,9 @@ function Index() {
       <Header />
 
       <section className="relative flex min-h-[80vh] items-end overflow-hidden">
+        <h1 className="sr-only">Jesper Jacobi</h1>
         <img src={heroImage.url} alt="Jesper Jacobi with digital displays overlooking a city at night" width={1768} height={889} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[60%_center] md:object-center" />
         <div className="absolute inset-0 bg-linear-to-t from-background via-background/50 to-transparent" />
-        <div className="relative mx-auto w-full max-w-6xl px-6 pb-20 pt-24">
-          <div className="reveal">
-            <p className="text-[11px] tracking-[0.35em] text-muted-foreground">JESPER JACOBI</p>
-            <h1 className="mt-6 font-display text-6xl font-semibold leading-[0.95] tracking-tight md:text-8xl">
-              Beyond<br /><span className="font-editorial italic font-medium text-primary">boundaries.</span>
-            </h1>
-            <p className="mt-6 text-sm tracking-[0.25em] text-muted-foreground">MUSIC · TECHNOLOGY · INNOVATION · BUSINESS</p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <Link to="/music" className="rounded-full bg-primary px-6 py-3 text-xs font-semibold tracking-[0.2em] text-primary-foreground transition hover:bg-foreground">LISTEN</Link>
-              <Link to="/ventures" className="rounded-full hairline px-6 py-3 text-xs tracking-[0.2em] transition hover:bg-card">EXPLORE WORK</Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="gallery-room px-6 py-16">
-        <div className="mx-auto w-full max-w-sm"><GlassBoxSlot /></div>
       </section>
 
       <section className="mx-auto max-w-4xl px-6 py-24 text-center">

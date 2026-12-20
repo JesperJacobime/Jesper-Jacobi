@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { NeonCatch } from "@/components/NeonCatch";
+import { GlassBoxSlot } from "@/components/GlassBoxSlot";
 
 export const Route = createFileRoute("/lab")({
   staticData: { sitemap: true },
@@ -34,7 +35,14 @@ function Lab() {
           <NeonCatch />
         </div>
       </section>
-      <nav aria-label="More in Lab" className="mx-auto max-w-6xl px-6 pb-24">
+      <section aria-labelledby="lab-showroom-title" className="gallery-room px-6 py-16">
+        <div className="mx-auto max-w-6xl">
+          <p className="text-[10px] tracking-[0.2em] text-muted-foreground">EXPERIMENT 02 · 3D</p>
+          <h2 id="lab-showroom-title" className="mt-3 font-editorial text-4xl">Digital showroom</h2>
+          <div className="mx-auto mt-8 w-full max-w-sm"><GlassBoxSlot /></div>
+        </div>
+      </section>
+      <nav aria-label="More in Lab" className="mx-auto max-w-6xl px-6 pb-24 pt-14">
         <p className="text-[11px] tracking-[0.3em] text-muted-foreground">MORE IN LAB</p>
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           <Link to="/game" className="group rounded-2xl hairline bg-card p-7 transition hover:bg-background">
