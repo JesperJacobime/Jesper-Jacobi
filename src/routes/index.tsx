@@ -92,11 +92,10 @@ function Index() {
     <div className="min-h-screen">
       <Header />
 
-      <section className="gallery-room relative overflow-hidden">
-        <div className="mx-auto max-w-6xl px-4 pt-6 md:px-6">
-          <img src={heroImage.url} alt="Jesper Jacobi with digital displays overlooking a city at night" width={1768} height={889} fetchPriority="high" className="h-auto w-full rounded-2xl hairline" />
-        </div>
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-14 lg:grid-cols-[1.25fr_1fr]">
+      <section className="relative flex min-h-[80vh] items-end overflow-hidden">
+        <img src={heroImage.url} alt="Jesper Jacobi with digital displays overlooking a city at night" width={1768} height={889} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[60%_center] md:object-center" />
+        <div className="absolute inset-0 bg-linear-to-t from-background via-background/50 to-transparent" />
+        <div className="relative mx-auto w-full max-w-6xl px-6 pb-20 pt-24">
           <div className="reveal">
             <p className="text-[11px] tracking-[0.35em] text-muted-foreground">JESPER JACOBI</p>
             <h1 className="mt-6 font-display text-6xl font-semibold leading-[0.95] tracking-tight md:text-8xl">
@@ -108,8 +107,11 @@ function Index() {
               <Link to="/ventures" className="rounded-full hairline px-6 py-3 text-xs tracking-[0.2em] transition hover:bg-card">EXPLORE WORK</Link>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-sm"><GlassBoxSlot /></div>
         </div>
+      </section>
+
+      <section className="gallery-room px-6 py-16">
+        <div className="mx-auto w-full max-w-sm"><GlassBoxSlot /></div>
       </section>
 
       <section className="mx-auto max-w-4xl px-6 py-24 text-center">
