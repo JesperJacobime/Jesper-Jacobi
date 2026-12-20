@@ -12,6 +12,7 @@ import { listPublishedPosts, formatDate } from "@/lib/posts";
 import { VENTURES } from "@/lib/ventures";
 import { useWebMCP } from "use-webmcp-tool";
 import { runWebMCPTool } from "@/lib/webmcp-telemetry";
+import heroImage from "@/assets/jesper-jacobi-hero.png.asset.json";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
@@ -92,6 +93,9 @@ function Index() {
       <Header />
 
       <section className="gallery-room relative overflow-hidden">
+        <div className="mx-auto max-w-6xl px-4 pt-6 md:px-6">
+          <img src={heroImage.url} alt="Jesper Jacobi with digital displays overlooking a city at night" width={1768} height={889} fetchPriority="high" className="h-auto w-full rounded-2xl hairline" />
+        </div>
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-20 pt-14 lg:grid-cols-[1.25fr_1fr]">
           <div className="reveal">
             <p className="text-[11px] tracking-[0.35em] text-muted-foreground">JESPER JACOBI</p>
