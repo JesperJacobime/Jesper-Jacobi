@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Homepage refresh — creative focus bar, click-to-load Spotify player, stronger venture cards and a single prominent Live Pulse section; browser-verified at 1280 and 390 px. Hero photo, routes and automation preserved.
+
 - [x] Standing auto approval — automatically approve outgoing posts, including AI-written content; generated Journal essays publish on generation and takes join the existing two-hour queue. Channels remain off; tests cover automatic save and failure recovery.
 
 ## Master Map merge (approved plan: .lovable/plan/master-map-digital-brain-engine-merge-plan-2026-12-15.md; each phase needs the owner's go-ahead)

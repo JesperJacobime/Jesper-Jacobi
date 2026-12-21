@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Music, Code2, BookOpen, Plane, Tag } from "lucide-react";
+import { Music, Code2, BookOpen, Plane, Tag, ArrowUpRight, Play } from "lucide-react";
 import { Header } from "@/components/Header";
 import { FeedCard } from "@/components/FeedCard";
 import { FEED, type Cat } from "@/lib/feed";
-import { LiveBox } from "@/components/LiveBox";
 import { LivePulseBox } from "@/components/LivePulseBox";
 import { useQuery } from "@tanstack/react-query";
 import { listPublishedPosts, formatDate } from "@/lib/posts";
@@ -47,6 +46,7 @@ const WORLDS: { n: string; title: string; text: string; to: To }[] = [
 const CAT_TO: Record<Cat, To> = { Music: "/music", Code: "/hack", Guide: "/travel", Travel: "/travel", Deal: "/travel" };
 
 function Index() {
+  const [showPlayer, setShowPlayer] = useState(false);
   const [filter, setFilter] = useState<Cat | null>(null);
   const items = filter ? FEED.filter((f) => f.cat === filter) : FEED;
 
@@ -97,12 +97,42 @@ function Index() {
         <div className="absolute inset-0 bg-linear-to-t from-background via-background/50 to-transparent" />
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 py-24 text-center">
-        <p className="text-[11px] tracking-[0.3em] text-muted-foreground">INTRODUCTION</p>
+      <div aria-label="Jesper Jacobi creative focus" className="border-y border-border">
+        <div className="mx-auto grid max-w-6xl gap-4 px-6 py-5 text-[10px] tracking-[0.18em] text-muted-foreground sm:grid-cols-3">
+          <p><span className="text-foreground">JESPER JACOBI</span> / INDEPENDENT CREATIVE</p>
+          <p>FOCUS / MUSIC · TECHNOLOGY · BUSINESS</p>
+          <Link to="/lab" className="flex items-center gap-2 text-foreground">EXPLORE THE LAB <ArrowUpRight className="size-3" /></Link>
+        </div>
+      </div>
+
+      <section className="mx-auto max-w-4xl px-6 py-16 text-center md:py-20">
+        <p className="text-[11px] tracking-[0.3em] text-muted-foreground">MY WORLD</p>
         <p className="mt-6 font-editorial text-3xl leading-snug md:text-5xl">An independent creative working where music, technology, artificial intelligence and entrepreneurship meet.</p>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-24">
+      <section aria-labelledby="home-music-title" className="mx-auto max-w-6xl px-6 pb-16 md:pb-20">
+        <div className="grid gap-8 rounded-2xl border border-border bg-card p-6 md:grid-cols-[1fr_1.2fr] md:items-center md:p-10">
+          <div>
+            <p className="text-[11px] tracking-[0.3em] text-muted-foreground">01 / SOUND</p>
+            <h2 id="home-music-title" className="mt-4 font-editorial text-4xl md:text-5xl">Hear my world.</h2>
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">Electronic sounds, cyberpunk influences and the creative side of Jesper Jacobi.</p>
+            <Link to="/music" className="mt-6 inline-flex items-center gap-2 text-xs tracking-[0.2em]">EXPLORE MUSIC <ArrowUpRight className="size-4" /></Link>
+          </div>
+          <div className="min-w-0">
+            {showPlayer ? (
+              <iframe title="Jesper Jacobi on Spotify" src="https://open.spotify.com/embed/artist/7zQzfxzeQHOZiKVk7Bzo33?utm_source=generator&theme=0" width="100%" height="352" className="rounded-xl border-0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" />
+            ) : (
+              <div className="flex min-h-44 flex-col items-start justify-center rounded-xl border border-border bg-background p-6">
+                <Music className="size-7 text-muted-foreground" />
+                <button onClick={() => setShowPlayer(true)} className="mt-5 inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-xs font-semibold tracking-widest text-primary-foreground"><Play className="size-4" /> LOAD SPOTIFY PLAYER</button>
+                <p className="mt-3 text-xs text-muted-foreground">Spotify connects only when you load the player. No autoplay.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-6 pb-16 md:pb-20">
         <div className="grid gap-px overflow-hidden rounded-2xl hairline bg-border md:grid-cols-3">
           {WORLDS.map((w) => (
             <Link key={w.n} to={w.to} className="group bg-background p-8 transition hover:bg-card md:p-10">
@@ -119,16 +149,18 @@ function Index() {
         <div className="flex items-end justify-between gap-6"><div><p className="text-[11px] tracking-[0.3em] text-muted-foreground">SELECTED WORK</p><h2 className="mt-3 font-editorial text-4xl md:text-5xl">Ventures & projects</h2></div><Link to="/ventures" className="shrink-0 text-xs tracking-[0.2em] text-muted-foreground hover:text-foreground">ALL →</Link></div>
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {VENTURES.map((v) => (
-            <Link key={v.slug} to="/ventures" className="group overflow-hidden rounded-2xl hairline bg-card">
-              <div className="aspect-[4/3] overflow-hidden"><img src={v.image} alt="" loading="lazy" className="h-full w-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" /></div>
-              <div className="p-5"><p className="text-[10px] tracking-[0.2em] text-muted-foreground">{v.status.toUpperCase()}</p><h3 className="mt-2 text-xl font-semibold">{v.name}</h3></div>
+            <Link key={v.slug} to="/ventures" className="group overflow-hidden rounded-2xl border border-border bg-card transition-colors hover:border-primary/50">
+              <div className="relative aspect-[4/3] overflow-hidden"><img src={v.image} alt="" loading="lazy" className="h-full w-full object-cover grayscale motion-safe:transition motion-safe:duration-700 motion-safe:group-hover:scale-105 group-hover:grayscale-0" /><span className="absolute bottom-4 left-4 rounded-full border border-border bg-background px-3 py-1.5 text-[10px] tracking-widest">{v.category.toUpperCase()}</span></div>
+              <div className="p-6"><p className="text-[10px] tracking-[0.2em] text-muted-foreground">{v.status.toUpperCase()}</p><h3 className="mt-3 flex items-center justify-between gap-3 text-xl font-semibold">{v.name}<ArrowUpRight className="size-4 shrink-0 text-muted-foreground" /></h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{v.text}</p></div>
             </Link>
           ))}
         </div>
       </section>
 
       <LivePulseBox />
-      <LiveBox />
+      <div className="mx-auto max-w-6xl px-6">
+        <Link to="/live" className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-6 text-sm text-muted-foreground hover:text-foreground"><span>Go deeper — explore Jesper’s Brain and the Live page.</span><span className="inline-flex items-center gap-2 text-xs tracking-widest">OPEN LIVE <ArrowUpRight className="size-4" /></span></Link>
+      </div>
 
       <section className="mx-auto max-w-6xl px-6 py-24">
         <div className="flex items-end justify-between gap-6"><div><p className="text-[11px] tracking-[0.3em] text-muted-foreground">PLAYBOOK</p><h2 className="mt-3 font-editorial text-4xl md:text-5xl">Latest writing</h2></div><Link to="/blog" className="shrink-0 text-xs tracking-[0.2em] text-muted-foreground hover:text-foreground">ALL →</Link></div>
@@ -148,7 +180,7 @@ function Index() {
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-24">
-        <p className="text-[11px] tracking-[0.3em] text-muted-foreground">THE FEED</p>
+        <p className="text-[11px] tracking-[0.3em] text-muted-foreground">THE COLLECTION / BROWSE BY TOPIC</p>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-6">
           <h2 className="font-editorial text-4xl md:text-5xl">Notes, guides & finds</h2>
           <div className="flex flex-wrap gap-2">
