@@ -24,6 +24,7 @@ export function Footer() {
             <Link key={n.to} to={n.to} className="w-fit text-muted-foreground hover:text-foreground">{n.label.toUpperCase()}</Link>
           ))}
           <Link to="/travel" className="w-fit text-muted-foreground hover:text-foreground">TRAVEL</Link>
+          <Link to="/admin" search={{ next: "" }} className="w-fit text-muted-foreground hover:text-foreground">ADMIN</Link>
           <Link to="/contact" className="mt-3 w-fit rounded-full hairline px-4 py-2 text-foreground hover:bg-card">WORK WITH JESPER →</Link>
         </nav>
       </div>
