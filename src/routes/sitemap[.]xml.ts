@@ -18,6 +18,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           const path = sitemapPathForLocation(router, location, "/pulse/$slug");
           if (path) entries.push({ path, lastmod: post.created_at });
         }
+        const { listPublishedPostSlugs } = await import("@/lib/posts.server");
+        for (const post of await listPublishedPostSlugs()) {
+          const location = router.buildLocation({ to: "/blog/$slug", params: { slug: post.slug } });
+          const path = sitemapPathForLocation(router, location, "/blog/$slug");
+          if (path) entries.push({ path, lastmod: post.updated_at });
+        }
         if (entries.length === 0) {
           return new Response("No pages are included in this sitemap. Check route decisions and ancestor exclusions.", {
             status: 404, headers: { "Cache-Control": "no-store" },

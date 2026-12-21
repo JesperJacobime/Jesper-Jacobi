@@ -10,7 +10,7 @@ import { VitrineAdmin } from "@/components/VitrineAdmin";
 import { AvatarStudio } from "@/components/AvatarStudio";
 import { BrainAdmin } from "@/components/BrainAdmin";
 import { ContentQueueAdmin } from "@/components/ContentQueueAdmin";
-import { POST_CATS, deletePost, formatDate, isAdmin, listAllPosts, savePost, slugify, type Post } from "@/lib/posts";
+import { POST_CATS, SEO_DESCRIPTION_MAX, SEO_DESCRIPTION_MIN, SEO_TITLE_MAX, categoryPage, deletePost, formatDate, isAdmin, listAllPosts, postSeo, savePost, slugify, type Post } from "@/lib/posts";
 import { oauthReturnPath } from "@/lib/oauth-return-path";
 import { GoogleSignIn } from "@/components/GoogleSignIn";
 
@@ -201,6 +201,9 @@ function Editor({ post, onDone }: { post: Post | null; onDone: () => void }) {
     } finally { setBusy(false); }
   }
 
+  const seo = postSeo(f);
+  const section = categoryPage(f.category);
+
   return (
     <div className="mt-8 rounded-xl border border-neon-cyan/40 bg-card p-6 text-card-foreground">
       <div className="flex items-center justify-between">
@@ -216,6 +219,21 @@ function Editor({ post, onDone }: { post: Post | null; onDone: () => void }) {
         <div className="md:col-span-2"><label className="text-xs opacity-70">Short summary</label><textarea className={input} rows={2} value={f.excerpt} onChange={(e) => set("excerpt", e.target.value)} /></div>
         <div className="md:col-span-2"><label className="text-xs opacity-70">Post text (blank line = new paragraph)</label><textarea className={`${input} font-mono`} rows={12} value={f.content} onChange={(e) => set("content", e.target.value)} /></div>
       </div>
+      <section aria-label="Search preview" className="mt-5 rounded-lg border border-border bg-background p-4">
+        <p className="text-xs tracking-widest opacity-60">SEARCH PREVIEW</p>
+        <p className="mt-3 truncate text-xs opacity-60">jesperjacobi.com/blog/{slugify(f.slug) || "…"}</p>
+        <p className="truncate text-lg text-foreground">{f.title.trim() ? seo.title : "Your title appears here"}</p>
+        <p className="line-clamp-2 text-sm opacity-70">{seo.description}</p>
+        <ul className="mt-4 space-y-1 text-xs">
+          <li data-testid="seo-title-check" className={seo.titleOk ? "opacity-70" : "font-bold text-foreground"}>
+            {seo.titleOk ? "✓" : "!"} Search title: {seo.title.length}/{SEO_TITLE_MAX} characters{seo.titleOk ? "" : f.title.trim() ? " — shorten the title so Google shows all of it" : " — add a title"}
+          </li>
+          <li data-testid="seo-description-check" className={seo.descriptionOk ? "opacity-70" : "font-bold text-foreground"}>
+            {seo.descriptionOk ? "✓" : "!"} Search description: {f.excerpt.trim().length}/{SEO_DESCRIPTION_MAX} characters{seo.descriptionOk ? "" : ` — write a short summary of ${SEO_DESCRIPTION_MIN}–${SEO_DESCRIPTION_MAX} characters`}
+          </li>
+          <li className="opacity-70">✓ The article links readers on to {section.label} and joins the sitemap when published</li>
+        </ul>
+      </section>
       <div className="mt-5 flex justify-end gap-3">
         <button disabled={busy} onClick={() => save(false)} className="rounded-full border border-neon-amber px-5 py-2 text-sm font-bold text-neon-amber disabled:opacity-50">Save draft</button>
         <button disabled={busy} onClick={() => save(true)} className="rounded-full bg-neon-cyan px-5 py-2 text-sm font-bold text-night hover:bg-neon-pink hover:text-night-foreground disabled:opacity-50">Publish</button>

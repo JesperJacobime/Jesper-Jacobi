@@ -23,6 +23,41 @@ export function slugify(s: string) {
     .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80);
 }
 
+const SITE_SUFFIX = " — Jesper Jacobi";
+export const SEO_TITLE_MAX = 60;
+export const SEO_DESCRIPTION_MIN = 70;
+export const SEO_DESCRIPTION_MAX = 160;
+
+/** What search engines show for an article; the editor preview and the article page share it. */
+export function postSeo(p: Pick<Post, "title" | "category" | "excerpt">) {
+  const title = `${p.title.trim()}${SITE_SUFFIX}`;
+  const description = p.excerpt.trim() || `${p.title.trim()}: a ${p.category.toLowerCase()} post by Jesper Jacobi.`;
+  return {
+    title,
+    description,
+    titleOk: p.title.trim().length > 0 && title.length <= SEO_TITLE_MAX,
+    descriptionOk: p.excerpt.trim().length >= SEO_DESCRIPTION_MIN && description.length <= SEO_DESCRIPTION_MAX,
+  };
+}
+
+const CATEGORY_PAGES = {
+  Music: { to: "/music", label: "Music" },
+  AI: { to: "/hack", label: "Hack" },
+  Technology: { to: "/hack", label: "Hack" },
+  Code: { to: "/hack", label: "Hack" },
+  Guide: { to: "/hack", label: "Hack" },
+  Business: { to: "/ventures", label: "Ventures" },
+  Travel: { to: "/travel", label: "Travel" },
+  Deal: { to: "/travel", label: "Travel" },
+  Creativity: { to: "/lab", label: "Lab" },
+  Personal: { to: "/jesper-jacobi", label: "About" },
+} as const satisfies Record<(typeof POST_CATS)[number], { to: string; label: string }>;
+
+/** The site section an article's category sends readers and search engines on to. */
+export function categoryPage(category: string) {
+  return (CATEGORY_PAGES as Record<string, (typeof CATEGORY_PAGES)[keyof typeof CATEGORY_PAGES] | undefined>)[category] ?? { to: "/blog", label: "Playbook" } as const;
+}
+
 export function formatDate(iso: string | null) {
   if (!iso) return "";
   return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });

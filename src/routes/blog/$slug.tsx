@@ -1,15 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { Header } from "@/components/Header";
-import { getPublishedPost, formatDate } from "@/lib/posts";
+import { getPublishedPost, formatDate, postSeo, categoryPage } from "@/lib/posts";
 
 export const Route = createFileRoute("/blog/$slug")({
-  staticData: { sitemap: false },
+  staticData: { sitemap: true },
   loader: async ({ params }) => ({ post: await getPublishedPost(params.slug).catch(() => null) }),
   head: ({ params, loaderData }) => {
     const p = loaderData?.post;
-    const title = p ? `${p.title} — Jesper Jacobi` : "Blog post — Jesper Jacobi";
-    const desc = p?.excerpt || (p ? `${p.title}: a ${p.category.toLowerCase()} post by Jesper Jacobi.` : "A post from Jesper Jacobi's blog.");
+    const seo = p ? postSeo(p) : null;
+    const title = seo?.title ?? "Playbook article — Jesper Jacobi";
+    const desc = seo?.description ?? "An article from Jesper Jacobi's Playbook.";
     const url = `https://jesperjacobi.com/blog/${params.slug}`;
     return {
       meta: [
@@ -24,6 +25,21 @@ export const Route = createFileRoute("/blog/$slug")({
         ...(p ? [] : [{ name: "robots", content: "noindex" }]),
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: p ? [{
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: p.title,
+          description: desc,
+          articleSection: p.category,
+          mainEntityOfPage: url,
+          author: { "@type": "Person", name: "Jesper Jacobi", url: "https://jesperjacobi.com/jesper-jacobi" },
+          ...(p.published_at ? { datePublished: p.published_at } : {}),
+          dateModified: p.updated_at,
+          ...(p.cover_url?.startsWith("https://") ? { image: p.cover_url } : {}),
+        }).replace(/</g, "\\u003c"),
+      }] : [],
     };
   },
   component: PostPage,
@@ -49,7 +65,11 @@ function PostPage() {
             <div className="mt-12 space-y-6 border-t border-border pt-10 text-base leading-8 text-foreground/90 md:text-lg">
               {p.content.split(/\n{2,}/).map((para, i) => <p key={i} className="whitespace-pre-line">{para}</p>)}
             </div>
-            <div className="mt-16 border-t border-border pt-8">
+            <nav aria-label="Related section" className="mt-16 rounded-2xl hairline bg-card p-6">
+              <p className="text-[11px] tracking-[0.3em] text-muted-foreground">MORE IN {categoryPage(p.category).label.toUpperCase()}</p>
+              <Link to={categoryPage(p.category).to} className="mt-3 inline-block font-editorial text-2xl text-foreground hover:text-primary">Explore {categoryPage(p.category).label} →</Link>
+            </nav>
+            <div className="mt-8 border-t border-border pt-8">
               <Link to="/blog" className="text-sm text-foreground underline underline-offset-4 hover:text-primary">Back to the Playbook</Link>
             </div>
           </>
