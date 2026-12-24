@@ -81,6 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "P9zCUhy9y-O5Dk0xMrmMQfSQzN0Mu8QQEI2Al5WG49g" },
       { title: "Jesper Jacobi — Electronic & Cyberpunk Music" },
       { name: "description", content: "Electronic and cyberpunk music by Jesper Jacobi, plus studio and code hacks, travel stories, live takes and arcade games." },
       

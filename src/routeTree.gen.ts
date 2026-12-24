@@ -22,6 +22,7 @@ import { Route as LiveRouteImport } from './routes/live'
 import { Route as McpRouteImport } from './routes/mcp'
 import { Route as MusicRouteImport } from './routes/music'
 import { Route as ShowroomRouteImport } from './routes/showroom'
+import { Route as SitePagesDotxmlRouteImport } from './routes/site-pages[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as TravelRouteImport } from './routes/travel'
 import { Route as VenturesRouteImport } from './routes/ventures'
@@ -99,6 +100,11 @@ const ShowroomRoute = ShowroomRouteImport.update({
   path: '/showroom',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitePagesDotxmlRoute = SitePagesDotxmlRouteImport.update({
+  id: '/site-pages.xml',
+  path: '/site-pages.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/mcp': typeof McpRoute
   '/music': typeof MusicRoute
   '/showroom': typeof ShowroomRoute
+  '/site-pages.xml': typeof SitePagesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/travel': typeof TravelRoute
   '/ventures': typeof VenturesRoute
@@ -197,6 +204,7 @@ export interface FileRoutesByTo {
   '/mcp': typeof McpRoute
   '/music': typeof MusicRoute
   '/showroom': typeof ShowroomRoute
+  '/site-pages.xml': typeof SitePagesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/travel': typeof TravelRoute
   '/ventures': typeof VenturesRoute
@@ -224,6 +232,7 @@ export interface FileRoutesById {
   '/mcp': typeof McpRoute
   '/music': typeof MusicRoute
   '/showroom': typeof ShowroomRoute
+  '/site-pages.xml': typeof SitePagesDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/travel': typeof TravelRoute
   '/ventures': typeof VenturesRoute
@@ -252,6 +261,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/music'
     | '/showroom'
+    | '/site-pages.xml'
     | '/sitemap.xml'
     | '/travel'
     | '/ventures'
@@ -278,6 +288,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/music'
     | '/showroom'
+    | '/site-pages.xml'
     | '/sitemap.xml'
     | '/travel'
     | '/ventures'
@@ -304,6 +315,7 @@ export interface FileRouteTypes {
     | '/mcp'
     | '/music'
     | '/showroom'
+    | '/site-pages.xml'
     | '/sitemap.xml'
     | '/travel'
     | '/ventures'
@@ -331,6 +343,7 @@ export interface RootRouteChildren {
   McpRoute: typeof McpRoute
   MusicRoute: typeof MusicRoute
   ShowroomRoute: typeof ShowroomRoute
+  SitePagesDotxmlRoute: typeof SitePagesDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   TravelRoute: typeof TravelRoute
   VenturesRoute: typeof VenturesRoute
@@ -437,6 +450,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ShowroomRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/site-pages.xml': {
+      id: '/site-pages.xml'
+      path: '/site-pages.xml'
+      fullPath: '/site-pages.xml'
+      preLoaderRoute: typeof SitePagesDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sitemap.xml': {
       id: '/sitemap.xml'
       path: '/sitemap.xml'
@@ -531,6 +551,7 @@ const rootRouteChildren: RootRouteChildren = {
   McpRoute: McpRoute,
   MusicRoute: MusicRoute,
   ShowroomRoute: ShowroomRoute,
+  SitePagesDotxmlRoute: SitePagesDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   TravelRoute: TravelRoute,
   VenturesRoute: VenturesRoute,

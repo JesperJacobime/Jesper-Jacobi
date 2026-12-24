@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Google Search Console — account linked; add verification tag, publish and verify jesperjacobi.com, then submit a working sitemap. Dynamic article/Pulse discovery remains blocked by paused Cloud.
+
 - [x] SEO discovery improvements — structured data on ten public pages and corrected heading hierarchy; browser-verified server-rendered data, canonical URLs and preserved homepage image. All 79 tests pass.
 - [ ] Restore live sitemap and article/Pulse discovery — live sitemap returns 500 while Cloud is paused; waits on Cloud credits and resumption. Search Console account has no verified property for jesperjacobi.com, so Google indexing and impressions remain unconfirmed.
 
