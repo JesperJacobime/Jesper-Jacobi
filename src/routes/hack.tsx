@@ -1,3 +1,4 @@
+import { pageStructuredData } from "@/lib/page-seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Header } from "@/components/Header";
@@ -8,6 +9,7 @@ import { FEED } from "@/lib/feed";
 export const Route = createFileRoute("/hack")({
   staticData: { sitemap: true },
   head: () => ({
+    scripts: [pageStructuredData("/hack", "Hack", "CollectionPage")],
     meta: [
       { title: "Code, Security & Studio Hacks — Jesper Jacobi" },
       { name: "description", content: "Live terminal, code snippets, security basics, DAW shortcuts and studio workflow hacks from producer and coder Jesper Jacobi." },

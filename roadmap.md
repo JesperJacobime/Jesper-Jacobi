@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] SEO discovery improvements — structured data on ten public pages and corrected heading hierarchy; browser-verified server-rendered data, canonical URLs and preserved homepage image. All 79 tests pass.
+- [ ] Restore live sitemap and article/Pulse discovery — live sitemap returns 500 while Cloud is paused; waits on Cloud credits and resumption. Search Console account has no verified property for jesperjacobi.com, so Google indexing and impressions remain unconfirmed.
+
 - [x] Homepage refresh — creative focus bar, click-to-load Spotify player, stronger venture cards and a single prominent Live Pulse section; browser-verified at 1280 and 390 px. Hero photo, routes and automation preserved.
 
 - [x] Standing auto approval — automatically approve outgoing posts, including AI-written content; generated Journal essays publish on generation and takes join the existing two-hour queue. Channels remain off; tests cover automatic save and failure recovery.

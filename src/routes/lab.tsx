@@ -1,3 +1,4 @@
+import { pageStructuredData } from "@/lib/page-seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Header } from "@/components/Header";
 import { NeonCatch } from "@/components/NeonCatch";
@@ -6,6 +7,7 @@ import { GlassBoxSlot } from "@/components/GlassBoxSlot";
 export const Route = createFileRoute("/lab")({
   staticData: { sitemap: true },
   head: () => ({
+    scripts: [pageStructuredData("/lab", "Lab", "CollectionPage")],
     meta: [
       { title: "Lab — Experiments by Jesper Jacobi" },
       { name: "description", content: "Games, interactive experiments and creative coding prototypes by Jesper Jacobi." },

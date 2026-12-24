@@ -1,3 +1,4 @@
+import { pageStructuredData } from "@/lib/page-seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { VitrineBox } from "@/components/VitrineBox";
 import { Header } from "@/components/Header";
@@ -7,6 +8,7 @@ import { Music, Code2, Briefcase } from "lucide-react";
 export const Route = createFileRoute("/jesper-jacobi")({
   staticData: { sitemap: true },
   head: () => ({
+    scripts: [pageStructuredData("/jesper-jacobi", "About Jesper Jacobi", "ProfilePage")],
     meta: [
       { title: "About — Jesper Jacobi" },
       { name: "description", content: "Who is Jesper Jacobi? An independent creative working across music, technology, AI and entrepreneurship." },

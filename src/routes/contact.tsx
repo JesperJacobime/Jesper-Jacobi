@@ -1,3 +1,4 @@
+import { pageStructuredData } from "@/lib/page-seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { Header } from "@/components/Header";
@@ -7,6 +8,7 @@ import { COLLABORATION_RULES } from "@/lib/principles";
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
   head: () => ({
+    scripts: [pageStructuredData("/contact", "Contact", "WebPage")],
     meta: [
       { title: "Contact — Jesper Jacobi" },
       { name: "description", content: "Contact Jesper Jacobi for collaborations, business, music and media inquiries." },

@@ -1,3 +1,4 @@
+import { pageStructuredData } from "@/lib/page-seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Principles } from "@/components/Principles";
 import { useQuery } from "@tanstack/react-query";
@@ -45,6 +46,7 @@ const CHAPTERS = [
 export const Route = createFileRoute("/blog/")({
   staticData: { sitemap: true },
   head: () => ({
+    scripts: [pageStructuredData("/blog", "Playbook", "CollectionPage")],
     meta: [
       { title: "Playbook — Jesper Jacobi" },
       { name: "description", content: "Explore Jesper Jacobi's playbook across music, code and ventures, alongside his published essays and analysis." },

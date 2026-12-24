@@ -1,3 +1,4 @@
+import { pageStructuredData } from "@/lib/page-seo";
 import { createFileRoute } from "@tanstack/react-router";
 import { Play } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -30,7 +31,7 @@ export const Route = createFileRoute("/music")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: "https://jesperjacobi.com/music" }],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify({
+    scripts: [pageStructuredData("/music", "Music", "CollectionPage"), { type: "application/ld+json", children: JSON.stringify({
       "@context": "https://schema.org", "@type": "MusicGroup",
       "@id": "https://jesperjacobi.com/jesper-jacobi#artist", name: "Jesper Jacobi",
       url: "https://jesperjacobi.com/music", sameAs: [SPOTIFY_ARTIST],

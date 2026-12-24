@@ -443,13 +443,13 @@ export function HackConsole() {
 
             {/* High-Impact Headline */}
             <div className="space-y-2">
-              <h1 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
+              <h2 className="text-4xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
                 <span className="block">Full-Stack Architect.</span>
                 <span className="block bg-gradient-to-r from-neon-cyan via-neon-cyan to-neon-pink bg-clip-text text-transparent">
                   Music Producer.
                 </span>
                 <span className="block text-slate-100">Travel Hacker.</span>
-              </h1>
+              </h2>
             </div>
 
             {/* Subtitle / Philosophy */}

@@ -172,7 +172,7 @@ export function VitrineBox() {
       </div>
       <div className="relative z-10 px-3 pb-4 text-center">
         <div className="vitrine-plinth mx-auto mb-3 h-3 w-3/4 rounded-[50%]" />
-        <h1 className="font-display text-lg font-medium">JESPER JACOBI</h1>
+        <p className="font-display text-lg font-medium">JESPER JACOBI</p>
         <p className="mt-1 text-[9px] text-muted-foreground">EDITION 01</p>
         <div className="mt-4 flex justify-center gap-1" role="group" aria-label="Portrait view">
           {([{ id: "3d", label: "3D Live" }, { id: "depth", label: "Depth map" }, { id: "original", label: "Original" }] as const).map((v) => <Button key={v.id} size="sm" variant={view === v.id ? "default" : "ghost"} aria-pressed={view === v.id} onClick={() => setView(v.id)} className="px-2 text-[10px]">{v.label}</Button>)}

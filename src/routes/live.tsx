@@ -1,3 +1,4 @@
+import { pageStructuredData } from "@/lib/page-seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -20,7 +21,7 @@ export const Route = createFileRoute("/live")({
       { name: "twitter:card", content: "summary" },
     ],
     links: [{ rel: "canonical", href: "https://jesperjacobi.com/live" }],
-    scripts: [{
+    scripts: [pageStructuredData("/live", "Live", "CollectionPage"), {
       type: "application/ld+json",
       children: JSON.stringify({
         "@context": "https://schema.org", "@type": "Blog", "@id": "https://jesperjacobi.com/live#feed",

@@ -1,3 +1,4 @@
+import { pageStructuredData } from "@/lib/page-seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Music, Code2, BookOpen, Plane, Tag, ArrowUpRight, Play } from "lucide-react";
@@ -15,6 +16,7 @@ import heroImage from "@/assets/jesper-jacobi-hero.png.asset.json";
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
+    scripts: [pageStructuredData("/", "Jesper Jacobi", "WebPage")],
     meta: [
       { title: "Jesper Jacobi — Electronic & Cyberpunk Music" },
       { name: "description", content: "Explore music by Jesper Jacobi, from electronic sounds to cyberpunk music, plus studio hacks, travel stories and arcade games." },

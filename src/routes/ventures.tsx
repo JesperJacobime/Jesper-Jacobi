@@ -1,3 +1,4 @@
+import { pageStructuredData } from "@/lib/page-seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
 import { Header } from "@/components/Header";
@@ -6,6 +7,7 @@ import { VENTURES } from "@/lib/ventures";
 export const Route = createFileRoute("/ventures")({
   staticData: { sitemap: true },
   head: () => ({
+    scripts: [pageStructuredData("/ventures", "Ventures", "CollectionPage")],
     meta: [
       { title: "Ventures — Jesper Jacobi" },
       { name: "description", content: "Entrepreneurial and digital projects by Jesper Jacobi: Jacobi Music, Ticketpass.me and travel concepts." },
