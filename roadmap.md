@@ -3,7 +3,8 @@
 - [ ] Google Search Console — account linked; add verification tag, publish and verify jesperjacobi.com, then submit a working sitemap. Dynamic article/Pulse discovery remains blocked by paused Cloud.
 
 - [x] SEO discovery improvements — structured data on ten public pages and corrected heading hierarchy; browser-verified server-rendered data, canonical URLs and preserved homepage image. All 79 tests pass.
-- [ ] Restore live sitemap and article/Pulse discovery — live sitemap returns 500 while Cloud is paused; waits on Cloud credits and resumption. Search Console account has no verified property for jesperjacobi.com, so Google indexing and impressions remain unconfirmed.
+- [x] Sitemap stays available when content reads fail (serves the static pages, short cache); article and Pulse URLs return to it once Cloud resumes.
+- [x] Speed pass — homepage photo 2.8 MB → 103 KB and logo 368 KB → 3 KB (same artwork, WebP), reserved logo size, lazy below-fold images, font preconnect; browser-verified at 1280 and 390 px, 79 tests pass.
 
 - [x] Homepage refresh — creative focus bar, click-to-load Spotify player, stronger venture cards and a single prominent Live Pulse section; browser-verified at 1280 and 390 px. Hero photo, routes and automation preserved.
 

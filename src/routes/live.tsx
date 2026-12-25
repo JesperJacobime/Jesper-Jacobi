@@ -37,7 +37,7 @@ export const Route = createFileRoute("/live")({
 function Banner({ img, kicker, title, to }: { img: string; kicker: string; title: string; to: "/music" | "/game" }) {
   return (
     <Link to={to} className="group relative block h-[520px] overflow-hidden rounded-xl border border-neon-cyan/25">
-      <img src={img} alt="" className="absolute inset-0 h-full w-full object-cover transition group-hover:scale-105" />
+      <img src={img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition group-hover:scale-105" />
       <div className="absolute inset-0 bg-gradient-to-t from-night via-night/40 to-transparent" />
       <div className="absolute bottom-0 p-5">
         <p className="font-display text-xs font-extrabold tracking-[0.3em] text-neon-cyan">{kicker}</p>

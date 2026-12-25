@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
-import logo from "@/assets/jesper-jacobi-logo.png.asset.json";
+import logo from "@/assets/jesper-jacobi-logo.webp.asset.json";
 import { AutoEngineAdmin } from "@/components/AutoEngineAdmin";
 import { VitrineAdmin } from "@/components/VitrineAdmin";
 import { AvatarStudio } from "@/components/AvatarStudio";

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { NAV, SECONDARY } from "./Header";
-import logo from "@/assets/jesper-jacobi-logo.png.asset.json";
+import logo from "@/assets/jesper-jacobi-logo.webp.asset.json";
 
 export function Footer() {
   return (
@@ -8,7 +8,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <Link to="/" className="flex w-fit items-center gap-3">
-            <img src={logo.url} alt="Jesper Jacobi logo" className="h-10 w-10 rounded-lg" />
+            <img src={logo.url} alt="Jesper Jacobi logo" width={40} height={40} loading="lazy" className="h-10 w-10 rounded-lg" />
             <span className="font-display text-sm font-semibold tracking-[0.2em]">JESPER JACOBI</span>
           </Link>
           <p className="mt-5 font-editorial text-3xl">Beyond boundaries.</p>

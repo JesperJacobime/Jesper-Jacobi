@@ -12,17 +12,24 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const router = await getRouterInstance();
         const entries: SitemapEntry[] = sitemapStaticPaths(router).map((path) => ({ path }));
-        const { listPulseSlugs } = await import("@/lib/pulse.server");
-        for (const post of await listPulseSlugs()) {
-          const location = router.buildLocation({ to: pulsePath(post.slug) });
-          const path = sitemapPathForLocation(router, location, "/pulse/$slug");
-          if (path) entries.push({ path, lastmod: post.created_at });
-        }
-        const { listPublishedPostSlugs } = await import("@/lib/posts.server");
-        for (const post of await listPublishedPostSlugs()) {
-          const location = router.buildLocation({ to: "/blog/$slug", params: { slug: post.slug } });
-          const path = sitemapPathForLocation(router, location, "/blog/$slug");
-          if (path) entries.push({ path, lastmod: post.updated_at });
+        // Static pages must stay discoverable when content reads fail (e.g. the backend is paused).
+        let complete = true;
+        try {
+          const { listPulseSlugs } = await import("@/lib/pulse.server");
+          for (const post of await listPulseSlugs()) {
+            const location = router.buildLocation({ to: pulsePath(post.slug) });
+            const path = sitemapPathForLocation(router, location, "/pulse/$slug");
+            if (path) entries.push({ path, lastmod: post.created_at });
+          }
+          const { listPublishedPostSlugs } = await import("@/lib/posts.server");
+          for (const post of await listPublishedPostSlugs()) {
+            const location = router.buildLocation({ to: "/blog/$slug", params: { slug: post.slug } });
+            const path = sitemapPathForLocation(router, location, "/blog/$slug");
+            if (path) entries.push({ path, lastmod: post.updated_at });
+          }
+        } catch (error) {
+          complete = false;
+          console.error("Sitemap content lookup failed; serving static pages only", error);
         }
         if (entries.length === 0) {
           return new Response("No pages are included in this sitemap. Check route decisions and ancestor exclusions.", {
@@ -30,7 +37,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           });
         }
         return new Response(sitemapXML(BASE_URL, entries), {
-          headers: { "Content-Type": "application/xml", "Cache-Control": "public, max-age=3600" },
+          headers: { "Content-Type": "application/xml", "Cache-Control": complete ? "public, max-age=3600" : "public, max-age=300" },
         });
       },
     },

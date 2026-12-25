@@ -11,7 +11,7 @@ import { listPublishedPosts, formatDate } from "@/lib/posts";
 import { VENTURES } from "@/lib/ventures";
 import { useWebMCP } from "use-webmcp-tool";
 import { runWebMCPTool } from "@/lib/webmcp-telemetry";
-import heroImage from "@/assets/jesper-jacobi-hero.png.asset.json";
+import heroImage from "@/assets/jesper-jacobi-hero.webp.asset.json";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
