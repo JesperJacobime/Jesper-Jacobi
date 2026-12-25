@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Google Search Console — account linked; add verification tag, publish and verify jesperjacobi.com, then submit a working sitemap. Dynamic article/Pulse discovery remains blocked by paused Cloud.
+- [x] Google Search Console — jesperjacobi.com verified as owner (META tag live), property added and sitemap.xml submitted. Indexing takes Google days; article/Pulse URLs join the sitemap when Cloud resumes.
 
 - [x] SEO discovery improvements — structured data on ten public pages and corrected heading hierarchy; browser-verified server-rendered data, canonical URLs and preserved homepage image. All 79 tests pass.
 - [x] Sitemap stays available when content reads fail (serves the static pages, short cache); article and Pulse URLs return to it once Cloud resumes.
